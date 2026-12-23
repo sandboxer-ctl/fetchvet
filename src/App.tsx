@@ -1,5 +1,6 @@
-import { FormEvent, ReactNode, useMemo, useState } from 'react'
-import { Activity, AlertCircle, ArrowLeft, ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown, ClipboardList, FilePlus2, HeartPulse, LayoutDashboard, PawPrint, Plus, Search, Settings, ShieldCheck, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import type { FormEvent, ReactNode } from 'react'
+import { AlertCircle, ArrowLeft, ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown, ClipboardList, FilePlus2, HeartPulse, LayoutDashboard, PawPrint, Plus, Search, Settings, ShieldCheck, X } from 'lucide-react'
 
 type Status='Waiting'|'Examining'|'In treatment'|'Hospitalized'|'Ready for discharge'|'Completed'
 type Urgency='Emergency'|'Urgent'|'Stable / non-urgent'|'Not assessed'
