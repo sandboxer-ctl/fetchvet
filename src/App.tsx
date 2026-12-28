@@ -1,6 +1,6 @@
 import type React from 'react'
 import {useMemo,useState} from 'react'
-import {Activity,AlertCircle,ArrowRight,Bell,CalendarDays,Check,ChevronDown,ChevronRight,Clock3,ClipboardList,Filter,FileText,HeartPulse,LayoutDashboard,Menu,MoreHorizontal,PawPrint,Plus,Search,Settings,ShieldCheck,Stethoscope,Users,X,Zap} from 'lucide-react'
+import {Activity,AlertCircle,ArrowRight,Bell,CalendarDays,Check,ChevronDown,ChevronRight,Clock3,ClipboardList,Filter,FileText,HeartPulse,LayoutDashboard,Menu,MoreHorizontal,PawPrint,Plus,Search,Settings,ShieldCheck,Stethoscope,Syringe,Users,X,Zap} from 'lucide-react'
 
 type Priority='Critical'|'Urgent'|'Standard'
 type Patient={id:string;name:string;species:string;breed:string;age:string;complaint:string;priority:Priority;doctor:string;tech:string;location:string;status:string;arrived:string;initial:string;tone:string;clientName?:string;clientPhone?:string;clientEmail?:string;address?:string;color?:string;sex?:string;weight?:string}
