@@ -450,3 +450,54 @@ input,textarea,select,.patient-fields input,.patient-fields select{
 .cpr-picker button:not(.on):hover{
   border-color:rgba(23,105,210,.45)!important;
 }
+
+
+/* Header alignment: hospital sits in the space between the wordmark and clock. */
+.topbar{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  column-gap:clamp(10px,2.2vw,24px)!important;
+}
+.topbar>.brand-button{grid-column:1;justify-self:start;min-width:0}
+.topbar>.hospital-label{
+  grid-column:2;
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  justify-self:center;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0;
+  margin:0!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:center;
+}
+.topbar>.top-actions{
+  grid-column:3;
+  justify-self:end;
+  display:flex;
+  align-items:center;
+  gap:8px!important;
+  margin:0!important;
+  min-width:max-content;
+}
+.topbar .top-time{
+  min-width:0!important;
+  margin:0!important;
+  text-align:right;
+}
+.topbar .account-button{margin:0!important;flex:none}
+@media(max-width:560px){
+  .topbar{column-gap:8px!important;padding-inline:11px!important}
+  .topbar>.top-center.hospital-label{
+    max-width:100%!important;
+    font-size:9px!important;
+    letter-spacing:.35px!important;
+  }
+  .topbar>.top-actions{gap:6px!important}
+  .topbar .top-time{font-size:9px!important}
+  .topbar .account-button span{width:30px!important;height:30px!important}
+}
