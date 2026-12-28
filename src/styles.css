@@ -501,3 +501,134 @@ input,textarea,select,.patient-fields input,.patient-fields select{
   .topbar .top-time{font-size:9px!important}
   .topbar .account-button span{width:30px!important;height:30px!important}
 }
+
+
+/* Aurora Borealis visual system: clear, cool, clinical, and calm. */
+:root{
+  color:#142c43!important;
+  background:#f3f8fc!important;
+  --blue:#1769d2;
+  --line:rgba(47,111,145,.16);
+  --glass:rgba(255,255,255,.76);
+  --shadow:0 10px 28px rgba(26,66,91,.075);
+}
+body{
+  color:#142c43!important;
+  background:
+    radial-gradient(ellipse at 7% 0%,rgba(69,190,190,.13),transparent 34%),
+    radial-gradient(ellipse at 94% 7%,rgba(113,160,239,.16),transparent 35%),
+    radial-gradient(ellipse at 80% 95%,rgba(181,154,229,.12),transparent 32%),
+    linear-gradient(145deg,#f6fbfc 0%,#edf5fa 52%,#f6f7fc 100%)!important;
+}
+.glass{
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 10px 28px rgba(26,66,91,.075)!important;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.topbar{
+  background:rgba(247,251,252,.58)!important;
+  border-bottom:1px solid rgba(50,112,139,.12)!important;
+  box-shadow:none!important;
+}
+.topbar .hospital-label{color:#31576a!important}
+.topbar>.top-actions{gap:15px!important}
+.topbar .top-time{color:#50677a!important;font-variant-numeric:tabular-nums}
+.topbar .account-button span{
+  background:linear-gradient(145deg,#d9f2ef,#dce9ff)!important;
+  color:#245b75!important;
+  border:1px solid rgba(55,137,151,.18)!important;
+}
+@media(max-width:560px){
+  .topbar>.top-actions{gap:12px!important}
+}
+.brand{color:#173b57!important}
+.brand span,.page-head h1 span{color:#1769d2!important}
+.page-head>div{
+  background:linear-gradient(110deg,rgba(255,255,255,.82),rgba(228,244,246,.62))!important;
+  border-color:rgba(255,255,255,.9)!important;
+  box-shadow:0 8px 24px rgba(26,66,91,.055)!important;
+}
+.page-head h1,.page h1,.panel h2,.sheet-overview h2,.treatment-group>header h3,
+.section-heading,.scribe-head b,.soap h2,.discharge h2,.modal header h2{
+  background:none!important;
+  color:#17364e!important;
+  -webkit-text-fill-color:initial!important;
+}
+.eyebrow{color:#397e83!important}
+.page-head p:not(.eyebrow),.sheet-overview p,.sheet-identity p{color:#60788a!important}
+.primary{
+  background:linear-gradient(115deg,#1769d2,#2586c8)!important;
+  color:#fff!important;
+  box-shadow:0 5px 13px rgba(23,105,210,.19)!important;
+}
+.secondary{
+  color:#285b76!important;
+  border-color:rgba(47,111,145,.2)!important;
+  background:rgba(255,255,255,.84)!important;
+}
+input,textarea,select,.patient-fields input,.patient-fields select{
+  color:#203b50!important;
+  background:rgba(255,255,255,.92)!important;
+  border-color:rgba(60,119,144,.2)!important;
+}
+.sidebar{background:rgba(246,251,252,.5)!important;border-color:rgba(50,112,139,.12)!important}
+.sidebar>button.active{
+  background:rgba(23,105,210,.1)!important;
+  color:#1769d2!important;
+}
+.sidebar>button:not(.active):hover{background:rgba(55,160,157,.08)!important}
+.stats>div,.sheet-patient,.treatment-row{
+  background:rgba(255,255,255,.86)!important;
+  border-color:rgba(74,145,154,.14)!important;
+}
+.sheet-sticky{background:rgba(241,249,250,.9)!important;border-color:rgba(54,127,144,.13)!important}
+.sheet-identity b{color:#173b57!important}
+.sheet-identity small,.sheet-identity>small:last-child{color:#668091!important}
+.sheet-overview h2{color:#173b57!important}
+.worklist-counts span{color:#60788a!important}
+.sheet-filters{border-color:rgba(57,126,131,.17)!important}
+.sheet-filters button{
+  background:rgba(255,255,255,.78)!important;
+  border-color:rgba(57,126,131,.2)!important;
+  color:#486579!important;
+}
+.sheet-filters button.active,.units button.on,.cpr-picker button.on{
+  background:#1769d2!important;
+  border-color:#1769d2!important;
+  color:#fff!important;
+  box-shadow:0 3px 9px rgba(23,105,210,.2)!important;
+}
+.sheet-filters button.active b{color:#fff!important}
+.treatment-group>header{border-color:rgba(57,126,131,.2)!important}
+.treatment-group>header h3{color:#1c5363!important;font-size:13px!important}
+.treatment-group>header span{color:#6b8493!important}
+.treatment-rows{gap:9px!important}
+.treatment-row{
+  grid-template-columns:82px minmax(0,1fr) auto!important;
+  gap:13px!important;
+  padding:13px 14px!important;
+  border-radius:14px!important;
+  box-shadow:0 5px 15px rgba(26,66,91,.045)!important;
+}
+.treatment-row.is-overdue{border-left:3px solid #d28a45!important}
+.treatment-when>b{font-size:11px!important;color:#31566b!important}
+.entry-status{font-size:9px!important;padding:4px 7px!important;border-radius:6px!important}
+.entry-status.due{background:#e3f3ff!important;color:#145c96!important}
+.entry-status.overdue{background:#fff0e2!important;color:#94531e!important}
+.entry-status.scheduled{background:#e9f4f3!important;color:#286d6b!important}
+.entry-status.completed,.entry-status.skipped{background:#edf1f5!important;color:#5d6d7b!important}
+.treatment-detail h4{font:700 13px/1.35 'DM Sans',Arial,sans-serif!important;color:#173b57!important}
+.treatment-detail p{font:11px/1.5 'DM Sans',Arial,sans-serif!important;color:#526d7f!important;margin:4px 0!important}
+.treatment-detail>small{font:10px 'DM Sans',Arial,sans-serif!important;color:#718797!important}
+.treatment-actions button{font-size:10px!important;min-height:34px!important}
+.complete-action{background:#1769d2!important;color:#fff!important;border-color:#1769d2!important}
+.skip-action,.mark-due-action{background:#f2f8fa!important;color:#456779!important;border-color:rgba(57,126,131,.2)!important}
+.treatment-row.is-overdue .entry-status.overdue{font-weight:800}
+@media(max-width:560px){
+  .treatment-row{grid-template-columns:64px minmax(0,1fr)!important;gap:9px!important;padding:11px!important}
+  .treatment-actions{grid-column:2;justify-content:flex-start}
+  .treatment-detail h4{font-size:12px!important}
+  .treatment-detail p{font-size:10px!important}
+}
