@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
+// Keep the latest treatment worklist revision as the final preview deployment.
 import {Activity,ArrowLeft,ArrowRight,AudioLines,Check,ChevronLeft,ChevronRight,ClipboardList,Clock3,Cloud,FileText,HeartPulse,Home,LockKeyhole,ListChecks,MoreHorizontal,PawPrint,Plus,Search,ShieldCheck,Sparkles,Stethoscope,UserRound,X,AlertCircle,UserCog,KeyRound,CopyPlus} from "lucide-react";
 type Page="whiteboard"|"critical"|"overdue"|"patient"|"create"|"sheet"|"scribe"|"discharge";
 type Cat="All"|"Vitals"|"Fluids"|"Diagnostics"|"Medications"|"Treatments"|"Appetite"|"Elimination"|"Misc";
