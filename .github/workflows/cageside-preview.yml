@@ -1,7 +1,7 @@
 name: cageside preview deploy
 on:
   push:
-    branches: ["main-ready"]
+    branches: ["main-ready", "ux/screen-space-audit"]
   workflow_dispatch:
 permissions:
   contents: read
