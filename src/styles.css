@@ -805,3 +805,5 @@ input,textarea,select,.patient-fields input,.patient-fields select{
  .care-actions{gap:2px!important}
  .care-actions .icon-button,.care-done{width:36px!important;height:40px!important;min-width:36px!important;min-height:40px!important}
 }
+
+/* Preview redeploy: latest treatment sheet UX pass. */
