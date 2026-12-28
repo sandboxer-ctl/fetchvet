@@ -1,7 +1,7 @@
 name: cageside preview deploy
 on:
   push:
-    branches: ["cageside/treatment-first", "fix/cageside-cf-preview-deploy"]
+    branches: ["cageside/treatment-first", "fix/cageside-cf-preview-deploy", "feat/cageside-dashboard-account-navigation"]
   workflow_dispatch:
 permissions:
   contents: read
