@@ -632,3 +632,61 @@ input,textarea,select,.patient-fields input,.patient-fields select{
   .treatment-detail h4{font-size:12px!important}
   .treatment-detail p{font-size:10px!important}
 }
+
+/* Fixed-axis 24-hour clinical flow sheet */
+.sheet-page{height:calc(100svh - 62px)!important;min-height:0!important;overflow:hidden!important}
+.sheet-sticky{position:relative!important;top:0;z-index:20!important;padding:8px 14px 0!important}
+.flow-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 3px 7px}
+.flow-summary>div:first-child{display:grid;gap:2px;min-width:140px}
+.flow-summary>div:first-child>b{font-size:13px;color:#173b57}
+.flow-summary>div:first-child>small{font-size:10px;color:#688394}
+.flow-summary .worklist-counts{display:flex;gap:8px}
+.flow-summary .worklist-counts span{font-size:9px;color:#5b7586}
+.sheet-sticky .sheet-filters{margin-bottom:0;padding-bottom:8px}
+.flow-content{display:flex!important;flex-direction:column;min-height:0!important;overflow:hidden!important;padding:10px 12px 14px!important}
+.flow-grid-scroll{flex:1;min-height:160px;max-height:100%;width:100%;overflow:auto;overscroll-behavior:contain;position:relative;border:1px solid rgba(65,137,151,.19);border-radius:13px;background:rgba(255,255,255,.74);scrollbar-width:thin;scrollbar-color:rgba(54,133,153,.35) transparent}
+.flow-grid{display:grid;grid-template-columns:220px repeat(24,104px);grid-auto-rows:minmax(58px,auto);width:max-content;min-width:100%;position:relative}
+.flow-corner,.flow-hour{position:sticky;top:0;z-index:8;height:48px;display:flex;align-items:center;justify-content:center;background:#eaf5f7;border-bottom:1px solid rgba(65,137,151,.2);border-right:1px solid rgba(65,137,151,.12)}
+.flow-corner{left:0;z-index:10;justify-content:flex-start;padding:0 13px;color:#587b89;font-size:9px;font-weight:800;letter-spacing:.06em}
+.flow-hour{gap:3px;flex-direction:column;color:#315d72;font-size:12px;font-variant-numeric:tabular-nums}
+.flow-hour small{font-size:8px;font-weight:800;color:#1769d2;letter-spacing:.06em}
+.flow-hour.current-hour{background:#dceeff;color:#145da5;box-shadow:inset 0 -2px #1769d2}
+.flow-section-label{grid-column:1/-1;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:linear-gradient(90deg,#e8f5f3,#eef4fb);color:#28656a;border-top:1px solid rgba(65,137,151,.16);border-bottom:1px solid rgba(65,137,151,.13);font-size:11px;font-weight:800;letter-spacing:.02em}
+.flow-section-label small{font-size:9px;color:#62838d}
+.flow-row-label{position:sticky;left:0;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 12px;background:#fbfdfe;border-right:1px solid rgba(65,137,151,.18);border-bottom:1px solid rgba(65,137,151,.12);min-width:0}
+.flow-row-label b{font-size:11px;line-height:1.3;color:#173b57}
+.flow-row-label span{font-size:9px;line-height:1.35;color:#678091;white-space:normal}
+.flow-row-label small{font-size:8px;color:#8094a2}
+.flow-cell{position:relative;min-height:58px;border-right:1px solid rgba(65,137,151,.12);border-bottom:1px solid rgba(65,137,151,.12);background:rgba(255,255,255,.42)}
+.flow-cell:nth-child(odd){background:rgba(239,247,249,.38)}
+.flow-cell-now{background:rgba(23,105,210,.045)!important}
+.flow-cell-event{padding:4px;background:rgba(23,105,210,.055)!important}
+.flow-event{height:100%;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:5px 6px;border:1px solid rgba(23,105,210,.2);border-radius:7px;background:#edf6ff;color:#20516e;overflow:hidden}
+.flow-event>b{font-size:9px;font-variant-numeric:tabular-nums}
+.flow-event>span{font-size:8px;font-weight:800}
+.flow-event>small{font-size:8px;line-height:1.25;color:#60798a}
+.flow-event.overdue{background:#fff3e8;border-color:#e8c29e;color:#89501f}
+.flow-event.due{background:#e8f4ff;border-color:#9fc8ed;color:#145c96}
+.flow-event.completed,.flow-event.skipped{background:#eef5f2;border-color:#bddbd0;color:#416c5c}
+.flow-event.scheduled{background:#f0f5f8;border-color:#d2e0e8;color:#567080}
+.flow-complete,.flow-mark{display:flex;align-items:center;gap:3px;min-height:24px;padding:3px 6px;border-radius:5px;font-size:8px;font-weight:800;white-space:nowrap}
+.flow-complete{background:#1769d2;color:white}
+.flow-mark{background:#fff;color:#315e78;border:1px solid rgba(49,94,120,.2)}
+.flow-empty{margin:18px auto;max-width:360px}
+.flow-content .sheet-actions{flex:none;padding-top:9px}
+@media(max-width:650px){
+ .sheet-sticky{padding:6px 8px 0!important}
+ .sheet-patient{gap:7px!important;padding:7px!important}
+ .flow-summary{align-items:flex-start;flex-direction:column;gap:6px;padding:7px 2px}
+ .flow-summary .worklist-counts{width:100%;gap:5px}
+ .flow-summary .worklist-counts span{flex:1}
+ .sheet-sticky .sheet-filters{gap:5px}
+ .flow-content{padding:7px 7px 10px!important}
+ .flow-grid{grid-template-columns:174px repeat(24,96px)}
+ .flow-corner{padding:0 9px;font-size:8px}
+ .flow-row-label{padding:7px 8px}
+ .flow-row-label b{font-size:10px}
+ .flow-row-label span{font-size:8px}
+ .flow-hour{font-size:11px}
+ .flow-grid-scroll{border-radius:10px}
+}
