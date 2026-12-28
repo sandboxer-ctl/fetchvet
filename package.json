@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "cf dev",
     "build": "tsc --noEmit && vite build",
     "test": "node --test",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "cf dev",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -22,6 +23,6 @@
     "@cloudflare/workers-types": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "wrangler": "latest"
+    "cf": "latest"
   }
 }
