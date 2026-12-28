@@ -22,7 +22,6 @@
     "@cloudflare/workers-types": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "cf": "latest",
     "wrangler": "latest"
   }
 }
