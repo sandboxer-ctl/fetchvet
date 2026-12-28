@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
-import {Activity,ArrowLeft,ArrowRight,AudioLines,Bell,Check,ChevronLeft,ChevronRight,ClipboardList,Clock3,Cloud,FileText,HeartPulse,Home,LockKeyhole,Menu,Mic,MoreHorizontal,PawPrint,Plus,Search,ShieldCheck,Sparkles,Stethoscope,Syringe,UserRound,X,AlertCircle} from "lucide-react";
+import {Activity,ArrowLeft,ArrowRight,AudioLines,Bell,Check,ChevronLeft,ChevronRight,ClipboardList,Clock3,Cloud,FileText,HeartPulse,Home,LockKeyhole,ListChecks,Menu,Mic,MoreHorizontal,PawPrint,Plus,Search,ShieldCheck,Sparkles,Stethoscope,Syringe,UserRound,X,AlertCircle} from "lucide-react";
 type Page="whiteboard"|"patient"|"create"|"sheet"|"scribe"|"discharge";
 type Cat="All"|"Vitals"|"Fluids"|"Diagnostics"|"Medications"|"Treatments"|"Appetite"|"Elimination"|"Misc";
 type Status="Scheduled"|"Due"|"Completed"|"Overdue"|"Held"|"Discontinued";
