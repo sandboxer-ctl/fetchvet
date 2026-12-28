@@ -276,3 +276,40 @@ body{
 input,textarea,select{
   color:#102f66;
 }
+
+
+/* Header: centered hospital, clock adjacent to account */
+.topbar{position:sticky;display:flex;align-items:center;justify-content:space-between}
+.top-center.hospital-label{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  width:max-content;
+  max-width:45%;
+  text-align:center;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.9px;
+  color:#124b91;
+  white-space:nowrap;
+}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top-actions .account-button{order:1}
+.top-time{
+  order:2;
+  color:#31557f;
+  font:700 10px/1 Arial,Helvetica,sans-serif;
+  letter-spacing:.25px;
+  white-space:nowrap;
+  min-width:68px;
+  text-align:right;
+}
+@media(max-width:560px){
+  .topbar{gap:8px;padding:0 11px}
+  .top-center.hospital-label{font-size:9px;letter-spacing:.5px;max-width:42%}
+  .top-actions{gap:7px}
+  .top-actions .account-button span{width:30px;height:30px}
+  .top-time{font-size:9px;min-width:59px}
+}
