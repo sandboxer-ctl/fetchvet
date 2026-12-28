@@ -690,3 +690,18 @@ input,textarea,select,.patient-fields input,.patient-fields select{
  .flow-hour{font-size:11px}
  .flow-grid-scroll{border-radius:10px}
 }
+
+
+/* Final cageside brand, typography, selection, and header sizing. */
+*,*::before,*::after{font-family:Arial,Helvetica,sans-serif!important}
+.brand,.brand *{font-family:"Cooper Black","Cooper Std",Georgia,serif!important}
+.brand{color:#0756bd!important;font-weight:900!important}
+.primary{background:linear-gradient(115deg,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 5px 14px rgba(23,105,210,.22)!important}
+.primary:hover{background:linear-gradient(115deg,#0646a5 0%,#155fca 55%,#3184e5 100%)!important}
+.sheet-filters button.active,.units button.on,.cpr-picker button.on{background:linear-gradient(115deg,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;border-color:#1769d2!important;color:#fff!important}
+.topbar .top-time{width:30px!important;height:30px!important;min-width:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:linear-gradient(145deg,#d9f2ef,#dce9ff)!important;color:#245b75!important;font:700 8px/1 Arial,Helvetica,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;padding:0!important}
+.topbar .account-button span{width:30px!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;font:700 10px/1 Arial,Helvetica,sans-serif!important}
+.estimate-field{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.estimate-field>span{display:flex;align-items:center;gap:8px;font:700 10px Arial,Helvetica,sans-serif}
+.estimate-field input[type=checkbox]{width:15px;height:15px;accent-color:#1769d2}
+.estimate-field small{font:10px Arial,Helvetica,sans-serif;color:#688394}
