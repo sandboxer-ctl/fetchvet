@@ -5,7 +5,7 @@ Treatment-first veterinary treatment sheets and clinical documentation. This pro
 The live treatment sheet is the primary workspace. Patient intake creates context; the whiteboard shows active treatment patients; SOAP and owner discharge are derived from reviewed source information.
 
 ## Current implementation status
-This branch is an interactive visual/product prototype. It includes demo login, patient intake, initial treatment-plan entry, responsive treatment timeline, whiteboard, SOAP editor, and owner discharge draft. Demo records are fictional and saved only in the browser. The scribe UI is present, but no production transcription or AI provider is connected. Do not enter real client or patient data.
+This branch is an interactive visual/product prototype. It includes demo login, patient intake, initial treatment-plan entry, responsive treatment timeline, whiteboard, SOAP editor, and owner discharge draft. Demo records are fictional and saved only in the browser. The preview SOAP generator calls Cloudflare Workers AI from a server-side Worker endpoint. It creates a structured draft from patient context, entered observations, treatment-entry statuses, and the reviewed transcript. Audio capture is not enabled yet; users can paste or dictate text into the transcript field. AI output must be reviewed by a veterinarian. Do not enter real client or patient data.
 
 ## Design
 Cooper Black wordmark (local font if installed, graceful serif fallback otherwise); cobalt blue; translucent blue-white surfaces; phone and tablet first. The treatment sheet has a sticky patient header, time strip, and category navigation.
@@ -14,7 +14,7 @@ Cooper Black wordmark (local font if installed, graceful serif fallback otherwis
 Node.js 22+: npm install; npm run dev; npm run build.
 
 ## Clinical safety and next steps
-Before clinical use, implement server-side authentication and authorization, hospital-level tenant isolation, persisted treatment CRUD, append-only administration events, production transcription/AI provider integration with consent and review, EMR integration adapters, backup/recovery, and security review. AI output remains a draft until clinician approval. Orders remain distinct from actual administrations. This prototype does not recommend medication doses or fluid rates.
+Before clinical use, implement server-side authentication and authorization, hospital-level tenant isolation, persisted treatment CRUD, append-only administration events, production transcription/AI provider integration with consent and review, EMR integration adapters, backup/recovery, and security review. AI output remains a draft until clinician approval. Orders remain distinct from actual administrations. This prototype does not recommend medication doses or fluid rates. Workers AI inference may incur Cloudflare usage charges when a SOAP draft is generated.
 
 ## Research anchors
 Instinct Treatment Plan: https://instinct.vet/products/instinct-treatment-plan/
