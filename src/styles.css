@@ -296,7 +296,8 @@ input,textarea,select{
   white-space:nowrap;
 }
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.top-actions .account-button{order:1}
+.top-actions .top-time{order:1}
+.top-actions .account-button{order:2}
 .top-time{
   order:2;
   color:#31557f;
