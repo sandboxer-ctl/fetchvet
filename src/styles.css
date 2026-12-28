@@ -936,3 +936,141 @@ input,textarea,select,.patient-fields input,.patient-fields select{
 @media(max-width:560px){
   .topbar .top-time{font-size:9px!important}
 }
+
+
+/* cageside visual system — soft blue ombré, open navigation, crisp all-caps headings */
+:root{
+  --cs-blue:#4f8fe8;
+  --cs-blue-deep:#2869c8;
+  --cs-blue-soft:#dceaff;
+  --cs-blue-pale:#edf5ff;
+  --cs-line:rgba(87,143,218,.16);
+  --blue:#6f9df4;
+  --line:rgba(87,143,218,.16);
+  --glass:rgba(255,255,255,.68);
+  --shadow:0 12px 34px rgba(73,128,204,.09);
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(173,207,255,.36),transparent 36%),
+    radial-gradient(ellipse at 92% 88%,rgba(205,222,255,.42),transparent 34%),
+    linear-gradient(135deg,#f5f9ff 0%,#edf4ff 48%,#f7f9ff 100%)!important;
+  color:#203b60;
+}
+.brand{
+  display:inline-flex!important;
+  align-items:baseline!important;
+  gap:0!important;
+  color:transparent!important;
+  background:linear-gradient(105deg,#7bb7f4 0%,#5598e8 42%,#9bb9f2 72%,#75a9ec 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  letter-spacing:-1.7px!important;
+}
+.brand .brand-word{
+  color:transparent!important;
+  background:linear-gradient(105deg,#8bc4f7 0%,#5598e8 43%,#a7bff0 72%,#78afeF 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+.brand .brand-period{
+  color:#171b20!important;
+  background:none!important;
+  -webkit-text-fill-color:#171b20!important;
+  font-family:inherit!important;
+}
+.brand-small{font-size:25px!important}
+.topbar{
+  background:rgba(248,251,255,.66)!important;
+  border-bottom:1px solid rgba(95,148,218,.13)!important;
+}
+.hospital-label{
+  color:#456b9c!important;
+  font:800 10px/1.1 "Manrope",Arial,Helvetica,sans-serif!important;
+  letter-spacing:.18em!important;
+}
+.page-head h1,.page h1,.sheet-head h2,.sheet-overview h2{
+  text-transform:uppercase!important;
+  font-family:"Manrope","Arial",sans-serif!important;
+  font-weight:800!important;
+  letter-spacing:.075em!important;
+  color:#315b8d!important;
+}
+.page-head h1{font-size:19px!important;line-height:1.25!important}
+.page-head h1 span{color:#8fb8ef!important}
+.sheet-head h2,.sheet-overview h2{font-size:16px!important}
+.create-section>h3,.treatment-group>header h3,.timeline-section b,.section-heading{
+  text-transform:uppercase!important;
+  font-family:"Manrope","Arial",sans-serif!important;
+  font-weight:800!important;
+  letter-spacing:.09em!important;
+}
+.eyebrow{letter-spacing:.16em!important;color:#7397c5!important}
+.primary,.icon-button.primary,.sheet-filters button.active{
+  background:linear-gradient(115deg,#a9d1fa 0%,#6fa9ed 48%,#8faef0 100%)!important;
+  border-color:rgba(94,151,224,.24)!important;
+  box-shadow:0 6px 16px rgba(85,145,218,.18)!important;
+}
+.primary:hover,.icon-button.primary:hover{filter:saturate(1.06) brightness(1.02)}
+.secondary{
+  border-color:rgba(105,157,221,.2)!important;
+  background:rgba(255,255,255,.76)!important;
+  color:#456c9e!important;
+}
+.sidebar{
+  background:rgba(255,255,255,.2)!important;
+  border-right:0!important;
+  box-shadow:none!important;
+}
+.sidebar>button,.side-bottom>button{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#7893b4!important;
+}
+.sidebar>button.active{
+  background:transparent!important;
+  border:0!important;
+  color:#4388dc!important;
+  box-shadow:none!important;
+}
+.sidebar>button:hover,.side-bottom>button:hover{background:transparent!important;color:#397bd0!important}
+.bottom-nav{
+  background:rgba(248,251,255,.82)!important;
+  border:0!important;
+  border-top:1px solid rgba(95,148,218,.12)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(18px)!important;
+}
+.bottom-nav button{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#7893b4!important;
+}
+.bottom-nav button.active{
+  color:#4388dc!important;
+  background:transparent!important;
+  box-shadow:inset 0 -2px #82b4ef!important;
+}
+.stats>button,.stats>div{
+  border:0!important;
+  border-radius:0!important;
+  background:rgba(255,255,255,.34)!important;
+  box-shadow:none!important;
+}
+.panel,.patient-row,.sheet-patient,.care-item,.login-card{
+  border-color:rgba(112,163,225,.14)!important;
+  box-shadow:0 9px 26px rgba(71,125,194,.07)!important;
+}
+.priority.standard,.priority.urgent{display:none!important}
+@media(max-width:560px){
+ .page-head h1{font-size:16px!important;letter-spacing:.065em!important}
+ .hospital-label{font-size:8px!important;letter-spacing:.14em!important}
+ .bottom-nav button{border:0!important;border-radius:0!important;box-shadow:none!important}
+}
