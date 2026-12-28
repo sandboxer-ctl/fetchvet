@@ -4,7 +4,7 @@ A fresh veterinary emergency and urgent-care clinical workspace.
 
 ## Current state
 
-The first UI foundation includes a responsive clinical whiteboard, patient detail workspace, structured client/patient intake, medication-order entry with clinician review status, time-stamped vital observations, clinical notes, and structured handoff. Sample patients are fictional; entries created in the browser are held in memory only. This build is **not suitable for real patient information or clinical use**.
+The first UI foundation includes a responsive clinical whiteboard, patient detail workspace, structured client/patient intake, medication-order entry with clinician review status, diagnostic/procedure orders, assigned nursing and monitoring tasks, time-stamped vital observations, clinical notes, and structured handoff. Sample patients are fictional; entries created in the browser are held in memory only. This build is **not suitable for real patient information or clinical use**.
 
 The initial relational schema and Cloudflare Worker health route are architecture foundations only. Authentication, authorization, persisted CRUD, tenant isolation in API handlers, audit enforcement, secure file handling, and full diagnostic/procedure/nursing workflows remain unimplemented.
 
