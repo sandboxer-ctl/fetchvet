@@ -415,3 +415,18 @@ input,textarea,select,.patient-fields input,.patient-fields select{
   .bottom-nav{gap:8px!important;padding:6px 9px!important}
   .bottom-nav button{flex-basis:39px!important;width:39px!important;height:39px!important}
 }
+
+
+/* Keep the hospital label precisely centered in the top header */
+.topbar{position:relative!important}
+.topbar .hospital-label{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+  text-align:center!important;
+  width:max-content!important;
+  z-index:2!important;
+}
