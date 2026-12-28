@@ -64,3 +64,10 @@ tbody tr:focus-visible{outline:2px solid #8bb0ff;outline-offset:-2px}
 .filter select{max-width:100%;min-width:0;flex:1}
 .sort-filter{min-width:95px}
 @media(max-width:760px){.tools{justify-content:flex-start}.filter{flex:1;max-width:none;min-width:calc(50% - 6px)}.sort-filter{min-width:calc(50% - 6px)}}
+
+.care-order{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #eef1f4}
+.care-order>div{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.care-order b{font-size:10px;color:#354257}
+.care-order small{font-size:9px;color:#929cab;line-height:1.4}
+.care-order select{max-width:125px;border:1px solid #e1e6ed;border-radius:7px;background:#fff;padding:7px 8px;color:#566377;font-size:9px}
+@media(max-width:430px){.care-order{align-items:flex-start;flex-wrap:wrap}.care-order select{max-width:none;width:100%}}
