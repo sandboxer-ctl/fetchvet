@@ -1,6 +1,28 @@
 {
-  "name":"cageside","private":true,"version":"0.1.0","type":"module",
-  "scripts":{"dev":"vite --host 0.0.0.0","build":"tsc -b && vite build","preview":"vite preview --host 0.0.0.0","test":"node --test","deploy":"npm run build && wrangler deploy"},
-  "dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","typescript":"latest","react":"latest","react-dom":"latest","lucide-react":"latest"},
-  "devDependencies":{"@cloudflare/vite-plugin":"latest","@types/react":"latest","@types/react-dom":"latest","@cloudflare/workers-types":"latest","wrangler":"latest"}
+  "name": "cageside",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "deploy": "npm run build && cf deploy"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@cloudflare/workers-types": "latest",
+    "cf": "latest"
+  }
 }
