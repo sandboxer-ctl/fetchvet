@@ -917,3 +917,22 @@ input,textarea,select,.patient-fields input,.patient-fields select{
  .sheet-meta span:first-child{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.timeline-section>svg{transition:none!important}}
+
+
+/* DOB spans the full two-column row; current clock is plain text, not a badge. */
+.topbar .top-time{
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  display:block!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#50677a!important;
+  font:700 10px/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.25px!important;
+  text-align:right!important;
+  padding:0!important;
+}
+@media(max-width:560px){
+  .topbar .top-time{font-size:9px!important}
+}
