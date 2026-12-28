@@ -1,7 +1,7 @@
 name: cageside preview deploy
 on:
   push:
-    branches: ["cageside/treatment-first"]
+    branches: ["cageside/treatment-first", "fix/cageside-cf-preview-deploy"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,9 +23,10 @@ jobs:
             exit 1
           fi
       - run: npm install --no-audit --no-fund
-      - run: npm run build
+      - name: Verify application build and types
+        run: npm run build
       - name: Deploy isolated Cloudflare preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler preview --name cageside-treatment-first
+        run: npx cf previews deploy --preview-name cageside-treatment-first
