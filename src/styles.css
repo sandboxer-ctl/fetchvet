@@ -12,3 +12,18 @@ tbody tr:focus-visible{outline:2px solid #8bb0ff;outline-offset:-2px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .form label>span{font-size:9px;font-weight:400;color:#9aa4b2}
 @media(max-width:430px){.form-grid{grid-template-columns:1fr 1fr}.form-section{gap:9px}}
+
+.treatment-sheet{display:grid;gap:14px}
+.treatment-sheet .panel-head .primary{height:32px}
+.med-order{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #eef1f4}
+.med-order>div{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.med-order b{font-size:11px;color:#354257}
+.med-order small{font-size:9px;color:#8e99a8;line-height:1.4}
+.order-status{font-size:8px;font-weight:700;color:#b77a36;background:#fff5e8;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.order-status.verified{color:#27875f;background:#eaf7f1}
+.text-button{border:0;background:transparent;color:#2563eb;font-size:9px;font-weight:700;padding:5px}
+.module-empty{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a0aab7;text-align:center}
+.module-empty b{font-size:10px;color:#526075}
+.module-empty span{font-size:9px;color:#98a2af;max-width:340px;line-height:1.5}
+.clinical-warning{display:flex;align-items:flex-start;gap:8px;background:#fff8ed;border:1px solid #f4e7d4;border-radius:8px;padding:10px 12px;color:#a7793d;font-size:9px;line-height:1.5}
+.clinical-warning svg{flex-shrink:0}
