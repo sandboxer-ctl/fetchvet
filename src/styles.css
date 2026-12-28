@@ -25,3 +25,40 @@
 @media(max-width:560px){.bottom-nav{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}.bottom-nav button{height:40px}.sheet-page{height:calc(100svh - 126px)}}
 
 .bottom-nav button:focus-visible{outline:2px solid rgba(83,137,230,.85);outline-offset:2px}
+
+/* Pastel aqua-splash palette: pale blue gradient with cool gray balance */
+:root{color:#35465a;background:#edf5f7;--blue:#8dbfd0;--line:rgba(104,132,146,.18);--glass:rgba(255,255,255,.70);--shadow:0 14px 38px rgba(76,105,120,.09)}
+body{background:radial-gradient(ellipse at 12% 4%,rgba(171,218,229,.46),transparent 35%),radial-gradient(ellipse at 88% 88%,rgba(195,216,226,.44),transparent 34%),linear-gradient(135deg,#e8f5f7 0%,#edf3f6 48%,#e4f0f3 100%);color:#35465a}
+.brand{color:#405d70}.brand span,.page-head h1 span{color:#8dbfd0}
+.primary{background:linear-gradient(135deg,#a5d4df,#83b9ca);color:#fff;box-shadow:0 7px 16px rgba(91,145,160,.22)}
+.secondary{color:#506b7b;border-color:rgba(104,132,146,.2)}
+.login-card h1,.page-head h1,.sheet-identity b,.sheet-head h2,.modal header h2,.pet-info>b{color:#3b5365}
+.login-card h1 em{color:#7eafbf}
+.eyebrow,.login-card label,.panel label,.modal-fields label{color:#718593}
+.topbar{background:rgba(255,255,255,.58)}
+.top-center{color:#7c909b}
+.stats>button{display:grid;grid-template-columns:30px auto;grid-template-rows:1fr 1fr;align-items:center;column-gap:9px;padding:11px 15px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85);border-radius:14px;min-width:145px;text-align:left;color:inherit}
+.stats>button svg{grid-row:1/3;color:#82b8c8;width:19px}
+.stats>button b{font:800 17px Manrope;color:#486274}
+.stats>button small{font-size:9px;color:#83949d}
+.stats>button:focus-visible,.account-button:focus-visible{outline:3px solid rgba(104,169,188,.45);outline-offset:2px}
+.stats>button:hover{background:rgba(255,255,255,.82)}
+.account-button{border:0;background:transparent;padding:0;border-radius:50%}
+.top-actions .account-button span{background:#dcecf0;color:#547787;width:34px;height:34px}
+.account-options{display:grid;gap:7px;margin:17px 0 4px}
+.account-options button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.55);color:#617a88}
+.account-options button>svg:first-child{width:18px;height:18px;color:#83b5c4}
+.account-options button>svg:last-child{width:15px;height:15px;margin-left:auto}
+.account-options button span{display:grid;gap:3px}
+.account-options button b{font-size:11px;color:#4c6574}
+.account-options button small{font-size:9px;color:#8a9aa3}
+.account-options .signout-option{margin-top:5px}
+.account-options .signout-option>svg:first-child{color:#84939b}
+.overdue-count{color:#b07865!important;font-weight:800}
+.priority.critical{background:#f9e6e6;color:#b46b70}
+.priority.urgent{background:#f8efdf;color:#a98756}
+.priority.standard{background:#e6f1ed;color:#638e7c}
+.pet-mark{background:linear-gradient(145deg,#dceff2,#f5f8f8);color:#648d9b}
+.bottom-nav{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.52)}
+.bottom-nav button.active{color:#6eabba;background:rgba(255,255,255,.48)}
+@media(max-width:560px){.stats>button{min-width:0;flex:1;padding:9px;grid-template-columns:24px auto;column-gap:6px}.stats>button svg{width:16px}.stats>button b{font-size:14px}.stats>button small{font-size:8px}}
