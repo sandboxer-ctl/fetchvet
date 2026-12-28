@@ -23,3 +23,5 @@
 @media(min-width:801px){.bottom-nav{bottom:18px}.page{padding-bottom:105px}}
 @media(max-width:800px){.app-body{padding-bottom:70px}.sidebar{display:none!important}.sheet-page{height:calc(100svh - 126px);padding-bottom:0}.sheet-content{padding-bottom:95px}}
 @media(max-width:560px){.bottom-nav{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}.bottom-nav button{height:40px}.sheet-page{height:calc(100svh - 126px)}}
+
+.bottom-nav button:focus-visible{outline:2px solid rgba(83,137,230,.85);outline-offset:2px}
