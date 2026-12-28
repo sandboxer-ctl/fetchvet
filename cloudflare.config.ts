@@ -8,6 +8,7 @@ export default defineConfig(({ mode, isPreview }) => {
       name: "fetchvet",
       entrypoint,
       compatibilityDate: "2026-12-27",
+      previewUrls: true,
       assets: {
         notFoundHandling: "single-page-application",
         runWorkerFirst: ["/api/*"]
