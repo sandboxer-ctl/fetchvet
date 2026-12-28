@@ -11,13 +11,18 @@ The initial relational schema and Cloudflare Worker health route are architectur
 ## Stack
 
 - React + TypeScript + Vite
-- Cloudflare Workers Static Assets for the app shell and Worker API
+- Cloudflare Workers Static Assets with the Cloudflare Vite plugin v2
 - Cloudflare D1 for relational records
 - SQL migrations in `migrations/`
 
-Cloudflare recommends Workers Static Assets for new apps. See https://developers.cloudflare.com/workers/static-assets/ and https://developers.cloudflare.com/workers/framework-guides/web-apps/react/.
+Cloudflare's current Vite plugin v2 uses `cloudflare.config.ts` and the `cf` CLI rather than the older Wrangler-file deployment flow. See:
+- https://developers.cloudflare.com/workers/vite-plugin/v2-beta/
+- https://developers.cloudflare.com/workers/configuration/cloudflare-config/
+- https://developers.cloudflare.com/d1/reference/migrations/
 
 ## Local development
+
+Requires Node.js 22.18 or later.
 
 ```sh
 npm install
@@ -27,10 +32,10 @@ npm run build
 
 ## Cloudflare setup (not provisioned)
 
-1. Create a D1 database named cageside-db.
-2. Replace the placeholder database_id in wrangler.jsonc with the actual ID.
-3. Apply migrations: `npx wrangler d1 migrations apply cageside-db --remote`.
-4. Configure authentication, authorization, and secrets before enabling real records.
-5. Deploy only after build and API tests pass: `npm run deploy`.
+1. Authenticate the Cloudflare CLI: `npx cf login`.
+2. Create a D1 database: `npx cf d1 create --name cageside-db`.
+3. Copy the returned database UUID into `bindings.d1({ id: "<DATABASE_ID>", name: "cageside-db" })` in `cloudflare.config.ts`.
+4. Apply the schema: `npx cf d1 migrations apply <DATABASE_ID>`.
+5. Deploy after local build and API tests pass: `npm run deploy`.
 
 Do not enter real client or patient data into the demo UI. Do not use this demo dataset as a substitute for persisted clinical records.
