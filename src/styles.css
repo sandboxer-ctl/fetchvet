@@ -430,3 +430,5 @@ input,textarea,select,.patient-fields input,.patient-fields select{
   width:max-content!important;
   z-index:2!important;
 }
+
+/* Final verified preview sync: centered hospital label and date-only treatment header. */
