@@ -27,3 +27,13 @@ tbody tr:focus-visible{outline:2px solid #8bb0ff;outline-offset:-2px}
 .module-empty span{font-size:9px;color:#98a2af;max-width:340px;line-height:1.5}
 .clinical-warning{display:flex;align-items:flex-start;gap:8px;background:#fff8ed;border:1px solid #f4e7d4;border-radius:8px;padding:10px 12px;color:#a7793d;font-size:9px;line-height:1.5}
 .clinical-warning svg{flex-shrink:0}
+
+.vitals-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:14px}
+.vital-list{display:grid}
+.vital-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #eef1f4}
+.vital-row>div{display:flex;flex-direction:column;gap:5px}
+.vital-row b{font-size:10px;color:#354257}
+.vital-row small{font-size:9px;color:#929cab}
+.vital-row>strong{font-size:14px;color:#26364a;white-space:nowrap}
+.support-copy{font-size:10px;line-height:1.65;color:#8793a2;margin:10px 0 16px}
+@media(max-width:760px){.vitals-layout{grid-template-columns:1fr}}
