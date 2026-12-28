@@ -20,7 +20,7 @@ const seed:Patient={id:"CS-2048",name:"Milo",ownerFirst:"Alex",ownerLast:"Morgan
 {id:"e5",category:"Treatments",title:"Respiratory reassessment",detail:"Recheck effort and comfort; document findings",time:"08:30 PM",status:"Scheduled",assigned:"Jordan K."}]};
 const cats:Cat[]=["All","Vitals","Fluids","Diagnostics","Medications","Treatments","Appetite","Elimination","Misc"];
 const treatmentSections=[{title:"Monitoring",categories:["Vitals"]},{title:"Medications",categories:["Medications"]},{title:"Fluids",categories:["Fluids"]},{title:"Diagnostics",categories:["Diagnostics"]},{title:"Treatments & nursing care",categories:["Treatments","Appetite","Elimination","Misc"]}] as const;
-const hourFromTime=(value:string)=>{const m=value.trim().match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);if(!m)return new Date().getHours();let h=Number(m[1])%12;if(m[3].toUpperCase()==="PM")h+=12;return h;};
+const hourFromTime=(value:string)=>{const m=value.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);if(!m)return new Date().getHours();let h=Number(m[1])%12;if(m[3].toUpperCase()==="PM")h+=12;return h;};
 const statusClass=(s:Status)=>s.toLowerCase().replace(" ","-");
 function Brand({small=false}:{small?:boolean}){return <div className={"brand"+(small?" brand-small":"")}>cageside</div>}
 export default function App(){
