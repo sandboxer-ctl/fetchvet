@@ -9,3 +9,5 @@
 .record-note{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;margin:16px 0;border-radius:12px;background:#eef3ff;color:#687ba5;font-size:10px;line-height:1.5}.primary:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
 
 .inline-vet{width:92px;min-width:0;border:0;border-bottom:1px solid #cbd7f1;background:transparent;color:#71809d;font:inherit;padding:1px 2px;outline:none}.inline-vet:focus{border-bottom-color:#3569f0;outline:none}
+
+.login-modal{width:min(100%,480px)}.access-copy{font-size:11px;line-height:1.6;color:#7d8aa4}.login-modal .actions{margin-top:16px}
