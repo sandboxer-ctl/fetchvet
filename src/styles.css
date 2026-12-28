@@ -432,3 +432,21 @@ input,textarea,select,.patient-fields input,.patient-fields select{
 }
 
 /* Final verified preview sync: centered hospital label and date-only treatment header. */
+
+
+/* Selected controls use the true cageside primary blue */
+:root{--cageside-primary:#1769d2}
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on{
+  background:#1769d2!important;
+  border-color:#1769d2!important;
+  color:#fff!important;
+  box-shadow:0 2px 7px rgba(23,105,210,.2)!important;
+}
+.sheet-filters button.active b{color:#fff!important}
+.sheet-filters button:not(.active):hover,
+.units button:not(.on):hover,
+.cpr-picker button:not(.on):hover{
+  border-color:rgba(23,105,210,.45)!important;
+}
