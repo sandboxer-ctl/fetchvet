@@ -1,3 +1,4 @@
+import type React from 'react'
 import {useMemo,useState} from 'react'
 import {Activity,AlertCircle,ArrowRight,Bell,CalendarDays,Check,ChevronDown,ChevronRight,Clock3,ClipboardList,Filter,HeartPulse,LayoutDashboard,Menu,MoreHorizontal,PawPrint,Plus,Search,Settings,ShieldCheck,Stethoscope,Users,X,Zap} from 'lucide-react'
 
