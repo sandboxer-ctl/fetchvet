@@ -23,8 +23,6 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
   const patient=input.patient&&typeof input.patient==="object"?input.patient:{};
   const entries=Array.isArray(input.entries)?input.entries.slice(0,100):[];
   const transcript=typeof input.transcript==="string"?input.transcript.slice(0,12000):"";
-  const clientConversation=typeof input.clientConversation==="string"?input.clientConversation.slice(0,12000):"";
-  const clientCommunication=typeof input.clientCommunication==="string"?input.clientCommunication.slice(0,12000):"";
   const tone=input.tone==="Clinical"||input.tone==="Friendly"?input.tone:"Professional";
   const vitals=input.recordedVitals&&typeof input.recordedVitals==="object"?input.recordedVitals:{};
   const source=JSON.stringify({patient,entries,transcript,recordedVitals:vitals});
@@ -72,6 +70,8 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
   const soap=input.soap&&typeof input.soap==="object"?input.soap:{};
   const entries=Array.isArray(input.entries)?input.entries.slice(0,100):[];
   const transcript=typeof input.transcript==="string"?input.transcript.slice(0,12000):"";
+  const clientConversation=typeof input.clientConversation==="string"?input.clientConversation.slice(0,12000):"";
+  const clientCommunication=typeof input.clientCommunication==="string"?input.clientCommunication.slice(0,12000):"";
   const tone=input.tone==="Clinical"||input.tone==="Friendly"?input.tone:"Professional";
   const source=JSON.stringify({patient,soap,entries,transcript,clientConversation,clientCommunication});
   const toneInstruction=tone==="Clinical"?"Use concise clinical language.":tone==="Friendly"?"Use warm, plain language suitable for a pet owner while preserving medical accuracy.":"Use clear, professional, owner-facing language.";
