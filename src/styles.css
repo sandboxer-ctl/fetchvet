@@ -2212,3 +2212,62 @@ button.primary:hover,.primary:hover{
 }
 .settings-panel .settings-hint{font-size:10px;color:#71839a;margin:4px 0 10px}
 .settings-panel textarea{width:100%;box-sizing:border-box;resize:vertical}
+
+
+/* User typography spec: Arial everywhere except the cageside wordmark. */
+html,body,#root,body *:not(.brand):not(.brand *):not(.brand-period){
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+body,body *{
+  font-size:10px!important;
+}
+body h1,body h2,body h3,body h4,body p,body label,body button,
+body input,body select,body textarea,body span,body small,body strong,
+body b,body i,body li,body td,body th{
+  font-size:10px!important;
+}
+body .brand,body .brand *,body .brand-period{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+}
+body .brand{font-size:14px!important}
+body .page-head h1,body .page h1,body .sheet-head h2,
+body .sheet-overview h2,body .treatment-current-time h1{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;font-weight:700!important;
+}
+body .patient-row .pet-name{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important}
+body .patient-row .patient-card-cpr,
+body .patient-row .pet-info>span,
+body .patient-row .pet-weight,
+body .patient-row .pet-owner-last,
+body .patient-row .pet-flags,
+body .patient-row .whiteboard-status,
+body .patient-row .whiteboard-status select,
+body .patient-row .whiteboard-status input{
+  font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;
+}
+/* Restore a compact, content-sized whiteboard status selector; prior
+   late flex rules constrained the whole flags column to 96/112px. */
+.patient-row .pet-flags{
+  flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+}
+.patient-row .whiteboard-status{
+  display:block!important;flex:0 0 auto!important;min-width:0!important;
+}
+.patient-row .whiteboard-status select{
+  display:block!important;width:auto!important;min-width:132px!important;
+  max-width:170px!important;height:34px!important;min-height:34px!important;
+  padding:6px 9px!important;font-size:12px!important;box-sizing:border-box!important;
+}
+.patient-row .whiteboard-other-status{
+  width:100%!important;max-width:170px!important;font-size:12px!important;
+}
+.patient-row .pet-name-line .patient-card-cpr,
+.patient-row .pet-info>span,
+.patient-row .pet-info .pet-weight{font-size:12px!important}
+.patient-row .pet-name-line .pet-name{font-size:14px!important}
+.patient-row svg,.patient-row button svg,.bottom-icon-nav svg,
+.top-appbar svg,.page-head svg,.icon-only-action svg{
+  width:14px!important;height:14px!important;
+  min-width:14px!important;min-height:14px!important;
+}
