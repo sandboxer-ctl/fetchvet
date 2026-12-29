@@ -1158,3 +1158,8 @@ body{
 .signup-title{margin-bottom:7px}
 .patient-fields .dob-field{grid-column:span 2}
 .patient-fields .estimate-field,.patient-fields .cpr-field{min-width:0}
+
+.create-account-action{display:flex;flex-direction:column;align-items:center;gap:7px;margin:14px 0 2px;padding-top:13px;border-top:1px solid rgba(111,158,211,.16)}
+.create-account-action>span{color:#758ca5;font:500 11px Arial,sans-serif}
+.create-account-action>button{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid rgba(67,131,203,.28);border-radius:11px;background:linear-gradient(110deg,#e5f2ff,#d8eaff);color:#286bb4;font:700 13px Arial,sans-serif;box-shadow:0 4px 12px rgba(71,129,191,.08)}
+.create-account-action>button:active{background:#cfe4fc}
