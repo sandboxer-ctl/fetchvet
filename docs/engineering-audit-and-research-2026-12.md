@@ -35,9 +35,10 @@ Reviewed the complete tracked tree at the branch head, including the application
 
 1. Extracted medication dose/volume arithmetic into `src/services/calculations/medication.js`, with TypeScript declarations. The module rejects missing, non-positive, non-finite, unsupported-unit and malformed concentration inputs. It supports kg/lb, mg/kg, mcg/kg, direct mg/mcg, mg/mL and mcg/mL.
 2. Added automated tests for conversions, invalid input, concentration parsing and display rounding.
-3. Added additive migration `0002_canonical_encounters_and_administration.sql` for encounters, structured exam findings, encounter vitals, treatment orders, scheduled administrations, append-only administration events, diagnostic orders/results, clinical source records, versioned encounter documents, sessions, recovery tokens and user preferences.
+3. Added a provider interface and Cloudflare Workers AI adapter in `worker/ai/provider.ts`; current drafts now pass through that adapter. This is an extension point, not a claim that OpenAI, Claude or Gemini adapters are implemented.
+4. Added additive migration `0002_canonical_encounters_and_administration.sql` for encounters, structured exam findings, encounter vitals, treatment orders, scheduled administrations, append-only administration events, diagnostic orders/results, clinical source records, versioned encounter documents, sessions, recovery tokens and user preferences.
 4. Added schema tests for hospital boundary constraints, order/administration separation and append-only administration/source history.
-5. Corrected the SOAP request so patient weight and unit, presenting complaint, owner-reported history, medications and physical-exam findings are included in the source payload. Updated the Worker prompt to use those data in the appropriate SOAP sections without turning unaddressed exam fields into normal findings.
+5. Corrected the SOAP and visit-summary requests so patient weight and unit, presenting complaint, owner-reported history, medications and physical-exam findings are included in the source payload. Updated the Worker prompts to use those data in the appropriate sections without turning unaddressed exam fields into normal findings.
 
 **Important:** Migration 0002 is committed as an unapplied migration. It has not been run against a Cloudflare D1 database. The new session and recovery tables are schema groundwork only; there is still no production authentication implementation.
 
