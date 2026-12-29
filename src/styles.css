@@ -2809,3 +2809,114 @@ html,body,#root,body *{
   .patient-row .pet-name-line .pet-owner-last,
   .patient-row .pet-name-line .pet-weight{font-size:14px!important}
 }
+
+
+/* Higher-specificity cleanup for legacy whiteboard card rules. */
+body .patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  grid-template-areas:"mark identity" "actions actions"!important;
+  align-items:center!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:10px!important;
+  gap:7px 9px!important;
+  overflow:visible!important;
+}
+body .patient-row[role="button"]>.pet-mark{grid-area:mark!important}
+body .patient-row[role="button"]>.pet-info{
+  grid-area:identity!important;
+  display:grid!important;
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-row[role="button"]>.pet-flags{
+  grid-area:actions!important;
+  display:flex!important;
+  position:static!important;
+  flex:initial!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+}
+body .patient-row[role="button"] .patient-edit-button,
+body .patient-row[role="button"] .whiteboard-treatment-button{
+  position:static!important;
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-row[role="button"] .whiteboard-status{
+  display:block!important;
+  position:static!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+body .patient-row[role="button"] .whiteboard-status select{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+}
+body .patient-row[role="button"] .pet-name-line{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  min-height:18px!important;
+  width:100%!important;
+}
+body .patient-row[role="button"] .pet-name-line .pet-weight{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+}
+body .patient-row[role="button"] .patient-card-cpr{
+  position:static!important;
+  align-self:center!important;
+  flex:0 0 auto!important;
+  order:initial!important;
+  margin:0 0 0 auto!important;
+}
+@media(max-width:560px){
+  body .patient-row[role="button"]{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    grid-template-areas:"mark identity" "actions actions"!important;
+    min-height:0!important;
+    padding:9px!important;
+    gap:7px!important;
+  }
+  body .patient-row[role="button"]>.pet-info{flex:none!important;width:100%!important}
+  body .patient-row[role="button"]>.pet-flags{flex:initial!important;width:100%!important;padding:0!important}
+  body .patient-row[role="button"] .patient-edit-button,
+  body .patient-row[role="button"] .whiteboard-treatment-button{
+    position:static!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+    height:34px!important;
+  }
+}
