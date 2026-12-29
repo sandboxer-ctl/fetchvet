@@ -43,7 +43,7 @@ useEffect(()=>{localStorage.setItem("cageside-demo-patients",JSON.stringify(pati
 useEffect(()=>{const t=window.setInterval(()=>setActiveTime(now()),30000);return()=>window.clearInterval(t)},[]);
 const notify=(m:string)=>{setToast(m);window.setTimeout(()=>setToast(""),2300)};
 const savePatient=(p:Patient)=>{setPatient(p);setPatients(old=>old.map(x=>x.id===p.id?p:x))};
-const openPatient=(p:Patient)=>{setPatient(p);setCat("All");setSheetView("due");setSkipEntryId(null);setSkipReason("");setPage("sheet")};
+const openPatient=(p:Patient)=>{setPatient(p);setCat("All");setSkipEntryId(null);setSkipReason("");setPage("sheet")};
 const visible=useMemo(()=>patients.filter(p=>[p.name,p.ownerLast,p.id,p.location,p.vet].join(" ").toLowerCase().includes(query.toLowerCase())),[patients,query]);
 const criticalPatients=visible.filter(p=>p.priority==="Critical");
 const overduePatients=visible.filter(p=>p.entries.some(e=>e.status==="Overdue"));
