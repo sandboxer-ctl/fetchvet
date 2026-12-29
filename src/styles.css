@@ -3654,3 +3654,19 @@ body .unified-dictate>button{
   .patient-row.sheet-patient-card{gap:8px!important}
   .patient-weight-age{flex-basis:58px!important;width:58px!important;min-width:58px!important}
 }
+
+
+/* Center the patient identity line within each patient card. */
+.patient-row .pet-info{
+  align-items:center!important;
+  text-align:center!important;
+}
+.patient-row .pet-info .pet-name-line{
+  width:100%!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.patient-row .pet-info>span{
+  width:100%!important;
+  text-align:center!important;
+}
