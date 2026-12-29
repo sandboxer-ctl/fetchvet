@@ -3152,3 +3152,32 @@ body .soap-mode-row>button{
 }
 body .soap-mode-row>button{width:37px!important;min-width:37px!important}
 body .soap-mode-row{grid-template-columns:minmax(0,1fr) 37px!important}
+
+
+/* User-requested final patient-card, DOB, exam-mode, navigation and header refinements. */
+.sheet-page .sheet-sticky>.sheet-page-head{display:none!important}
+.patient-row.sheet-patient-card{
+  grid-template-columns:58px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "actions actions"!important;
+  position:relative!important;
+  padding:10px!important;
+  padding-top:31px!important;
+}
+.sheet-patient-card>.sheet-weight{
+  grid-area:weight!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;min-width:0!important;min-height:38px!important;padding:4px!important;
+  border-radius:9px!important;background:linear-gradient(110deg,#dcecff 0%,#f7fbff 100%)!important;
+  color:#243b54!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;text-align:center!important;white-space:nowrap!important;
+}
+.sheet-patient-card>.pet-info{grid-area:identity!important}
+.sheet-patient-card .patient-card-cpr{position:absolute!important;top:7px!important;right:10px!important;z-index:2!important;margin:0!important;font:700 10px/1 Arial,Helvetica,sans-serif!important}
+.sheet-patient-card>.pet-flags{grid-area:actions!important}
+body .patient-fields .dob-field{grid-column:span 1!important;width:100%!important;max-width:none!important;min-width:0!important}
+body .patient-fields .dob-field>.dob-line{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;align-items:center!important;gap:8px!important;width:100%!important}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{width:100%!important;min-width:0!important;height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;padding:7px 8px!important;font:14px Arial,Helvetica,sans-serif!important}
+body .patient-fields .dob-field .estimate-check{font:12px/16px Arial,Helvetica,sans-serif!important;white-space:nowrap!important}
+.exam-mode-options{justify-content:flex-start!important;margin:0 0 14px!important}
+.exam-mode-options .summary-choice{flex:1 1 0!important;min-height:36px!important}
+.top-hospital{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center!important;width:max-content!important;max-width:100%!important;padding:6px 13px!important;border:1px solid rgba(115,164,218,.22)!important;border-radius:10px!important;background:linear-gradient(110deg,#dcecff 0%,#f8fbff 100%)!important;color:#416b99!important;box-shadow:0 2px 7px rgba(93,137,183,.10)!important}
+.bottom-icon-nav button:not(.always-back) span{text-transform:uppercase!important}
+.page-head h1{text-transform:uppercase!important}
