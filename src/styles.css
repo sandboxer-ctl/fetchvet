@@ -1644,3 +1644,11 @@ body .dob-age {
 .patient-detail-grid b{font-size:11px;font-weight:600;color:#253744;overflow-wrap:anywhere;white-space:pre-wrap}
 .patient-detail-grid .detail-full{grid-column:1/-1}
 @media(max-width:560px){.patient-detail-modal{max-height:88svh}.patient-detail-grid{gap:7px}.patient-detail-grid>div{padding:7px}.patient-detail-grid b{font-size:10px}}
+
+/* Stronger cageside wordmark and glanceable patient weight. */
+.top-appbar .brand{font-size:clamp(29px,8vw,36px)!important;letter-spacing:-2px!important;line-height:1!important}
+.pet-info>b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px}
+.pet-info>b .pet-weight{font-size:10px!important;font-weight:800!important;color:#397fc0!important;margin-left:2px!important;white-space:nowrap}
+.sheet-weight-edit{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;padding:3px 6px;background:#eaf3ff;color:#2865a5;font:700 10px Arial,sans-serif;cursor:pointer}
+.sheet-weight-edit span{font-size:7px;letter-spacing:.5px;color:#6f91b4}
+@media(max-width:420px){.top-appbar .brand{font-size:clamp(27px,8.5vw,32px)!important;letter-spacing:-1.8px!important}.pet-info>b .pet-weight{font-size:9px!important}.sheet-weight-edit{font-size:9px}}
