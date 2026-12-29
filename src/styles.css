@@ -3235,3 +3235,56 @@ body .patient-fields .dob-field .estimate-check{font:12px/16px Arial,Helvetica,s
   width:100%!important;box-sizing:border-box!important;font:14px Arial,Helvetica,sans-serif!important;color:#303b46!important;
 }
 .template-editor-page .template-edit-fields textarea{min-height:180px!important}
+
+
+/* Remove page-title spacing while retaining page actions. */
+.page-tools{display:flex!important;justify-content:flex-end!important;align-items:center!important;min-height:0!important;margin:0 0 12px!important}
+.patient-row.sheet-patient-card{
+  display:grid!important;
+  grid-template-columns:58px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "actions actions"!important;
+  align-items:center!important;
+  gap:7px 10px!important;
+  position:relative!important;
+  padding:31px 10px 10px!important;
+}
+.sheet-patient-card>.sheet-weight{
+  grid-area:weight!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:58px!important;min-width:58px!important;min-height:38px!important;
+  padding:4px!important;border-radius:9px!important;
+  background:linear-gradient(110deg,#dcecff 0%,#f7fbff 100%)!important;
+  color:#243b54!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+.sheet-patient-card>.pet-info{grid-area:identity!important;min-width:0!important}
+.sheet-patient-card .pet-name-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0 5px!important}
+.sheet-patient-card .pet-owner-last{margin-left:5px!important}
+.sheet-patient-card .patient-card-cpr{
+  position:absolute!important;top:7px!important;right:10px!important;
+  z-index:3!important;margin:0!important;font:700 10px/1 Arial,Helvetica,sans-serif!important;
+}
+.sheet-patient-card>.pet-flags{
+  grid-area:actions!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;gap:6px!important;
+  width:100%!important;min-width:0!important;
+}
+body .soap-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;justify-content:center!important;
+  gap:9px!important;width:min(100%,640px)!important;
+  margin:14px auto 2px!important;
+}
+body .soap-actions>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:5px 7px!important;box-sizing:border-box!important;
+  white-space:normal!important;text-align:center!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+@media(max-width:390px){
+  body .soap-actions{gap:6px!important}
+  body .soap-actions>button{font-size:11px!important;padding:4px!important}
+}
