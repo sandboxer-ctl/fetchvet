@@ -10,7 +10,7 @@ export type JsonSchema = {
 export type StructuredGenerationRequest = {
   system: string;
   user: string;
-  schema: JsonSchema;
+  schema: Record<string, unknown>;
   maxTokens: number;
   temperature: number;
 };
