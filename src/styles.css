@@ -3288,3 +3288,88 @@ body .soap-actions>button{
   body .soap-actions{gap:6px!important}
   body .soap-actions>button{font-size:11px!important;padding:4px!important}
 }
+
+
+/* Match all Manual entry / AI scribe controls to the Visit Summary buttons. */
+body .summary-mode-options,
+body .soap-mode-row,
+body .exam-mode-options,
+body .communication-modes{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .summary-mode-options .summary-choice,
+body .soap-mode-row .summary-choice,
+body .exam-mode-options .summary-choice,
+body .communication-modes .summary-choice{
+  display:inline-flex!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+body .summary-mode-options .summary-choice svg,
+body .soap-mode-row .summary-choice svg,
+body .exam-mode-options .summary-choice svg,
+body .communication-modes .summary-choice svg{
+  width:14px!important;height:14px!important;flex:none!important;
+}
+body .soap-mode-row{display:flex!important;grid-template-columns:none!important}
+body .soap-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  justify-content:center!important;
+  justify-items:stretch!important;
+  align-items:stretch!important;
+  width:min(100%,640px)!important;
+  margin:14px auto 2px!important;
+}
+body .soap-actions>button{
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:5px 7px!important;text-align:center!important;justify-content:center!important;
+}
+
+/* Patient weight occupies the former initial position; CPR stays at the top-right. */
+.patient-row>.whiteboard-weight{
+  grid-area:mark!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:30px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#111!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-row:not(.sheet-patient-card)>.pet-flags>.patient-card-cpr{
+  position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  z-index:4!important;
+  margin:0!important;
+}
+@media(max-width:390px){
+  body .soap-actions{gap:6px!important}
+  body .soap-actions>button{font-size:11px!important;padding:4px!important}
+}
