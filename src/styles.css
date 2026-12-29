@@ -2163,3 +2163,20 @@ body .patient-fields .dob-field>.dob-age-row{display:flex!important;justify-cont
 body .patient-fields .dob-field>.dob-age-row>span{display:none!important}
 body .patient-fields .dob-field>.dob-age-row>strong{display:block!important;width:100%!important;text-align:center!important;font-size:12px!important;font-weight:700!important}
 body .patient-fields .dob-field>.estimated-age-input{margin-top:7px!important}
+
+
+/* Blue action gradients run consistently dark-left to light-right. */
+.primary,
+.login-card .primary,
+button.primary,
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on,
+.flow-filters button.active,
+.icon-button.primary,
+.order-type-toggle button.active{
+  background:linear-gradient(90deg,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+}
+.primary:hover,button.primary:hover{
+  background:linear-gradient(90deg,#0646a5 0%,#155fca 55%,#3184e5 100%)!important;
+}
