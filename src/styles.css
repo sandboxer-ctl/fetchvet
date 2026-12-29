@@ -2064,3 +2064,60 @@ body .patient-fields .dob-field>.estimated-age-input>input{
 @media(max-width:360px){
   .patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important}
 }
+
+
+/* Consistent icon system across the app: one 20px glyph, one stroke and tint. */
+.top-appbar button svg,
+.bottom-icon-nav button svg,
+.page-head button svg,
+.icon-only-action svg,
+.scribe-controls button svg,
+.patient-info-icon svg,
+.patient-edit-button svg,
+.whiteboard-treatment-button svg,
+.draft-order-tools button svg{
+  width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
+  stroke-width:1.8!important;
+}
+.top-appbar .top-user .account-button{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  color:#8196b1!important;padding:0!important;box-shadow:none!important;
+}
+.top-appbar .top-user .account-button svg{width:20px!important;height:20px!important}
+.bottom-icon-nav button:not(.always-back) svg{width:20px!important;height:20px!important}
+.bottom-icon-nav .always-back svg{width:20px!important;height:20px!important}
+.page-head h1,.page h1,.treatment-current-time h1{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:24px!important;font-weight:900!important;letter-spacing:-.025em!important;
+  line-height:1.15!important;text-transform:none!important;
+}
+.treatment-current-time h1{font-size:24px!important}
+@media(max-width:560px){
+  .brand,.brand .brand-word,.page-head h1,.page h1,.treatment-current-time h1{font-size:21px!important}
+  .treatment-current-time h1{font-size:21px!important}
+}
+/* Icon-only actions retain accessible names and generous tap targets. */
+.icon-only-action{
+  display:inline-grid!important;place-items:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  padding:0!important;gap:0!important;border-radius:12px!important;
+}
+.icon-only-action svg{width:20px!important;height:20px!important}
+.summary-mode-options{display:flex!important;align-items:center!important;gap:10px!important}
+.communication-modes{display:flex!important;align-items:center!important;gap:10px!important}
+.communication-modes .icon-only-action{width:40px!important;height:40px!important;min-width:40px!important}
+.client-communication>button[aria-label="Record conversation"],
+.client-communication>button[title="Record conversation"]{
+  min-height:40px!important;padding:0 14px!important;
+}
+.pet-name-line .patient-info-icon{
+  display:inline-grid!important;place-items:center!important;flex:none!important;
+  width:24px!important;height:24px!important;min-width:24px!important;
+  padding:0!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;color:#8196b1!important;box-shadow:none!important;
+}
+.pet-name-line .patient-info-icon svg{width:17px!important;height:17px!important}
+.pet-name-line .pet-weight{margin-left:7px!important}
+.pet-name-line .patient-card-cpr{margin-left:auto!important;flex:none!important}
