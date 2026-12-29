@@ -3587,3 +3587,70 @@ body .summary-actions>button{
   max-height:40px!important;
   padding:0 12px!important;
 }
+
+
+/* Patient identity: weight sits in a dedicated left column, with age directly below. */
+.patient-row:not(.sheet-patient-card),
+.patient-row.sheet-patient-card{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+}
+.patient-weight-age{
+  display:flex!important;
+  flex:0 0 64px!important;
+  width:64px!important;
+  min-width:64px!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:4px!important;
+  align-self:stretch!important;
+  padding:2px 0!important;
+  color:#263b54!important;
+  text-align:left!important;
+}
+.patient-weight-age .whiteboard-weight{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-weight-age>small:not(.whiteboard-weight){
+  display:block!important;
+  margin:0!important;
+  color:#566779!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-weight-age+.pet-info{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.patient-weight-age+.pet-info .pet-name-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:0 8px!important;
+}
+
+/* Every Dictate with AI control is aligned to the right edge of its panel. */
+body .unified-dictate{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%!important;
+  margin-left:auto!important;
+  text-align:right!important;
+}
+body .unified-dictate>button{
+  margin-left:auto!important;
+}
+@media(max-width:560px){
+  .patient-row:not(.sheet-patient-card),
+  .patient-row.sheet-patient-card{gap:8px!important}
+  .patient-weight-age{flex-basis:58px!important;width:58px!important;min-width:58px!important}
+}
