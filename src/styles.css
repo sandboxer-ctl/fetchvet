@@ -3373,3 +3373,60 @@ body .soap-actions>button{
   body .soap-actions{gap:6px!important}
   body .soap-actions>button{font-size:11px!important;padding:4px!important}
 }
+
+
+/* Requested typography and top-bar alignment. */
+html,body,#root,body *:not(.brand):not(.brand *){
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12px!important;
+}
+body h1,body h2,body h3,body .page-head h1,body .sheet-head h2{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+}
+body .brand,body .brand *,body .brand .brand-word,body .brand .brand-period,
+body .top-appbar .brand{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:21.33px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
+body .top-hospital{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:rgba(225,239,255,.65)!important;
+  color:#4b8bd0!important;
+  box-shadow:none!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+body .unified-dictate{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .unified-dictate button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:auto!important;
+  min-width:180px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 14px!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+}
+body .unified-dictate button svg{width:14px!important;height:14px!important}
+body .soap .soap-section-heading{margin-top:0!important}
