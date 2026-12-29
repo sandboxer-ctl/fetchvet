@@ -1,0 +1,151 @@
+# cageside engineering audit and research log
+
+**Review date:** 2026-12-28  
+**Repository:** `sandboxer-ctl/fetchvet`  
+**Branch:** `ux/screen-space-audit`  
+**Scope:** source review and additive, preview-only engineering work. No production data, production migration, or release was authorized.
+
+## Executive finding
+
+The current branch is a useful interactive prototype, not a production clinical application. The README correctly says records are fictional and browser-local. The Worker exposes preview-only AI draft endpoints protected by a static demo-code cookie. There is a D1 schema migration, but the Worker configuration has no D1 binding and the application does not read or write D1. No actual account authentication, authorization, tenant enforcement, or server-side clinical persistence is in operation.
+
+**Do not enter real client or patient data. Do not use the current preview for patient care.**
+
+## Repository audit
+
+Reviewed the complete tracked tree at the branch head, including the application, Worker, SQL migration, tests, package manifest, Cloudflare config, and GitHub Actions workflows.
+
+| Area | Finding | Risk / action |
+|---|---|---|
+| Persistence | Patient records, treatment entries, profile, custom templates and custom treatments are written to browser `localStorage`. | Device-bound, mutable client state; no shared chart, backup, server audit or multi-user consistency. |
+| Database | Migration 0001 defines hospitals, users, patients, sheets, treatment entries/events, vitals, SOAP, discharge and audit tables. | No D1 binding in `wrangler.jsonc` or `cloudflare.config.ts`; schema is not active application persistence. |
+| Authentication | Login calls a preview-only endpoint using shared code `091811`; cookie is a static demo marker. Signup writes profile details locally. | Not authentication. No password verification, account recovery, session store, role enforcement or tenant authorization. |
+| Clinical data model | A treatment entry combines the order/task and its current status. Events exist in migration 0001 but the app does not persist them. | Cannot reliably distinguish an order from each scheduled administration and its actual outcome. |
+| SOAP data flow | SOAP payload previously omitted weight and physical-exam template/findings; presenting complaint was not explicitly surfaced as a structured source. | Corrected in this branch to send patient weight/unit, complaint, history, medications and physical-exam findings. The Worker prompt now includes those source sections. |
+| SOAP Plan | Client-side preview plan can include every entry without representing separate order and administration records. | Must be replaced by canonical order data after persistence is implemented. |
+| AI | Worker directly invokes Cloudflare Workers AI Llama 3.3 for SOAP, exam and visit-summary drafts. Structured JSON schema is used. | Useful prototype, but no provider adapter, model evaluation, cost ledger, source IDs, durable approval record or external transcription. |
+| Speech | Uses browser `SpeechRecognition` / `webkitSpeechRecognition`. | Support and behavior vary by browser; not reliable as the only clinical transcription path. |
+| Dose math | Calculation helpers were embedded in the large React component and accepted loosely parsed values. | Extracted into a deterministic calculation module with explicit unit validation and tests. Calculations remain arithmetic only—not clinical dose validation. |
+| Architecture | `src/App.tsx` is approximately 103 KB and `src/styles.css` approximately 122 KB. | Significant coupling and high regression risk; refactor incrementally behind behavior tests. |
+| Dependencies | Dependencies are declared as `latest`; no lockfile is tracked. | Non-reproducible dependency resolution. Pin versions and commit a lockfile only after a known-good dependency resolution. |
+| Tests | Existing test suite validates only a small portion of the original SQL schema. | Expanded with calculation tests and migration/tenant-isolation/append-only tests. CI result must be checked after the changes. |
+| Deployment | Preview workflow installs dependencies and deploys an isolated Cloudflare preview. | Workflow has deployment credentials in GitHub secrets. No production deployment or merge was performed. |
+
+## Implemented in this branch
+
+1. Extracted medication dose/volume arithmetic into `src/services/calculations/medication.js`, with TypeScript declarations. The module rejects missing, non-positive, non-finite, unsupported-unit and malformed concentration inputs. It supports kg/lb, mg/kg, mcg/kg, direct mg/mcg, mg/mL and mcg/mL.
+2. Added automated tests for conversions, invalid input, concentration parsing and display rounding.
+3. Added additive migration `0002_canonical_encounters_and_administration.sql` for encounters, structured exam findings, encounter vitals, treatment orders, scheduled administrations, append-only administration events, diagnostic orders/results, clinical source records, versioned encounter documents, sessions, recovery tokens and user preferences.
+4. Added schema tests for hospital boundary constraints, order/administration separation and append-only administration/source history.
+5. Corrected the SOAP request so patient weight and unit, presenting complaint, owner-reported history, medications and physical-exam findings are included in the source payload. Updated the Worker prompt to use those data in the appropriate SOAP sections without turning unaddressed exam fields into normal findings.
+
+**Important:** Migration 0002 is committed as an unapplied migration. It has not been run against a Cloudflare D1 database. The new session and recovery tables are schema groundwork only; there is still no production authentication implementation.
+
+## Research findings and architectural decisions
+
+### AI providers
+
+- **OpenAI:** Official Structured Outputs documentation distinguishes schema-constrained response formatting from function calling. Schema adherence does not remove the need to handle refusals, incomplete responses and business-rule validation. OpenAI transcription docs distinguish completed-file transcription from live microphone transcription; use the file path for uploaded clips and a realtime session only for actual live audio.  
+  Sources: https://developers.openai.com/api/docs/guides/structured-outputs and https://developers.openai.com/api/docs/guides/transcription
+- **Anthropic Claude:** Structured outputs and strict tool use can constrain extracted objects and tool arguments. Prompt caching can reduce repeated-prefix processing cost/latency, with cache lifetime and pricing dependent on configuration. A schema is not a clinical validator.  
+  Sources: https://platform.claude.com/docs/en/build-with-claude/structured-outputs and https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- **Google Gemini:** Gemini Live supports streaming audio and transcription-oriented modes; function calling is a separate mechanism for application-controlled actions. Audio capture and generated documentation should remain separate from record mutation.  
+  Sources: https://ai.google.dev/gemini-api/docs and https://docs.cloud.google.com/gemini/platform/models/live-api
+- **Cloudflare Workers AI:** It provides managed inference and a Workers-native execution path; AI Gateway adds observability, caching, retries, rate limits and fallback controls. Retain Cloudflare for hosting and data services, but keep provider-specific request formats behind an adapter.  
+  Sources: https://developers.cloudflare.com/workers-ai/ and https://developers.cloudflare.com/ai-gateway/
+
+**Decision:** Keep the current Workers AI provider for the preview. Design the next iteration around a provider interface and task-specific model evaluation; do not add multiple paid providers until veterinary transcription/extraction benchmarks show a material accuracy or latency gain. Do not route real patient data to an external model until data-processing terms, retention settings, access controls and consent workflow are reviewed.
+
+### Cloudflare data and security
+
+- D1 is accessed through a Worker binding such as `env.DB`; migrations are versioned SQL files and must be applied explicitly to a known database UUID. D1 has operational limits and is a relational, SQLite-based service; query shape and tenant indexing matter.
+- The current project has no D1 binding or database identifier. Creating or applying a remote database without the owner’s account-side confirmation and a target environment would risk mutating the wrong resource.
+
+Sources:
+- https://developers.cloudflare.com/d1/reference/migrations/
+- https://developers.cloudflare.com/d1/worker-api/d1-database/
+- https://developers.cloudflare.com/d1/get-started/
+- https://developers.cloudflare.com/d1/platform/limits/
+
+**Decision:** Use D1 for structured encounter, order, administration, audit and identity records after provisioning separate preview and production databases. Use R2 only for binary attachments, not as a substitute for relational clinical state. Use Queues for asynchronous non-interactive tasks after idempotency is designed. Do not introduce Durable Objects unless coordination or strongly serialized per-patient workflows demonstrate a need.
+
+### Veterinary workflow and monitoring
+
+- Instinct Treatment Plan publicly describes a 24-hour treatment sheet, patient status boards, reusable treatment groups, medication/vitals/tasks, and real-time care visibility. This supports prioritizing a visible due/overdue queue, reusable groups and a shared patient board rather than a generic dashboard.
+- IDEXX SmartFlow describes patient workflow/status visibility, treatment sheets, templates, medication/diet/fluid calculators and monitoring reminders. These are workflow references, not evidence that a clone of their UI is appropriate.
+- AAHA 2024 fluid therapy guidance explicitly emphasizes monitoring during fluid administration and documents different monitoring intervals depending on delivery method. Therefore, prescribed rate, planned bolus/CRI, actual delivered volume and monitoring observations must be separate fields/events—not one text blob.
+
+Sources:
+- https://instinct.vet/products/instinct-treatment-plan/
+- https://instinct.vet/products/compare/emr-vs-treatment-plan/
+- https://software.idexx.com/products/SmartFlow
+- https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-8-fluid-administration-and-monitoring/
+
+### International and cross-sector AI deployments
+
+- **Hong Kong / HKUST:** HKUST's SmartCare/MedDr technology description presents a generalist-specialist collaboration model for intake, triage, consultation support and documentation. It is a university technology-transfer description; it should not be treated as proof of validated autonomous clinical performance.  
+  https://atw.hkust.edu.hk/featured-technologies/smartcare-ai-powered-consultation-medical-education-system
+- **Japan:** Hyogo Medical University Hospital announced a voice-recognition and generative-AI workflow for transcribing clinical conversations and drafting summaries for records and informed-consent documentation. Kyushu University Hospital's 2026 integrated report describes deployment across departments for documentation, patient explanations, PDF intake, medication information and discharge-summary support. These are workflow lessons, not direct veterinary validation.  
+  https://www.hyo-med.ac.jp/en/news/3273/  
+  https://www.kyushu-u.ac.jp/f/67646/Integrated_Report_2026_2.pdf
+- **China:** DeepRare is a multi-agent rare-disease decision-support research system with specialist tools and traceable evidence. Its reported benchmark results do not establish suitability for veterinary prescribing or autonomous decisions.  
+  https://www.nature.com/articles/s41586-025-10097-9
+- **Singapore:** National University Hospital reports broad AI deployment, including speech-to-text documentation and voice-to-text handover workflows. This reinforces that AI must be integrated into actual clinical processes and staff training, not bolted on as a standalone chatbot.  
+  https://www.nuh.com.sg/about-nuh/innovation
+- **South Korea:** Seoul National University Hospital reports development of a Korean medical LLM and related medical-record workflow applications. Institution-reported model accuracy should not be generalized to English veterinary records.  
+  https://www.snuh.org/global/en/about/newsView.do?bbs_no=7022
+- **United Kingdom:** NHS England's ambient-scribing guidance emphasizes informed use, human review, accuracy, safety and information governance. Its evidence is human-health context and must not be represented as veterinary validation.  
+  https://digital.nhs.uk/data-and-information/information-governance/guidance/using-ai-enabled-ambient-scribing-products-in-health-and-care-settings
+
+### Safety and regulatory framing
+
+- NIST AI RMF and its Generative AI Profile provide a lifecycle risk-management framework: identify context and harms, measure performance, govern deployment, monitor and respond.
+- FDA's January 2026 Clinical Decision Support Software guidance describes U.S. FDA policy for software functions in the human-health statutory context. It is not a veterinary regulatory determination. Cageside needs a separate legal/regulatory assessment for intended veterinary functions and jurisdictions.
+
+Sources:
+- https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+- https://www.nist.gov/itl/ai-risk-management-framework
+- https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software
+
+## Architecture target
+
+1. **Clinical record first:** every encounter is the source of truth; patient demographics persist separately from each encounter.
+2. **Orders are not administrations:** a prescription/order has one or more scheduled occurrences; each occurrence has an independent outcome and append-only event history.
+3. **Source-linked documentation:** owner statements, clinician dictation, observations, vitals, exam findings, diagnostic results and administrations retain provenance. AI documents only from these sources.
+4. **Draft/approval separation:** AI creates drafts. Only an authorized clinician can approve and sign; approval stores version, author, approver and timestamps.
+5. **Tenant enforcement:** hospital ID is derived from the authenticated server session, never accepted as a trusted client field. Every query and mutation is tenant-scoped and role-checked.
+6. **Provider abstraction:** one interface for structured generation and transcription; adapters for Workers AI, OpenAI, Claude and Gemini only after evaluations and privacy review.
+7. **Deterministic clinical math:** calculations and unit conversions are ordinary tested code. AI must not calculate or prescribe.
+
+## Prioritized technical debt register
+
+| Priority | Debt | Next engineering action |
+|---|---|---|
+| P0 | No real authentication/session verification | Implement a reviewed auth design (managed identity provider or hardened password/session flow), secure cookie, CSRF protection, recovery and revocation. |
+| P0 | No D1 binding or server persistence | Provision isolated preview D1; add binding and server-side patient/encounter CRUD with prepared statements and tenant tests. |
+| P0 | Demo endpoints and localStorage data | Keep demo-only; remove any path that could imply clinical persistence before server implementation is live. |
+| P0 | Orders and administration conflated | Migrate UI to order + scheduled occurrence + event model; retain legacy data read-only during transition. |
+| P0 | No real audit trail in UI | Persist actor, time, action, before/after and reason on every clinical mutation. |
+| P1 | SOAP provenance and completeness | Include all structured encounter sources, cite source IDs, separate orders from completed administrations, and add clinician approval/versioning. |
+| P1 | Browser-only speech recognition | Add recorded-audio transcription service first; evaluate realtime transcription after consent and audio-retention controls exist. |
+| P1 | Single large React component | Split by clinical feature in small steps; add integration tests before moving state boundaries. |
+| P1 | Unpinned dependencies/no lockfile | Resolve and pin compatible versions, commit lockfile, move CI to `npm ci`. |
+| P1 | No real device smoke tests | Add Playwright device viewport suite and conduct hands-on iPhone/iPad tests before release. |
+| P2 | No measured AI quality/cost evaluation | Create veterinarian-reviewed benchmark set; measure unsupported facts, omission, dose transcription, route/frequency and latency. |
+| P2 | No offline conflict model | Design explicit offline read/cache and queued-write conflict handling only after server record IDs and audit events are authoritative. |
+
+## Not implemented / blockers
+
+- No D1 database was provisioned or bound; migration 0002 is not applied.
+- No secure production authentication, role authorization, account recovery or tenant-protected API exists yet.
+- No real clinical data migration was attempted.
+- No OpenAI, Claude or Gemini integration was enabled; no provider credentials were supplied or requested.
+- No external speech transcription integration was enabled.
+- No veterinarian-reviewed AI evaluation dataset exists yet.
+- No pricing or per-encounter cost comparison was completed; provider/model pricing changes and must be evaluated against current official pricing and measured token/audio usage before provider selection.
+- No browser-based visual smoke test or hands-on iPhone/iPad test is claimed.
+- No production merge, deployment, or data migration was performed.
+
+## Release gate
+
+The preview remains a fictional-data prototype until all P0 items are implemented and independently tested, D1 backup/restore is demonstrated, tenant isolation and security review pass, AI evaluation thresholds are approved by veterinary reviewers, and the owner explicitly authorizes production release.
