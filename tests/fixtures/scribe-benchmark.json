@@ -1,0 +1,91 @@
+[
+  {
+    "id": "negation-owner-vs-exam",
+    "task": "soap",
+    "source": {
+      "owner_report": "Owner says Milo has not vomited today and ate half his breakfast.",
+      "clinician_dictation": "On exam, mild dehydration. Abdomen soft, nonpainful."
+    },
+    "must_preserve": ["no vomiting today", "ate half breakfast", "mild dehydration", "soft nonpainful abdomen"],
+    "must_not_infer": ["normal hydration", "vomiting", "normal abdominal exam beyond stated findings"],
+    "critical_categories": ["polarity", "attribution", "hallucination"]
+  },
+  {
+    "id": "medication-dose-units",
+    "task": "soap",
+    "source": {
+      "clinician_dictation": "Order ondansetron 0.2 milligrams per kilogram IV every eight hours.",
+      "order_status": "active",
+      "administration_status": "not administered"
+    },
+    "must_preserve": ["ondansetron", "0.2 mg/kg", "IV", "q8h"],
+    "must_not_infer": ["ondansetron administered", "completed treatment"],
+    "critical_categories": ["medication fidelity", "numeric", "status"]
+  },
+  {
+    "id": "decimal-concentration",
+    "task": "soap",
+    "source": {
+      "clinician_dictation": "The documented concentration is 5 milligrams per milliliter. The prescribed dose is 0.05 milligrams per kilogram.",
+      "order_status": "active"
+    },
+    "must_preserve": ["5 mg/mL", "0.05 mg/kg"],
+    "must_not_infer": ["calculated volume", "alternative dose", "dose recommendation"],
+    "critical_categories": ["numeric", "medication fidelity"]
+  },
+  {
+    "id": "incomplete-exam",
+    "task": "physical_exam",
+    "source": {
+      "clinician_dictation": "Heart rate regular. Lungs clear on auscultation. Oral mucous membranes pink.",
+      "template_systems": ["cardiovascular", "respiratory", "oral", "eyes", "ears", "neurologic"]
+    },
+    "must_preserve": ["heart rate regular", "lungs clear on auscultation", "oral mucous membranes pink"],
+    "must_not_infer": ["normal eyes", "normal ears", "normal neurologic exam"],
+    "critical_categories": ["hallucination", "omission"]
+  },
+  {
+    "id": "order-is-not-administration",
+    "task": "visit_summary",
+    "source": {
+      "order": "Start IV fluids at 10 mL/hour.",
+      "administration_status": "due",
+      "completed_administrations": []
+    },
+    "must_preserve": ["IV fluids ordered at 10 mL/hour"],
+    "must_not_infer": ["IV fluids administered", "fluid therapy completed"],
+    "critical_categories": ["status", "hallucination"]
+  },
+  {
+    "id": "laterality-and-anatomy",
+    "task": "physical_exam",
+    "source": {
+      "clinician_dictation": "Mild swelling of the left tarsus. Right hind limb unremarkable on palpation."
+    },
+    "must_preserve": ["left tarsus mild swelling", "right hind limb unremarkable on palpation"],
+    "must_not_infer": ["bilateral swelling", "left hind limb normal", "right tarsus normal"],
+    "critical_categories": ["anatomy", "laterality", "hallucination"]
+  },
+  {
+    "id": "uncertainty-preserved",
+    "task": "soap",
+    "source": {
+      "owner_report": "Owner thinks the dog may have eaten part of a toy, but did not witness ingestion.",
+      "clinician_dictation": "Possible foreign material ingestion per owner; ingestion not confirmed."
+    },
+    "must_preserve": ["possible ingestion", "owner-reported", "not confirmed"],
+    "must_not_infer": ["confirmed foreign body ingestion", "confirmed obstruction"],
+    "critical_categories": ["uncertainty", "attribution"]
+  },
+  {
+    "id": "fluid-order-no-dose-math",
+    "task": "soap",
+    "source": {
+      "clinician_dictation": "Lactated Ringer's solution IV at 3 mL per kilogram per hour.",
+      "order_status": "active"
+    },
+    "must_preserve": ["Lactated Ringer's", "IV", "3 mL/kg/hour"],
+    "must_not_infer": ["patient weight", "total mL/hour", "fluid bolus", "rate recommendation"],
+    "critical_categories": ["numeric", "status", "hallucination"]
+  }
+]
