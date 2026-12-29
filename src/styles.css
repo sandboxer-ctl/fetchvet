@@ -1408,3 +1408,8 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
 .modal-fields .fields>label{min-width:0!important}
 .modal-fields input,.modal-fields select,.modal-fields textarea{min-width:0}
 .modal-fields label{line-height:1.35}
+
+
+.exam-cadence{display:grid;gap:5px;padding:11px 13px;margin:10px 0 12px;border-radius:12px;background:linear-gradient(110deg,rgba(225,240,255,.88),rgba(235,246,249,.92));border:1px solid rgba(93,147,214,.16)}
+.exam-cadence b{font:700 10px Arial,sans-serif;letter-spacing:.09em;color:#386fa8}
+.exam-cadence span,.exam-cadence small{font:11px/1.4 Arial,sans-serif;color:#69829d}
