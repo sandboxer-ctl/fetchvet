@@ -1700,3 +1700,14 @@ body .dob-age {
   color:#466e9b!important;
   box-shadow:none!important;
 }
+
+
+/* Whiteboard patient identity row: name, CPR status, and weight. */
+.pet-name-line{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;width:100%!important}
+.pet-name-line .pet-name{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.pet-name-line .cpr{flex:none!important;margin:0!important}
+.pet-name-line .pet-weight{margin-left:auto!important;flex:none!important;white-space:nowrap!important;font-size:9px!important;font-weight:700!important;color:#71809d!important}
+.cpr.yes{background:#e4f5eb!important;color:#218653!important}
+.cpr.dnr{background:#ffe7eb!important;color:#c43e55!important}
+.cpr.unset{background:#e7f0ff!important;color:#356fc3!important}
+@media(max-width:560px){.pet-name-line{gap:5px!important}.pet-name-line .pet-weight{font-size:8px!important}}
