@@ -1689,3 +1689,14 @@ body .dob-age {
   .brand,.brand .brand-word,.page-head h1,.page h1,.treatment-current-time>span{font-size:21px!important}
   .brand .brand-period{font-size:21px!important}
 }
+
+
+/* Match top-bar account/header icon surfaces to the translucent brand header. */
+.top-appbar .account-button,
+.top-appbar .top-user button,
+.top-appbar .icon-button{
+  background:rgba(249,252,255,.97)!important;
+  border:1px solid rgba(96,151,218,.18)!important;
+  color:#466e9b!important;
+  box-shadow:none!important;
+}
