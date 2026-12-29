@@ -2186,6 +2186,7 @@ button.primary,
 button.primary,
 .primary,
 .login-card button.primary,
+.sheet-filters button.active,
 button[type="submit"].primary{
   background:linear-gradient(to right,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
   background-image:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
