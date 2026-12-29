@@ -1148,3 +1148,13 @@ body{
  .patient-edit-button span{display:none}
  .patient-fields .dob-field input{height:32px;min-height:32px}
 }
+
+/* Final typography and small-screen account form polish */
+.page-head h1,.page h1,.sheet-head h2,.sheet-overview h2{font-size:14px!important;font-weight:600!important;letter-spacing:.11em!important;line-height:1.25!important}
+@media(max-width:560px){.page-head h1,.page h1{font-size:13px!important;font-weight:600!important;letter-spacing:.1em!important}}
+.login-card{max-height:90svh;overflow-y:auto;overscroll-behavior:contain}
+.login-card>label{margin-bottom:9px}
+.login-card .primary.wide{min-height:42px}
+.signup-title{margin-bottom:7px}
+.patient-fields .dob-field{grid-column:span 2}
+.patient-fields .estimate-field,.patient-fields .cpr-field{min-width:0}
