@@ -3395,10 +3395,10 @@ body .top-hospital{
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  width:34px!important;
-  height:34px!important;
+  width:max-content!important;
   min-width:34px!important;
-  padding:0!important;
+  height:34px!important;
+  padding:0 10px!important;
   border:0!important;
   border-radius:10px!important;
   background:rgba(225,239,255,.65)!important;
@@ -3407,7 +3407,6 @@ body .top-hospital{
   font:700 12px/1 Arial,Helvetica,sans-serif!important;
   letter-spacing:0!important;
   white-space:nowrap!important;
-  overflow:visible!important;
 }
 body .unified-dictate{
   display:flex!important;
