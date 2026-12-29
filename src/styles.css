@@ -1382,3 +1382,6 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
  .sheet-page{height:calc(100svh - 132px)!important}
  .confirm-summary-actions{grid-template-columns:1fr!important}
 }
+
+.flow-status.checked-in{background:rgba(225,239,255,.9)!important;color:#4d83bd!important}
+.flow-status.triage{background:rgba(213,239,244,.95)!important;color:#327c8a!important}
