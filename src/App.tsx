@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {calculateMedicationTotalMg,calculateMedicationQuantity} from "./services/calculations/medication.js";
 // Keep the latest treatment worklist revision as the final preview deployment.
-import {Square,Activity,ArrowLeft,ArrowRight,AudioLines,Mic,Check,ChevronLeft,ChevronRight,ClipboardList,Clock3,Cloud,FileText,HeartPulse,Home,LockKeyhole,ListChecks,MoreHorizontal,PawPrint,Plus,Search,ShieldCheck,Sparkles,Stethoscope,UserRound,X,AlertCircle,UserCog,KeyRound,CopyPlus,CalendarClock,History,CircleCheck,CircleSlash,Droplets,FlaskConical,Pill,Utensils,Footprints,MapPin,ChevronDown,LayoutDashboard,ClipboardPlus,ClipboardCheck,FileHeart,Settings,Archive,LogOut,ClipboardPenLine} from "lucide-react";
+import {Activity,ArrowLeft,ArrowRight,AudioLines,Mic,Check,ChevronLeft,ChevronRight,ClipboardList,Clock3,Cloud,FileText,HeartPulse,Home,LockKeyhole,ListChecks,MoreHorizontal,PawPrint,Plus,Search,ShieldCheck,Sparkles,Stethoscope,UserRound,X,AlertCircle,UserCog,KeyRound,CopyPlus,CalendarClock,History,CircleCheck,CircleSlash,Droplets,FlaskConical,Pill,Utensils,Footprints,MapPin,ChevronDown,LayoutDashboard,ClipboardPlus,ClipboardCheck,FileHeart,Settings,Archive,LogOut,ClipboardPenLine} from "lucide-react";
 type Page="whiteboard"|"patient"|"create"|"exam"|"sheet"|"soap"|"scribe"|"discharge"|"settings"|"archive";
 type FlowStatus="Ready for triage"|"Outpatient"|"ICU"|"Ready to admit"|"Ready for discharge"|"Discharged"|"Medical boarding"|"Other";
 type Cat="All"|"Vitals"|"Monitoring"|"Fluids"|"Diagnostics"|"Medications"|"Treatments"|"Appetite"|"Elimination"|"Misc";
