@@ -3842,3 +3842,76 @@ body .page .patient-list>.patient-row>svg:last-of-type{display:none!important}
     min-height:32px!important;
   }
 }
+
+
+/* Whiteboard identity row: name, owner, breed, CPR from left to right. */
+body .page .patient-list>.patient-row>.patient-weight-age{
+  align-self:stretch!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:7px!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:9px!important;
+  row-gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  grid-column:1!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  grid-column:2!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  grid-column:3!important;
+  justify-self:end!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#64758a!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+  grid-column:4!important;
+  justify-self:end!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row>.pet-info>span{
+  text-align:left!important;
+  font-size:12px!important;
+  color:#637286!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row .pet-name-line{
+    grid-template-columns:max-content minmax(0,1fr) max-content!important;
+    column-gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important}
+  body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{grid-column:2!important}
+  body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+    grid-column:1 / 3!important;
+    grid-row:2!important;
+    justify-self:start!important;
+    font-size:11px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+    grid-column:3!important;
+    grid-row:1 / 3!important;
+  }
+}
