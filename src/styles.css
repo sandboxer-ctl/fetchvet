@@ -2003,3 +2003,44 @@ body .patient-fields .dob-field>.estimated-age-input>input{
   body .patient-fields .dob-field .estimate-check{gap:5px!important;font-size:10px!important}
   body .patient-fields .dob-field>.dob-age-row{column-gap:12px!important}
 }
+
+
+/* Patient information form: paired status/location controls and matched complaint/belongings fields. */
+.patient-status-location-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;grid-column:1/-1!important;align-items:start!important;
+}
+.patient-status-location-row>label{min-width:0!important}
+.patient-status-location-row select{width:100%!important;min-width:0!important}
+.patient-status-location-row .full{grid-column:1/-1!important}
+.patient-fields .dob-field{grid-column:span 1!important;min-width:0!important}
+.patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important;gap:9px!important}
+.patient-fields .dob-field>.dob-line>input[type="date"]{max-width:100%!important;width:100%!important;min-width:0!important}
+.patient-fields .belongings-field,
+.patient-fields label:has(textarea[placeholder="Presenting complaint"]){grid-column:1/-1!important}
+.patient-fields .belongings-field textarea,
+.patient-fields textarea[placeholder="Presenting complaint"]{
+  width:100%!important;min-height:68px!important;height:68px!important;
+  resize:vertical!important;box-sizing:border-box!important;
+}
+.treatment-current-time{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:8px 2px 10px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.treatment-current-time h1{
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:22px!important;font-weight:900!important;color:#171b20!important;
+  line-height:1.15!important;
+}
+.treatment-current-time h1:after{content:"."!important;background:linear-gradient(120deg,#75b8f5,#3988df,#8da9f0)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.treatment-current-time>b{flex:none!important}
+@media(max-width:560px){
+  .patient-status-location-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+  .patient-fields .dob-field{grid-column:span 1!important}
+  .patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+  .patient-fields .dob-field .estimate-check{justify-self:start!important}
+  .treatment-current-time h1{font-size:20px!important}
+}
