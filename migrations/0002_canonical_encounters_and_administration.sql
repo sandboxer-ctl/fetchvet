@@ -4,8 +4,9 @@ PRAGMA foreign_keys=ON;
 -- legacy preview tables remain readable until an explicit data migration is reviewed.
 ALTER TABLE users ADD COLUMN password_hash TEXT;
 ALTER TABLE users ADD COLUMN password_changed_at TEXT;
-ALTER TABLE users ADD COLUMN created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP;
-ALTER TABLE users ADD COLUMN updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE users ADD COLUMN created_at TEXT NOT NULL DEFAULT '1970-01-01 00:00:00';
+ALTER TABLE users ADD COLUMN updated_at TEXT NOT NULL DEFAULT '1970-01-01 00:00:00';
+UPDATE users SET created_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP WHERE created_at='1970-01-01 00:00:00';
 ALTER TABLE patients ADD COLUMN patient_id_label TEXT;
 ALTER TABLE patients ADD COLUMN date_of_birth TEXT;
 ALTER TABLE patients ADD COLUMN age_estimated INTEGER NOT NULL DEFAULT 0 CHECK(age_estimated IN (0,1));
