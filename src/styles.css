@@ -1416,3 +1416,37 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
 
 /* Keep clinical order-entry controls compact on narrow screens. */
 @media(max-width:560px){.modal-fields .compact-time-input{width:108px!important;max-width:108px!important}.exam-cadence{margin-left:0;margin-right:0}}
+
+
+/* cageside navigation: brand/account above, clinical destinations below */
+.app-shell{padding-top:calc(58px + env(safe-area-inset-top))!important;padding-bottom:calc(62px + env(safe-area-inset-bottom))!important}
+.top-appbar{position:fixed!important;z-index:80!important;top:0!important;left:0!important;right:0!important;height:calc(58px + env(safe-area-inset-top))!important;padding:calc(5px + env(safe-area-inset-top)) 13px 5px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;border:0!important;border-bottom:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 4px 18px rgba(66,112,174,.06)!important}
+.top-appbar .brand{justify-self:start!important;font-size:22px!important;line-height:1!important}
+.top-hospital{grid-column:2!important;grid-row:1!important;text-align:center!important;color:#6d87a6!important;font:700 10px Arial,sans-serif!important;letter-spacing:.12em!important;white-space:nowrap!important}
+.top-user{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important}
+.top-user>span{color:#8298b1!important;font:600 10px Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+.top-user .account-button{flex:none!important;width:34px!important;height:34px!important}
+.bottom-icon-nav{position:fixed!important;z-index:75!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:calc(62px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 -4px 18px rgba(66,112,174,.06)!important}
+.bottom-icon-nav::-webkit-scrollbar{display:none!important}
+.bottom-icon-nav button:not(.always-back){flex:0 0 68px!important;width:68px!important;min-width:68px!important;height:50px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:3px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#8196b1!important;box-shadow:none!important}
+.bottom-icon-nav button:not(.always-back) svg{width:19px!important;height:19px!important;stroke-width:1.8!important}
+.bottom-icon-nav button:not(.always-back) span{display:block!important;margin:0!important;font:700 7px/1.1 Arial,sans-serif!important;letter-spacing:.035em!important;white-space:nowrap!important;color:inherit!important}
+.bottom-icon-nav button.active{color:#347cc9!important;background:rgba(220,237,255,.62)!important}
+.bottom-icon-nav .always-back{width:40px!important;min-width:40px!important;height:45px!important;display:flex!important;flex-direction:column!important;gap:1px!important;font:700 7px Arial,sans-serif!important;letter-spacing:.04em!important}
+.bottom-icon-nav .always-back span{display:block!important}
+.main-content{padding-bottom:14px!important}
+.sheet-page{height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+.dob-line{display:grid!important;grid-template-columns:88px minmax(0,1fr) 42px minmax(58px,auto)!important;align-items:center!important;gap:7px!important}
+.dob-mode-toggle{display:flex!important;gap:3px!important;padding:3px!important;border-radius:9px!important;background:#edf4fb!important}
+.dob-mode-toggle button{border:0!important;border-radius:7px!important;padding:7px 8px!important;background:transparent!important;color:#7189a2!important;font:700 9px Arial,sans-serif!important}
+.dob-mode-toggle button.on{background:linear-gradient(110deg,#c6e0fa,#9ec5ef)!important;color:#fff!important}
+.dob-calendar{width:42px!important}
+.dob-age{justify-self:end!important;text-align:right!important;color:#4e7eae!important;font:700 11px Arial,sans-serif!important;white-space:nowrap!important}
+.dose-calculation{display:grid!important;gap:3px!important;padding:10px 12px!important;border-radius:10px!important;background:linear-gradient(110deg,#eef6ff,#f1f8f8)!important;border:1px solid rgba(93,147,214,.17)!important}
+.dose-calculation span{font:700 9px Arial,sans-serif!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:#6e8bad!important}
+.dose-calculation b{font:700 17px Arial,sans-serif!important;color:#347cc9!important}
+.dose-calculation small{font:10px/1.4 Arial,sans-serif!important;color:#738aa3!important}
+.task-frequency{display:inline-flex!important;align-items:center!important;gap:4px!important;color:#7890a8!important;font:600 9px Arial,sans-serif!important}
+.task-frequency select{min-width:62px!important;width:auto!important;height:24px!important;padding:2px 5px!important;border:1px solid rgba(99,150,204,.17)!important;border-radius:6px!important;background:#f7fbff!important;color:#4d739a!important;font:700 9px Arial,sans-serif!important}
+.patient-fields .dob-field{grid-column:1/-1!important}
+@media(max-width:420px){.top-appbar{padding-left:9px!important;padding-right:9px!important}.top-appbar .brand{font-size:20px!important}.top-hospital{font-size:9px!important;letter-spacing:.09em!important}.top-user{gap:5px!important}.bottom-icon-nav button:not(.always-back){flex-basis:64px!important;width:64px!important;min-width:64px!important}}
