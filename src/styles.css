@@ -3133,3 +3133,22 @@ body .patient-soap-record p{
   white-space:pre-wrap!important;
 }
 body .patient-soap-record p>b{font-weight:700!important;color:#263b4e!important}
+
+
+/* Match compact patient inputs exactly (the base patient-name control is 37px). */
+body .patient-fields .dob-field>.dob-line>input[type="date"],
+body .patient-fields .patient-cpr-status-row select,
+body .patient-fields .patient-location-field select,
+body .patient-fields .patient-location-field+label input{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+}
+body .soap-mode-row select,
+body .soap-mode-row>button{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+}
+body .soap-mode-row>button{width:37px!important;min-width:37px!important}
+body .soap-mode-row{grid-template-columns:minmax(0,1fr) 37px!important}
