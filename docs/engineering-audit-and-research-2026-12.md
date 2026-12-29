@@ -150,3 +150,68 @@ Sources:
 ## Release gate
 
 The preview remains a fictional-data prototype until all P0 items are implemented and independently tested, D1 backup/restore is demonstrated, tenant isolation and security review pass, AI evaluation thresholds are approved by veterinary reviewers, and the owner explicitly authorizes production release.
+
+
+## Veterinary workflow research addendum — 2026-12-29
+
+This addendum was completed before the latest UI changes.
+
+### Primary sources reviewed
+
+- **University of Rochester Medical Center — DCM Treatment Sheet:** a paper sheet organized around treatment instructions and dated/time-based administration columns; the person administering documents the actual time and initials. This is a strong reference for the fixed time-axis / pinned-order-row pattern.  
+  https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/animal-resource/documents/DCM-Treatment-Sheet.pdf
+- **University of Illinois Veterinary Teaching Hospital — Instinct FAQ and weekly updates:** the hospital transitioned Small Animal ICU/IMC paper flow sheets to Instinct but explicitly retained a separate controlled-drug administration record (the “Purple Sheet”) with witness documentation. The lesson is that a general treatment-sheet completion marker is not a substitute for regulated drug accountability.  
+  https://answers.uillinois.edu/illinois.vetmedvth/page.php?id=135185  
+  https://answers.uillinois.edu/illinois.vetmedvth/news.php?id=13417
+- **University of Illinois / ASCM University training materials:** their staff workflow material describes creating SmartFlow treatment flow sheets from clinician orders, using templates, and ensuring the doctor reviews/signs the sheet.  
+  https://vetsurgerytechnician.com/outpatient/  
+  https://vetsurgerytechnician.com/patient-care-technician-assistant/
+- **AAHA 2024 Fluid Therapy Guidelines — Section 8:** the method of delivery, volume, duration and monitoring availability all matter. Pump/buretrol and syringe-pump delivery call for total-volume-infused documentation at 2–4-hour intervals; gravity delivery needs more frequent checks.  
+  https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-8-fluid-administration-and-monitoring/
+- **Today's Veterinary Practice — Fluid Therapy in Hospitalized Patients:** fluid plans must distinguish deficit replacement, maintenance and ongoing losses, with reassessment and monitoring.  
+  https://todaysveterinarypractice.com/internal-medicine/fluid-therapy-in-hospitalized-patients-electrolyte-abnormalities-and-fluid-balance/  
+  https://todaysveterinarypractice.com/internal-medicine/fluid-therapy-patient-assessment-and-fluid-choices/
+- **Clinician's Brief — Monitoring IV Fluid Therapy:** emphasizes veterinary nursing assessment and monitoring as core responsibilities during IV fluid treatment.  
+  https://www.cliniciansbrief.com/article/monitoring-iv-fluid-therapy
+- **Merck Veterinary Manual — Evaluation and Initial Treatment of Dog and Cat Emergencies:** supports monitoring fluid balance, glucose, electrolytes, oxygenation, mentation, blood pressure, heart rate/rhythm and renal/digestive function in critically ill patients.  
+  https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies
+- **AVMA — Veterinary prescription drug guidance:** documents treatment date, drug name/active ingredient, quantity, strength where relevant, dose, duration, route, cautions and veterinarian/client details; state and federal requirements may vary.  
+  https://avma.org/resources-tools/avma-policies/guidelines-veterinary-prescription-drugs
+- **AAVSB — Model Regulations: Medical Recordkeeping (2026):** the model recordkeeping document includes patient identity, date/time, identity of clinicians and record authors, reason for visit, history, examination, diagnostic information, treatment plans, prescription details and prescribing veterinarian; it specifically calls out AI use in the record. It is a model document, not automatically the law in every state.  
+  https://www.aavsb.org/wp-content/uploads/2026/03/9_Medical-Recordkeeping_Model-Documents_2026.pdf
+- **Shepherd public workflow and help content:** its product material emphasizes a connected visit record, scan-friendly vitals/history/medications, templates, digital whiteboard and clinician-reviewed AI transcription. This is product marketing and help documentation, not independent validation.  
+  https://www.shepherd.vet/product/practice-management  
+  https://www.shepherd.vet/features/  
+  https://help.shepherd.vet/en/articles/4495695-comprehensive-soap-overview
+- **Plumb's public product information:** Plumb's describes maintained veterinary drug monographs, dosing, precautions, contraindications, adverse effects, preparation/administration guidance and compatibility information. Individual monographs are subscription material and were not accessed.  
+  https://instinct.vet/products/plumbs/
+- **VIN:** direct VIN pages were blocked from automated retrieval. No claim is made that private VIN discussions or subscriber content were reviewed. VIN should be used through a licensed clinician's own account for a later human-led clinical reference review.
+- **AVMA Principles of Veterinary Medical Ethics:** veterinary records are integral to care, confidential and subject to practice/state/federal retention requirements.  
+  https://avma.org/resources-tools/avma-policies/principles-veterinary-medical-ethics-avma
+
+### Video material reviewed
+
+- **Nashville Veterinary Specialists — The Veterinary Technician's Role in the Treatment of Critical Patients:** an ER/ICU patient-care manager and ICU staff trainer discuss technician responsibilities in critical-patient care.  
+  https://www.youtube.com/watch?v=YcwJ3L20DPg
+- **Vet-Tech Bites — CRI Calculations, adding medications to IV fluid bags:** useful for understanding why fluid bags and medication additives need distinct order details and calculation review; not used as a dosing authority.  
+  https://www.youtube.com/watch?v=fptBXXAS3sk
+- **Southeast Veterinary Neurology — ICU care walkthrough:** demonstrates the breadth of ongoing inpatient care (medications, vitals, scheduled walks, physical therapy and monitoring).  
+  https://www.youtube.com/watch?v=2OAUoer7jNw
+
+### Resulting product decisions
+
+1. Use a **fixed horizontal time axis with treatment orders pinned in the left column**. The time axis remains visible during scroll. A due item is an actionable count tile; completion changes it to a subdued check.
+2. Preserve the difference between an order, an actual administration and monitoring observation. The present UI timeline is still a prototype view over legacy localStorage entries; do not mistake its due tile for a fully persisted per-occurrence administration record.
+3. Give each medication/vial its own dose, route, frequency, start/duration, prescriber and administration events. A repeated q4h order must eventually generate separate scheduled administrations rather than one status for the entire order.
+4. Give IV fluids explicit fluid type, delivery mode (continuous IV, CRI, bolus or SC), rate/volume, route, start/end condition and monitoring frequency. The selector is a list of common fluids, not a recommendation.
+5. Use a separate controlled-drug witness workflow when applicable; the generic treatment completion tile is insufficient.
+6. On exam recording completion, create a draft/record event and a linked treatment-sheet exam entry. AI transcription/structuring is not equivalent to an exam performed or signed by a DVM; only the DVM may approve the exam record.
+7. Keep SOAP Objective limited to recorded vitals and explicitly documented clinician findings/results. The Plan should be concise and grounded in clinician dictation and explicit orders.
+8. Apply a selected visit-summary template as an output structure, not as a source of clinical facts. AI must fill only documented details and omit unsupported placeholders.
+
+### Scope and access limitations
+
+- VIN subscriber content could not be retrieved by automated research.
+- Plumb's individual monographs require subscription access; only public product information was reviewed.
+- Public YouTube descriptions were reviewed; no claim is made that every video frame or complete transcript was independently analyzed.
+- Product pages from Shepherd/Instinct describe vendor workflows and must not be interpreted as independent proof of safety or clinical outcomes.
