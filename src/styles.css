@@ -1450,3 +1450,5 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
 .task-frequency select{min-width:62px!important;width:auto!important;height:24px!important;padding:2px 5px!important;border:1px solid rgba(99,150,204,.17)!important;border-radius:6px!important;background:#f7fbff!important;color:#4d739a!important;font:700 9px Arial,sans-serif!important}
 .patient-fields .dob-field{grid-column:1/-1!important}
 @media(max-width:420px){.top-appbar{padding-left:9px!important;padding-right:9px!important}.top-appbar .brand{font-size:20px!important}.top-hospital{font-size:9px!important;letter-spacing:.09em!important}.top-user{gap:5px!important}.bottom-icon-nav button:not(.always-back){flex-basis:64px!important;width:64px!important;min-width:64px!important}}
+
+.dob-age-spacer{display:block!important;width:42px!important;height:1px!important}
