@@ -1779,3 +1779,53 @@ body .dob-age {
     margin:0!important;align-self:auto!important;
   }
 }
+
+
+/* Header account glyph matches the bottom navigation glyphs exactly. */
+.top-appbar .top-user .account-button{
+  display:grid!important;place-items:center!important;
+  width:22px!important;height:22px!important;min-width:22px!important;
+  padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;
+  color:#8196b1!important;box-shadow:none!important;
+}
+.top-appbar .top-user .account-button svg{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+}
+
+/* DOB: date + estimate control on one line, age on its own line beneath. */
+body .dob-line{
+  display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;gap:9px!important;width:100%!important;
+}
+body .dob-line>input[type="date"]{
+  width:100%!important;min-width:0!important;height:38px!important;
+  padding:7px 9px!important;letter-spacing:0!important;
+}
+body .dob-line>input[type="date"]:disabled{opacity:.5!important}
+body .estimate-check{
+  display:flex!important;align-items:center!important;gap:5px!important;
+  justify-self:end!important;white-space:nowrap!important;
+  color:#607e9d!important;font:700 10px Arial,sans-serif!important;
+}
+body .estimate-check input{
+  width:16px!important;height:16px!important;margin:0!important;accent-color:#6098d6!important;
+}
+body .estimated-age-input{
+  display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;
+  align-items:center!important;gap:9px!important;margin-top:8px!important;
+  color:#7189a2!important;font:700 10px Arial,sans-serif!important;
+}
+body .estimated-age-input input{min-width:0!important;width:100%!important}
+body .dob-age-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin-top:7px!important;padding:7px 10px!important;border-radius:9px!important;
+  background:rgba(232,242,252,.62)!important;color:#7189a2!important;
+  font:700 10px Arial,sans-serif!important;
+}
+body .dob-age-row strong{color:#4e7eae!important;font:700 11px Arial,sans-serif!important}
+@media(max-width:360px){
+  body .dob-line{grid-template-columns:minmax(0,1fr) max-content!important;gap:6px!important}
+  body .estimate-check{font-size:9px!important;gap:3px!important}
+}
