@@ -1,7 +1,7 @@
 name: cageside preview deploy
 on:
   push:
-    branches: ["main-ready", "ux/screen-space-audit"]
+    branches: ["main-ready", "ux/screen-space-audit", "feat/fentanyl-cri-fluid-options"]
   workflow_dispatch:
 permissions:
   contents: read
