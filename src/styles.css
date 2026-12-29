@@ -2285,3 +2285,188 @@ body .patient-row .whiteboard-status input{
 .page-head h1{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important;text-transform:uppercase!important}
 .summary-mode-options{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;width:100%!important;margin-bottom:12px!important}
 .password-requirements{margin:2px 0 8px!important;color:#71839a!important;font:10px/1.4 Arial,Helvetica,sans-serif!important}
+
+
+/* Match every gradient action to the page's base background color. */
+.primary,
+button.primary,
+.login-card .primary,
+button[type="submit"].primary,
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on,
+.flow-filters button.active,
+.icon-button.primary,
+.order-type-toggle button.active,
+.exam-dictate-button {
+  background:#eef3ff!important;
+  background-image:none!important;
+  color:#192b5a!important;
+  border:1px solid rgba(83,111,180,.15)!important;
+  box-shadow:none!important;
+}
+.primary:hover,
+button.primary:hover,
+.exam-dictate-button:hover {
+  background:#eef3ff!important;
+  background-image:none!important;
+  color:#192b5a!important;
+  box-shadow:none!important;
+}
+
+/* DOB and calculated age: compact paired date/estimate controls, full-width age field. */
+.patient-fields .dob-field {
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+}
+.patient-fields .dob-field>.dob-line {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+}
+.patient-fields .dob-field>.dob-line>input[type="date"] {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+  padding:9px 10px!important;
+}
+.patient-fields .dob-field .estimate-check {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  width:max-content!important;
+  white-space:nowrap!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+}
+.patient-fields .dob-field .estimate-check input[type="checkbox"] {
+  width:16px!important;
+  min-width:16px!important;
+  height:16px!important;
+  min-height:16px!important;
+  margin:0!important;
+}
+.patient-fields .calculated-age-field {
+  grid-column:1/-1!important;
+  width:100%!important;
+  margin-top:0!important;
+}
+.patient-fields .calculated-age-field input {
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+}
+
+/* Patient name and owner surname share one black, same-size line. */
+.patient-row .pet-name-line {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+.patient-row .pet-name-line .pet-name,
+.patient-row .pet-name-line .pet-owner-last {
+  color:#111111!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.patient-row .pet-name-line .pet-owner-last {
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+
+/* Give the location/status control enough room and align the two actions with CPR. */
+.patient-row .pet-flags {
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-self:flex-start!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-top:0!important;
+}
+.patient-row .whiteboard-status {
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.patient-row .whiteboard-status select {
+  width:180px!important;
+  min-width:180px!important;
+  max-width:200px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:6px 9px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+  box-sizing:border-box!important;
+}
+.patient-row .patient-edit-button,
+.patient-row .whiteboard-treatment-button {
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.patient-row .patient-edit-button span {display:none!important}
+.patient-row .pet-name-line .patient-card-cpr {
+  align-self:center!important;
+  margin-left:auto!important;
+}
+
+/* Three equal patient-record actions, balanced across the modal footer. */
+.patient-detail-actions {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  margin-top:16px!important;
+}
+.patient-detail-actions>button {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  padding:8px 6px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+@media(max-width:560px) {
+  .patient-row .whiteboard-status select {
+    width:145px!important;
+    min-width:145px!important;
+    max-width:145px!important;
+  }
+  .patient-row .pet-flags {gap:5px!important}
+  .patient-detail-actions {gap:6px!important}
+  .patient-detail-actions>button {font-size:10px!important;padding:7px 3px!important}
+}
