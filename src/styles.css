@@ -3670,3 +3670,175 @@ body .unified-dictate>button{
   width:100%!important;
   text-align:center!important;
 }
+
+
+/* Whiteboard patient cards: stable two-row clinical hierarchy. */
+body .page .patient-list>.patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:64px minmax(0,1fr)!important;
+  grid-template-areas:"measure identity" "footer footer"!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  row-gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:14px 15px!important;
+  border:1px solid rgba(105,145,190,.16)!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 3px 12px rgba(67,105,151,.055)!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age{
+  grid-area:measure!important;
+  width:64px!important;
+  min-width:64px!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  padding:4px 0!important;
+  border-right:1px solid rgba(105,145,190,.16)!important;
+  text-align:center!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age .whiteboard-weight{
+  color:#315f9b!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age>small:not(.whiteboard-weight){
+  color:#758398!important;
+  font-size:11px!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  width:100%!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:2px 8px!important;
+  width:100%!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  color:#243b59!important;
+  font:700 15px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  color:#78879b!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row>.pet-info>span{
+  width:100%!important;
+  color:#637286!important;
+  font:12px/1.35 Arial,Helvetica,sans-serif!important;
+  text-align:left!important;
+  white-space:normal!important;
+}
+body .page .patient-list>.patient-row>.pet-flags{
+  grid-area:footer!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px 34px auto!important;
+  grid-template-areas:"status edit treatments cpr"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding-top:9px!important;
+  border-top:1px solid rgba(105,145,190,.13)!important;
+}
+body .page .patient-list>.patient-row .whiteboard-status{
+  grid-area:status!important;
+  display:block!important;
+  min-width:0!important;
+  width:100%!important;
+  padding:0!important;
+}
+body .page .patient-list>.patient-row .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:34px!important;
+  height:34px!important;
+  padding:0 9px!important;
+  border:1px solid rgba(105,145,190,.2)!important;
+  border-radius:9px!important;
+  background:#f8fbff!important;
+  color:#506985!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row .whiteboard-other-status{
+  width:100%!important;
+  max-width:none!important;
+  margin-top:5px!important;
+}
+body .page .patient-list>.patient-row .patient-edit-button{
+  grid-area:edit!important;
+}
+body .page .patient-list>.patient-row .whiteboard-treatment-button{
+  grid-area:treatments!important;
+  margin:0!important;
+}
+body .page .patient-list>.patient-row .patient-card-cpr{
+  grid-area:cpr!important;
+  justify-self:end!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  font:700 11px/1 Arial,Helvetica,sans-serif!important;
+  padding:7px 9px!important;
+  border-radius:8px!important;
+}
+body .page .patient-list>.patient-row .patient-edit-button,
+body .page .patient-list>.patient-row .whiteboard-treatment-button{
+  display:grid!important;
+  place-items:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+}
+body .page .patient-list>.patient-row>svg:last-of-type{display:none!important}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row[role="button"]{
+    grid-template-columns:56px minmax(0,1fr)!important;
+    column-gap:10px!important;
+    row-gap:9px!important;
+    padding:12px!important;
+  }
+  body .page .patient-list>.patient-row>.patient-weight-age{
+    width:56px!important;
+    min-width:56px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name{font-size:14px!important}
+  body .page .patient-list>.patient-row>.pet-info>span{font-size:11px!important}
+  body .page .patient-list>.patient-row>.pet-flags{
+    grid-template-columns:minmax(0,1fr) 32px 32px auto!important;
+    gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .patient-edit-button,
+  body .page .patient-list>.patient-row .whiteboard-treatment-button{
+    width:32px!important;
+    min-width:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+  }
+}
