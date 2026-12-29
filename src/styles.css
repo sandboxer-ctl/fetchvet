@@ -1413,3 +1413,6 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
 .exam-cadence{display:grid;gap:5px;padding:11px 13px;margin:10px 0 12px;border-radius:12px;background:linear-gradient(110deg,rgba(225,240,255,.88),rgba(235,246,249,.92));border:1px solid rgba(93,147,214,.16)}
 .exam-cadence b{font:700 10px Arial,sans-serif;letter-spacing:.09em;color:#386fa8}
 .exam-cadence span,.exam-cadence small{font:11px/1.4 Arial,sans-serif;color:#69829d}
+
+/* Keep clinical order-entry controls compact on narrow screens. */
+@media(max-width:560px){.modal-fields .compact-time-input{width:108px!important;max-width:108px!important}.exam-cadence{margin-left:0;margin-right:0}}
