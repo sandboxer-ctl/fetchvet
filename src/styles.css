@@ -1163,3 +1163,108 @@ body{
 .create-account-action>span{color:#758ca5;font:500 11px Arial,sans-serif}
 .create-account-action>button{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid rgba(67,131,203,.28);border-radius:11px;background:linear-gradient(110deg,#e5f2ff,#d8eaff);color:#286bb4;font:700 13px Arial,sans-serif;box-shadow:0 4px 12px rgba(71,129,191,.08)}
 .create-account-action>button:active{background:#cfe4fc}
+
+
+/* cageside workflow navigation — thumb-reachable, horizontal DoorDash-style rail */
+.bottom-nav{
+  position:fixed!important;z-index:45!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;
+  width:100%!important;max-width:none!important;height:72px!important;min-height:72px!important;
+  display:flex!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+  border:0!important;border-top:1px solid rgba(99,151,217,.16)!important;border-radius:0!important;
+  background:rgba(249,252,255,.94)!important;backdrop-filter:blur(22px)!important;
+  box-shadow:0 -5px 24px rgba(66,112,174,.07)!important;
+}
+.bottom-nav::-webkit-scrollbar{display:none!important}
+.bottom-nav button{
+  flex:0 0 72px!important;width:72px!important;min-width:72px!important;height:56px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:3px 2px!important;border:0!important;border-radius:11px!important;
+  background:transparent!important;color:#8196b1!important;box-shadow:none!important;
+}
+.bottom-nav button svg{width:20px!important;height:20px!important;stroke-width:1.8!important}
+.bottom-nav button span{display:block!important;margin:0!important;font:700 7px/1.1 Arial,sans-serif!important;letter-spacing:.045em!important;white-space:nowrap!important;color:inherit!important}
+.bottom-nav button.active{color:#397fce!important;background:rgba(221,237,255,.48)!important;box-shadow:none!important}
+.bottom-nav button:active{background:rgba(212,231,252,.72)!important}
+.app-body{padding-bottom:80px!important}
+.main-content{padding-bottom:18px!important}
+.page,.sheet-page{padding-bottom:100px!important}
+.sheet-page{height:calc(100svh - 136px)!important}
+@media(max-width:560px){
+ .bottom-nav{height:70px!important;min-height:70px!important;padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}
+ .bottom-nav button{flex-basis:70px!important;width:70px!important;min-width:70px!important;height:55px!important}
+ .app-body{padding-bottom:76px!important}
+ .page{padding:18px 10px 100px!important}
+ .sheet-page{height:calc(100svh - 126px)!important;padding-bottom:0!important}
+}
+
+/* Brand and typography: Cooper Black wordmark, black text with blue period; Arial UI */
+.brand,.brand .brand-word{
+  color:#17212b!important;background:none!important;-webkit-text-fill-color:#17212b!important;
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;letter-spacing:-1.4px!important;
+}
+.brand .brand-period{color:#438fe4!important;-webkit-text-fill-color:#438fe4!important}
+.page-head h1,.page h1,.sheet-head h2,.sheet-overview h2,.modal header h2,.soap h2,.settings-panel h2,.create-section h3{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em!important;
+}
+body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button span{font-family:Arial,Helvetica,sans-serif!important}
+.account-button{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border:0!important;border-radius:10px!important;background:rgba(225,239,255,.65)!important;color:#4b8bd0!important;padding:0!important}
+.account-button svg{width:19px!important;height:19px!important}
+.header-back{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:rgba(226,239,255,.7);color:#5685b9;padding:0}
+.top-actions{gap:8px!important}
+
+/* Patient flow and CPR at a glance */
+.flow-filters{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 10px;margin:0 0 9px;-webkit-overflow-scrolling:touch}
+.flow-filters::-webkit-scrollbar{display:none}
+.flow-filters button{flex:none;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border:1px solid rgba(108,157,217,.16);border-radius:18px;background:rgba(255,255,255,.66);color:#6e88a8;font:700 10px Arial,sans-serif;white-space:nowrap}
+.flow-filters button.active{background:linear-gradient(110deg,#e1f0ff,#d4e7ff);border-color:rgba(86,145,215,.25);color:#286fbb}
+.flow-filters small{display:grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:rgba(255,255,255,.75);font-size:8px}
+.flow-status{font-style:normal;font-size:8px;font-weight:800;padding:5px 7px;border-radius:7px;background:#edf4fc;color:#5c83ad;white-space:nowrap}
+.flow-status.in-patient{background:#e6f2ff;color:#337dc1}
+.flow-status.outpatient{background:#edf7f2;color:#4e9479}
+.flow-status.ready-to-admit{background:#fff4e5;color:#aa7b39}
+.flow-status.waiting-for-discharge{background:#f0edfb;color:#7b69a8}
+.flow-status.medical-boarding{background:#e9f5f5;color:#4d8d8c}
+.flow-status.checked-out{background:#eef1f5;color:#78879a}
+.cpr{font-size:9px!important;font-weight:900!important;letter-spacing:.02em!important;padding:5px 8px!important}
+.whiteboard-status{display:flex;align-items:center;gap:4px;font-size:8px;color:#8a9bb0}
+.whiteboard-status select{max-width:125px;height:25px;padding:3px 5px;border:1px solid rgba(100,151,213,.17);border-radius:7px;background:#fff;color:#55799f;font:600 8px Arial,sans-serif}
+.patient-row{min-width:0;gap:9px}
+.patient-row .pet-flags{min-width:100px}
+.patient-row .cpr{font-size:10px!important}
+@media(max-width:560px){
+ .patient-row{align-items:flex-start;flex-wrap:wrap;gap:7px;padding:10px}
+ .patient-row .pet-mark{width:34px;height:34px}
+ .patient-row .pet-info{flex:1 1 calc(100% - 55px)}
+ .patient-row .pet-flags{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;min-width:0;gap:6px;padding-left:42px}
+ .patient-row .whiteboard-status{flex:1 1 100%;padding-top:2px}
+ .patient-row .whiteboard-status select{max-width:180px}
+ .patient-row .patient-edit-button{margin-left:auto}
+}
+
+/* Order creation, confirmation, and clinical pages */
+.order-type-toggle{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.order-type-toggle>span{margin-right:auto;color:#6985a4;font-size:10px;font-weight:700}
+.order-type-toggle button{border:1px solid rgba(93,147,214,.18);border-radius:9px;padding:8px 12px;background:#fff;color:#6c88a8;font-size:10px;font-weight:700}
+.order-type-toggle button.active{background:linear-gradient(110deg,#d9edff,#c8e2ff);color:#276eb7;border-color:#9bc5ed}
+.order-review{max-height:34vh;overflow:auto;padding:8px 12px;border-radius:12px;background:rgba(238,246,255,.75)}
+.order-review p{display:grid;gap:4px;margin:0;padding:9px 0;border-bottom:1px solid rgba(110,158,215,.13);font-size:11px}
+.order-review p:last-child{border:0}
+.order-review span,.order-review small{color:#7790aa;font-size:9px;overflow-wrap:anywhere}
+.summary-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.summary-actions button{display:flex;align-items:center;gap:6px}
+.settings-panel{display:grid;gap:12px}
+.settings-panel h2{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:#3e6c9c}
+.settings-panel h2:first-child{border:0;padding:0;margin:0}
+.settings-panel>label{display:grid;gap:6px;color:#59789c;font-size:10px;font-weight:700}
+.settings-panel input,.settings-panel textarea{width:100%}
+.settings-panel>button{justify-self:start}
+.header-back:active{background:#d6e9fc}
+@media(max-width:560px){
+ .flow-filters button{font-size:9px;padding:0 9px}
+ .settings-panel{padding:13px}
+ .summary-actions{display:grid}
+ .summary-actions button{width:100%;justify-content:center}
+}
