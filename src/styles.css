@@ -1628,3 +1628,9 @@ body .dob-age {
 .top-appbar .brand{grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;margin:0 auto 0 0!important;position:relative!important;left:0!important;transform:none!important;text-align:left!important;z-index:2!important}
 .top-appbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
 @media(max-width:420px){.summary-mode-options button{flex:1;min-width:0;padding-inline:9px}.discharge .summary-actions button{width:100%}}
+
+
+/* Independent scheduling controls for each vital sign */
+.vital-order-field{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;min-width:0!important}
+.vital-order-field .vital-frequency-label{font:600 8px Arial,sans-serif!important;color:#6f849c!important;letter-spacing:.04em!important;text-transform:uppercase!important;margin-top:3px!important}
+.vital-order-field select{width:100%!important;min-width:0!important}
