@@ -1829,3 +1829,51 @@ body .dob-age-row strong{color:#4e7eae!important;font:700 11px Arial,sans-serif!
   body .dob-line{grid-template-columns:minmax(0,1fr) max-content!important;gap:6px!important}
   body .estimate-check{font-size:9px!important;gap:3px!important}
 }
+
+
+/* Whiteboard patient card: use the full card width and keep actions beside status. */
+@media(max-width:560px){
+  .patient-row[role="button"]{
+    display:grid!important;
+    grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-areas:"avatar identity" "actions actions"!important;
+    align-items:start!important;
+    gap:12px 10px!important;
+    width:100%!important;min-height:0!important;
+    padding:14px!important;
+  }
+  .patient-row>.pet-mark{grid-area:avatar!important}
+  .patient-row>.pet-info{grid-area:identity!important;width:100%!important;max-width:none!important;min-width:0!important}
+  .patient-row>.pet-flags{
+    grid-area:actions!important;
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:stretch!important;
+    flex-wrap:nowrap!important;gap:7px!important;
+    width:100%!important;min-width:0!important;
+    padding:0!important;margin:0!important;
+  }
+  .patient-row .whiteboard-status{
+    display:flex!important;flex:1 1 auto!important;
+    min-width:0!important;align-items:center!important;gap:7px!important;
+    padding:0!important;font-size:10px!important;
+  }
+  .patient-row .whiteboard-status>span{flex:none!important;font-size:10px!important}
+  .patient-row .whiteboard-status select{
+    display:block!important;flex:1 1 auto!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:40px!important;padding:7px 10px!important;
+    font-size:12px!important;border-radius:10px!important;
+  }
+  .patient-row .patient-edit-button,
+  .patient-row .whiteboard-treatment-button{
+    position:static!important;flex:0 0 42px!important;
+    display:grid!important;place-items:center!important;
+    width:42px!important;height:42px!important;min-width:42px!important;
+    margin:0!important;padding:0!important;border-radius:10px!important;
+  }
+  .patient-row .patient-edit-button span{display:none!important}
+  .patient-row>.patient-card-cpr{
+    position:absolute!important;right:14px!important;top:14px!important;
+    margin:0!important;align-self:auto!important;
+  }
+}
