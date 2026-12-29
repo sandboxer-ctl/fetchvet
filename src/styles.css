@@ -2180,3 +2180,35 @@ button.primary,
 .primary:hover,button.primary:hover{
   background:linear-gradient(90deg,#0646a5 0%,#155fca 55%,#3184e5 100%)!important;
 }
+
+
+/* Consistent action-button gradient: deep blue on the left, lighter blue on the right. */
+button.primary,
+.primary,
+.login-card button.primary,
+button[type="submit"].primary{
+  background:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+  background-image:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+}
+button.primary:hover,.primary:hover{
+  background:linear-gradient(to right,#0646a5 0%,#155fca 55%,#3184e5 100%)!important;
+}
+.clinical-notes-input{
+  display:block!important;
+  width:100%!important;
+  min-height:68px!important;
+  height:68px!important;
+  box-sizing:border-box!important;
+  resize:vertical!important;
+}
+.whiteboard-other-status{
+  display:block!important;
+  width:100%!important;
+  max-width:112px!important;
+  margin-top:5px!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  font-size:9px!important;
+}
+.settings-panel .settings-hint{font-size:10px;color:#71839a;margin:4px 0 10px}
+.settings-panel textarea{width:100%;box-sizing:border-box;resize:vertical}
