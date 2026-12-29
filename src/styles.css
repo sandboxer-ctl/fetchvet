@@ -2920,3 +2920,216 @@ body .patient-row[role="button"] .patient-card-cpr{
     height:34px!important;
   }
 }
+
+
+/* Patient form: matched field geometry and requested order. */
+body .patient-fields .dob-field{
+  grid-column:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+body .patient-fields .dob-field>.dob-line{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+  padding:9px 10px!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field .estimate-check{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  color:#303b46!important;
+  font:14px/18px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field .estimate-check input[type="checkbox"]{
+  appearance:auto!important;
+  display:inline-block!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-cpr-status-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:10px!important;
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .patient-cpr-status-row>label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .patient-fields .patient-cpr-status-row select{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-location-field{
+  display:grid!important;
+  grid-column:1/-1!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .patient-location-field select,
+body .patient-fields .patient-location-field+label input{
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-location-field+label{grid-column:1/-1!important}
+@media(max-width:560px){
+  body .patient-fields .patient-cpr-status-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+
+/* SOAP: manual-first mode selector, right-side microphone, and save actions. */
+body .soap-mode-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  align-items:end!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .soap-mode-row>label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .soap-mode-row select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .soap-mode-row>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body .soap-mode-row>button svg{width:18px!important;height:18px!important}
+body .soap-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  margin-top:12px!important;
+}
+body .soap-actions>button{
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 13px!important;
+}
+body .communication-modes{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  margin:0 0 10px!important;
+}
+body .communication-modes>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+}
+body .client-communication textarea{
+  display:block!important;
+  width:100%!important;
+  min-height:108px!important;
+  box-sizing:border-box!important;
+  margin:0 0 9px!important;
+}
+body .client-communication>button[aria-label="Record conversation"],
+body .client-communication>button[title="Record conversation"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 14px!important;
+}
+body .patient-soap-record{
+  grid-column:1/-1!important;
+  min-width:0!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(103,151,191,.18)!important;
+  border-radius:10px!important;
+  background:rgba(240,247,253,.72)!important;
+}
+body .patient-soap-record>summary{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px 12px!important;
+  cursor:pointer!important;
+  color:#263b4e!important;
+  font:14px/1.4 Arial,Helvetica,sans-serif!important;
+}
+body .patient-soap-record>summary span{
+  color:#64788b!important;
+  font:12px/1.4 Arial,Helvetica,sans-serif!important;
+}
+body .patient-soap-record>div{padding-top:8px!important}
+body .patient-soap-record p{
+  margin:7px 0!important;
+  color:#35495c!important;
+  font:14px/1.45 Arial,Helvetica,sans-serif!important;
+  white-space:pre-wrap!important;
+}
+body .patient-soap-record p>b{font-weight:700!important;color:#263b4e!important}
