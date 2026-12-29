@@ -1385,3 +1385,18 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
 
 .flow-status.checked-in{background:rgba(225,239,255,.9)!important;color:#4d83bd!important}
 .flow-status.triage{background:rgba(213,239,244,.95)!important;color:#327c8a!important}
+
+
+/* Whiteboard quick access and horizontally reachable status filters */
+.flow-filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important;scroll-snap-type:x proximity!important;padding-bottom:12px!important}
+.flow-filters button{scroll-snap-align:start!important;flex:0 0 auto!important}
+.whiteboard-status select{touch-action:pan-y!important;overscroll-behavior:contain!important;max-width:140px!important}
+.whiteboard-treatment-button{display:grid!important;place-items:center!important;flex:none!important;width:32px!important;height:32px!important;padding:0!important;border:1px solid rgba(104,155,217,.18)!important;border-radius:9px!important;background:rgba(225,239,255,.75)!important;color:#4b83c1!important}
+.whiteboard-treatment-button svg{width:16px!important;height:16px!important}
+@media(max-width:560px){.whiteboard-treatment-button{width:30px!important;height:30px!important}.patient-row .whiteboard-treatment-button{margin-left:42px!important}}
+.add-treatment-button{display:inline-flex!important;align-items:center!important;gap:7px!important}
+.add-treatment-button svg{width:17px!important;height:17px!important}
+.order-type-toggle{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+.order-type-toggle>span{flex:1 1 100%!important}
+.order-type-toggle select{flex:1 1 100%!important;min-width:0!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
