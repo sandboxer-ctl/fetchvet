@@ -1652,3 +1652,40 @@ body .dob-age {
 .sheet-weight-edit{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;padding:3px 6px;background:#eaf3ff;color:#2865a5;font:700 10px Arial,sans-serif;cursor:pointer}
 .sheet-weight-edit span{font-size:7px;letter-spacing:.5px;color:#6f91b4}
 @media(max-width:420px){.top-appbar .brand{font-size:clamp(27px,8.5vw,32px)!important;letter-spacing:-1.8px!important}.pet-info>b .pet-weight{font-size:9px!important}.sheet-weight-edit{font-size:9px}}
+
+
+/* Unified cageside page-heading system: Cooper Black, black lettering, blue-gradient period */
+.brand,
+.brand .brand-word,
+.page-head h1,
+.page h1,
+.treatment-current-time>span{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  font-size:24px!important;
+  line-height:1.15!important;
+  color:#171b20!important;
+  -webkit-text-fill-color:#171b20!important;
+  text-transform:none!important;
+}
+.brand{display:inline-flex!important;align-items:baseline!important}
+.brand .brand-word{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important}
+.brand .brand-period,
+.page-head h1::after,
+.page h1::after,
+.treatment-current-time>span::after{
+  display:inline-block!important;
+  background:linear-gradient(110deg,#75b8f5 0%,#3988df 45%,#8da9f0 100%)!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+.brand .brand-period{font:inherit!important;font-size:24px!important}
+.page-head h1::after,.page h1::after,.treatment-current-time>span::after{content:"."!important;padding-left:1px!important}
+.treatment-current-time>span{display:inline-flex!important;align-items:baseline!important}
+@media(max-width:560px){
+  .brand,.brand .brand-word,.page-head h1,.page h1,.treatment-current-time>span{font-size:21px!important}
+  .brand .brand-period{font-size:21px!important}
+}
