@@ -3431,3 +3431,159 @@ body .unified-dictate button svg{width:14px!important;height:14px!important}
 body .soap .soap-section-heading{margin-top:0!important}
 
 /* End of requested header, typography, and dictation updates. */
+
+
+/* Patient form: DOB and Estimate are paired controls matching the first-name field geometry. */
+body .patient-fields .dob-field,
+body .patient-fields .estimate-field{
+  display:grid!important;
+  grid-column:auto!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .dob-field>input[type="date"],
+body .patient-fields .estimate-field>.estimate-box{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+  padding:7px 9px!important;
+  border:1px solid rgba(75,90,105,.18)!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,.62)!important;
+  color:#171b20!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field>input[type="date"]{
+  display:block!important;
+  appearance:auto!important;
+  -webkit-appearance:auto!important;
+}
+body .patient-fields .dob-field>input[type="date"]:disabled{
+  opacity:.48!important;
+}
+body .patient-fields .estimate-field>.estimate-box{
+  justify-content:flex-start!important;
+  gap:8px!important;
+}
+body .patient-fields .estimate-field>.estimate-box>input[type="checkbox"]{
+  appearance:auto!important;
+  -webkit-appearance:auto!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-fields .calculated-age-field input{
+  height:37px!important;
+  min-height:37px!important;
+  box-sizing:border-box!important;
+}
+
+/* Whiteboard and treatment-sheet patient cards share one identity row and weight placement. */
+.patient-row.sheet-patient-card{
+  display:flex!important;
+  grid-template-columns:none!important;
+  grid-template-areas:none!important;
+  align-items:center!important;
+  gap:13px!important;
+  padding:14px!important;
+  padding-top:14px!important;
+  position:relative!important;
+  text-align:left!important;
+}
+.sheet-patient-card>.pet-info{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:grid!important;
+  gap:5px!important;
+}
+.sheet-patient-card .pet-name-line,
+.patient-row:not(.sheet-patient-card) .pet-name-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:0 9px!important;
+  min-width:0!important;
+}
+.sheet-patient-card .pet-name-line .whiteboard-weight,
+.patient-row:not(.sheet-patient-card) .pet-name-line .whiteboard-weight{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#263b54!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.sheet-patient-card .pet-name-line .pet-owner-last,
+.patient-row:not(.sheet-patient-card) .pet-name-line .pet-owner-last{
+  margin:0!important;
+}
+.sheet-patient-card>.pet-flags{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:auto!important;
+  min-width:76px!important;
+}
+.sheet-patient-card .patient-card-cpr{
+  position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  z-index:4!important;
+  margin:0!important;
+}
+@media(max-width:560px){
+  .patient-row.sheet-patient-card{
+    gap:8px!important;
+    padding:11px 9px!important;
+  }
+  .sheet-patient-card>.pet-flags{min-width:58px!important}
+  .sheet-patient-card .pet-name-line,
+  .patient-row:not(.sheet-patient-card) .pet-name-line{gap:0 7px!important}
+}
+
+/* SOAP actions use the same single-column stacked layout as Visit Summary. */
+body .soap-actions,
+body .summary-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:8px 0 14px!important;
+}
+body .soap-actions>button,
+body .summary-actions>button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  height:40px!important;
+  max-height:40px!important;
+  padding:0 12px!important;
+}
