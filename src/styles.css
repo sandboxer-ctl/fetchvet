@@ -1295,3 +1295,13 @@ body,button,input,select,textarea,label,.page p,.pet-info,.bottom-nav button spa
  .treatment-category-rail button{min-height:28px;padding:0 9px;font-size:8px}
  .treatment-list-page .task-actions{gap:4px}
 }
+
+.draft-order-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0}
+.draft-order-tools button{display:inline-flex;align-items:center;gap:6px}
+.draft-order-tools>span{color:#8ba0b7;font-size:9px}
+.draft-order-list{display:grid;gap:6px;padding:0 0 12px}
+.draft-order-list>div{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid rgba(103,154,216,.14);border-radius:10px;background:rgba(255,255,255,.72)}
+.draft-order-list>div>span{display:grid;gap:3px;min-width:0;flex:1}
+.draft-order-list b{font-size:10px;color:#3c648f}
+.draft-order-list small{font-size:8px;color:#8097b0;overflow-wrap:anywhere}
+.draft-order-list button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:rgba(239,245,252,.9);color:#8197b0}
