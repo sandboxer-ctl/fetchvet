@@ -2118,6 +2118,19 @@ body .patient-fields .dob-field>.estimated-age-input>input{
   padding:0!important;border:0!important;border-radius:6px!important;
   background:transparent!important;color:#8196b1!important;box-shadow:none!important;
 }
-.pet-name-line .patient-info-icon svg{width:17px!important;height:17px!important}
+.pet-name-line .patient-info-icon svg{width:20px!important;height:20px!important}
 .pet-name-line .pet-weight{margin-left:7px!important}
 .pet-name-line .patient-card-cpr{margin-left:auto!important;flex:none!important}
+
+/* Final icon-size parity for the named primary controls. */
+.top-appbar .account-button svg,
+.bottom-icon-nav svg,
+.page-head .icon-button svg,
+.scribe-controls button svg,
+.pet-name-line .patient-info-icon svg,
+.icon-only-action svg,
+.add-treatment-button svg{
+  width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
+  stroke-width:1.8!important;
+}
