@@ -1711,3 +1711,21 @@ body .dob-age {
 .cpr.dnr{background:#ffe7eb!important;color:#c43e55!important}
 .cpr.unset{background:#e7f0ff!important;color:#356fc3!important}
 @media(max-width:560px){.pet-name-line{gap:5px!important}.pet-name-line .pet-weight{font-size:8px!important}}
+
+
+/* Whiteboard: keep CPR status at the far trailing edge of each patient card. */
+.patient-row{position:relative!important}
+.patient-card-cpr{flex:none!important;align-self:center!important;margin-left:2px!important;order:10!important}
+.patient-row>.patient-card-cpr{margin-right:0!important}
+@media(max-width:560px){
+  .patient-card-cpr{font-size:7px!important;padding:4px 5px!important}
+}
+
+/* Page and section headings are text-only: remove the surrounding header chrome. */
+.page-head,.page-head h1,.page h1,.sheet-head,.sheet-head h2,.sheet-overview,.sheet-overview h2{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.page-head,.sheet-head,.sheet-overview{border-radius:0!important;padding-left:0!important;padding-right:0!important}
