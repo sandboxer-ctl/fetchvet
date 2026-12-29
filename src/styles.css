@@ -2187,11 +2187,11 @@ button.primary,
 .primary,
 .login-card button.primary,
 button[type="submit"].primary{
-  background:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+  background:linear-gradient(to right,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
   background-image:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
 }
 button.primary:hover,.primary:hover{
-  background:linear-gradient(to right,#0646a5 0%,#155fca 55%,#3184e5 100%)!important;
+  background:linear-gradient(to right,#d2e7fb 0%,#c2dcf5 55%,#afd1f0 100%)!important;
 }
 .clinical-notes-input{
   display:block!important;
@@ -2271,3 +2271,12 @@ body .patient-row .whiteboard-status input{
   width:14px!important;height:14px!important;
   min-width:14px!important;min-height:14px!important;
 }
+
+
+/* Softer icon-matched blue actions and physical-exam dictation layout. */
+.exam-dictate-controls{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin-top:10px!important}
+.exam-dictate-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:36px!important;padding:8px 14px!important;border:1px solid rgba(112,157,205,.2)!important;border-radius:10px!important;background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;color:#345f89!important;box-shadow:0 2px 7px rgba(93,137,183,.12)!important}
+.exam-dictate-button svg{width:14px!important;height:14px!important}
+.exam-formatted-findings{display:grid!important;gap:2px!important;margin-top:10px!important;padding:10px 12px!important;border:1px solid rgba(112,157,205,.16)!important;border-radius:10px!important;background:rgba(255,255,255,.62)!important;color:#34495e!important;font:12px/1.5 Arial,Helvetica,sans-serif!important;white-space:pre-wrap!important}
+.exam-formatted-findings p{margin:0!important;font:12px/1.5 Arial,Helvetica,sans-serif!important}
+.exam-formatted-findings strong{font:700 12px/1.5 Arial,Helvetica,sans-serif!important;color:#243b55!important}
