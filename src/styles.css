@@ -2044,3 +2044,23 @@ body .patient-fields .dob-field>.estimated-age-input>input{
   .patient-fields .dob-field .estimate-check{justify-self:start!important}
   .treatment-current-time h1{font-size:20px!important}
 }
+
+
+/* DOB stays compact: date field and estimate control share one row. */
+.patient-fields .dob-field{max-width:340px!important;width:100%!important}
+.patient-fields .dob-field>.dob-line{
+  display:grid!important;grid-template-columns:minmax(0,220px) max-content!important;
+  gap:12px!important;align-items:center!important;
+}
+.patient-fields .dob-field>.dob-line>input[type="date"]{
+  width:100%!important;max-width:220px!important;min-width:0!important;
+}
+@media(max-width:560px){
+  .patient-fields .dob-field{max-width:340px!important}
+  .patient-fields .dob-field>.dob-line{
+    grid-template-columns:minmax(0,220px) max-content!important;gap:9px!important;
+  }
+}
+@media(max-width:360px){
+  .patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important}
+}
