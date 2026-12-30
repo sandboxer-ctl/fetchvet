@@ -215,3 +215,66 @@ This addendum was completed before the latest UI changes.
 - Plumb's individual monographs require subscription access; only public product information was reviewed.
 - Public YouTube descriptions were reviewed; no claim is made that every video frame or complete transcript was independently analyzed.
 - Product pages from Shepherd/Instinct describe vendor workflows and must not be interpreted as independent proof of safety or clinical outcomes.
+
+
+## Main-branch re-audit — 2026-12-29
+
+**Scope:** Re-read the current main-branch application, stylesheet, Worker, provider adapter, migrations, tests, package manifest, Vite/Cloudflare configuration, preview workflow, README, and existing engineering notes. This is a source audit, not a claim of visual browser QA or production security certification.
+
+### Current codebase measurements
+
+| Area | Current finding | Impact |
+|---|---|---|
+| React application | src/App.tsx is about 129 KB / 145 physical lines, with roughly 138 useState calls, 19 effects, and the majority of page rendering and workflow logic in one component. | High coupling; regressions are difficult to isolate and component-level testing is limited. |
+| CSS | src/styles.css is about 281 KB / 5,500 lines, with roughly 4,900 !important declarations and multiple generations of patient-card and typography overrides. | The cascade is difficult to reason about; a local visual fix can unexpectedly change another page. |
+| Browser persistence | Patient records, templates, and user preferences are stored in localStorage. | Device-local demo state only; not a shared or durable clinical record. |
+| Worker persistence | Env exposes an optional DB binding, but the Worker has no D1 queries or clinical CRUD routes. Cloudflare configuration does not bind D1. | The SQL migrations are not active application persistence. |
+| Authentication | Preview login checks a shared demo code and issues a static demo cookie. Account creation is local-only. | Neither is real authentication or authorization; suitable only for a fictional preview. |
+| AI | Three preview-only draft endpoints use the Workers AI provider adapter. | Draft generation is available, but no durable source provenance, approval ledger, or clinical evaluation gate exists. |
+| Dependencies | package.json uses floating latest tags; no package lock is tracked. | Builds are not dependency-reproducible. |
+| CI | The preview workflow previously ran the build only. | Automated tests could fail without blocking deployment. |
+| Browser QA | No automated browser interaction suite or verified iOS Safari screenshot run is present in this audit. | Layout and touch behavior still require device-level verification. |
+
+### Research translated into product and engineering rules
+
+- DoorDash's design practice emphasizes a shared design system and reusable, coherent components. cageside should have one patient-card contract, one button system, and shared spacing/type tokens—not competing per-screen versions.
+- Uber's rider-app architecture emphasizes reliability of core flows, isolation of optional capabilities, and separation of view logic, data flow, and routing. In cageside, opening a patient, viewing the treatment sheet, and recording a treatment must remain dependable even if AI or dictation is unavailable.
+- Instinct and SmartFlow emphasize a real-time patient overview, care status, treatment visibility, and point-of-care documentation. The whiteboard and treatment sheet should share a patient identity model and consistent due/overdue/completed semantics.
+- Apple recommends keeping primary actions easy to reach, limiting visible controls, preserving context, and providing consistent feedback. This supports a mobile-first, bottom-reachable workflow with predictable patient navigation.
+- React recommends extracting custom Hooks for reusable external synchronization and keeping them focused. The present monolithic component is a clear candidate for incremental extraction, but a high-risk wholesale rewrite is not justified without behavior tests.
+
+### Changes made during this re-audit
+
+1. Removed a duplicate 30-second active-time interval from App.tsx. Only one interval remains.
+2. Extracted phone formatting, weight conversion, age calculation, and treatment-time parsing/formatting into src/services/clinicalFormatting.js with TypeScript declarations.
+3. Made malformed treatment times return an invalid result rather than silently substituting the current hour. New treatment creation now stops and asks for a valid scheduled hour.
+4. Corrected calendar-age calculation at month ends and added deterministic unit tests for age boundaries, weight conversion, phone formatting, and hourly scheduling.
+5. Removed the unused Google Fonts network import; the interface uses the specified Arial stack while the cageside wordmark retains its separate display font.
+6. Updated the preview workflow to run npm test after the TypeScript/Vite build and before deployment.
+7. Rewrote README preview and release-gate documentation to accurately describe the local demo, shared demo cookie, inactive D1 schema, AI draft limitations, and prohibition on real patient data.
+
+### Remaining prioritized work
+
+**P0 — before any real clinical data**
+- Implement server-side authentication, sessions, authorization, and hospital-scoped access.
+- Bind D1 and implement validated, tenant-scoped clinical CRUD with audit events and recovery.
+- Implement conflict-safe editing and immutable administration events; never equate an order or scheduled task with a confirmed administration.
+- Establish a veterinarian-reviewed AI benchmark and source-linked approval workflow.
+- Complete privacy, consent, retention, security, and legal review.
+
+**P1 — before calling the preview a polished product**
+- Split App.tsx incrementally into focused screens, shared components, and domain hooks, preserving behavior with tests.
+- Replace accumulated CSS overrides with design tokens and component-scoped styles in stages; start with patient cards, typography, controls, and navigation.
+- Pin exact dependency versions and commit a lockfile.
+- Add browser tests for patient creation/editing, card expansion, navigation, treatment scheduling, completion/hold/skip, SOAP review, and settings persistence.
+- Verify the same critical workflows on iPhone Safari and iPadOS, including keyboard appearance, safe areas, orientation, touch targets, offline/slow network, and repeated taps.
+- Measure real interaction responsiveness; use INP ≤200 ms at the 75th percentile as the target for good responsiveness.
+
+**P2 — after the core is stable**
+- Extract and test dictation lifecycle handling, add explicit microphone start/stop/error states, and prevent simultaneous recognizers from interfering.
+- Add structured error reporting and preview-only telemetry without collecting clinical content.
+- Add visual regression coverage for the patient card, treatment sheet, and bottom navigation.
+
+### Verification status
+
+The helper module and tests have been added, and the preview workflow has been updated to run them. The resulting build, tests, and deployment must be confirmed from the latest GitHub Actions run before the preview is shared. No production deployment, D1 migration, real-data integration, or production authentication has been performed. No claim of visual inspection is made.
