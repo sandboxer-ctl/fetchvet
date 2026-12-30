@@ -4352,3 +4352,13 @@ body .fields.patient-fields>.estimate-field .estimate-confirm-button svg{
   height:16px!important;
   stroke-width:2!important;
 }
+
+
+/* Align Estimate control's top edge exactly with the DOB input below its label. */
+body .fields.patient-fields>.estimate-field{
+  padding-top:19px!important;
+}
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  height:37px!important;
+  min-height:37px!important;
+}
