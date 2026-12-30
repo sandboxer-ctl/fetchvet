@@ -1,0 +1,79 @@
+const MS_PER_DAY = 86_400_000;
+
+export function formatPhone(value) {
+  const digits = String(value ?? "").replace(/\D/g, "").slice(0, 10);
+  if (digits.length > 6) return digits.slice(0, 3) + "-" + digits.slice(3, 6) + "-" + digits.slice(6);
+  if (digits.length > 3) return digits.slice(0, 3) + "-" + digits.slice(3);
+  return digits;
+}
+
+export function convertWeightValue(value, from, to) {
+  if (typeof value !== "string" || value.trim() === "" || from === to) return value;
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return value;
+  const converted = from === "kg" && to === "lb"
+    ? amount * 2.2046226218
+    : from === "lb" && to === "kg"
+      ? amount / 2.2046226218
+      : amount;
+  return (Math.round(converted * 100) / 100).toString();
+}
+
+/**
+ * Returns a display age from a calendar date, using the supplied reference
+ * date for deterministic tests. Date-only arithmetic is done in UTC to avoid
+ * daylight-saving transitions changing the calculated day count.
+ */
+export function ageFromDob(dob, referenceDate = new Date()) {
+  if (typeof dob !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return "";
+  const [year, month, day] = dob.split("-").map(Number);
+  const birthUtc = Date.UTC(year, month - 1, day);
+  const parsedBirth = new Date(birthUtc);
+  if (
+    !year || !month || !day ||
+    parsedBirth.getUTCFullYear() !== year ||
+    parsedBirth.getUTCMonth() !== month - 1 ||
+    parsedBirth.getUTCDate() !== day
+  ) return "";
+
+  const todayYear = referenceDate.getFullYear();
+  const todayMonth = referenceDate.getMonth();
+  const todayDay = referenceDate.getDate();
+  const todayUtc = Date.UTC(todayYear, todayMonth, todayDay);
+  const days = Math.floor((todayUtc - birthUtc) / MS_PER_DAY);
+  if (days < 0) return "";
+  if (days < 14) return days + (days === 1 ? " day" : " days");
+  if (days < 56) {
+    const weeks = Math.floor(days / 7);
+    return weeks + (weeks === 1 ? " week" : " weeks");
+  }
+
+  let months = (todayYear - year) * 12 + (todayMonth - (month - 1));
+  const lastDayOfCurrentMonth = new Date(todayYear, todayMonth + 1, 0).getDate();
+  if (todayDay < day && todayDay !== lastDayOfCurrentMonth) months -= 1;
+  months = Math.max(0, months);
+  if (months < 24) return months + (months === 1 ? " month" : " months");
+
+  const years = Math.floor(months / 12);
+  const remainingMonths = months % 12;
+  return years + (years === 1 ? " year" : " years") +
+    (remainingMonths ? " " + remainingMonths + (remainingMonths === 1 ? " month" : " months") : "");
+}
+
+/** Converts a 12-hour clock label to an hour in 0–23; invalid labels return NaN. */
+export function hourFromTime(value) {
+  if (typeof value !== "string") return Number.NaN;
+  const match = value.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return Number.NaN;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  if (hour < 1 || hour > 12 || minute < 0 || minute > 59) return Number.NaN;
+  return (hour % 12) + (match[3].toUpperCase() === "PM" ? 12 : 0);
+}
+
+/** Treatment/recheck scheduling is hour-only. Invalid input is never guessed. */
+export function scheduledTime(hour, period) {
+  if (typeof hour !== "string" || !/^(0?[1-9]|1[0-2])$/.test(hour)) return "";
+  if (period !== "AM" && period !== "PM") return "";
+  return Number(hour) + ":00 " + period;
+}
