@@ -4297,3 +4297,58 @@ body .patient-fields>.dob-field>input[type="date"]::-webkit-datetime-edit-year-f
   font:400 10px Arial,Helvetica,sans-serif!important;
   -webkit-text-fill-color:#171b20!important;
 }
+
+
+/* Estimate? is a full-width DOB-sized action, with its help icon inside on the right. */
+body .fields.patient-fields>.estimate-field{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:15px 0 0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-width:0!important;
+  height:37px!important;
+  min-height:37px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:1px solid rgba(112,157,205,.2)!important;
+  border-radius:10px!important;
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  color:#345f89!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-text{
+  color:#345f89!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-confirm-button,
+body .fields.patient-fields>.estimate-field .estimate-confirm-button.is-confirmed{
+  display:inline-flex!important;
+  flex:0 0 22px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:22px!important;
+  min-width:22px!important;
+  height:22px!important;
+  min-height:22px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#345f89!important;
+  box-shadow:none!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-confirm-button svg{
+  width:16px!important;
+  height:16px!important;
+  stroke-width:2!important;
+}
