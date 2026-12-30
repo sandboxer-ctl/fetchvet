@@ -5255,3 +5255,38 @@ body .sheet-page .sheet-sticky>.sheet-patient-card .patient-card-cpr{
   transform:translateY(-50%)!important;
   z-index:5!important;
 }
+
+/* Patient record actions: Archive left, Treatment sheet middle, Edit patient right. */
+body .patient-detail-modal .patient-detail-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  width:100%!important;
+}
+body .patient-detail-modal .patient-detail-actions>button{
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+body .patient-detail-modal .patient-detail-actions>.patient-detail-archive{
+  margin-right:auto!important;
+}
+body .patient-detail-modal .patient-detail-actions>.patient-detail-treatments{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body .patient-detail-modal .patient-detail-actions>.patient-detail-edit{
+  margin-left:auto!important;
+}
+body .patient-detail-modal .patient-detail-actions>button svg{
+  flex:0 0 14px!important;
+}
+@media(max-width:420px){
+  body .patient-detail-modal .patient-detail-actions{gap:5px!important}
+  body .patient-detail-modal .patient-detail-actions>button{gap:4px!important;padding-left:7px!important;padding-right:7px!important;font-size:11px!important}
+}
