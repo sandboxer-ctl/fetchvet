@@ -5513,3 +5513,27 @@ body .sheet-page .sheet-sticky>.sheet-patient-card .patient-weight-age .whiteboa
     left:55px!important;
   }
 }
+
+
+/* Explicit final placement: weight stays in the upper-right corner of both patient cards. */
+body .page .patient-list > .whiteboard-patient-card > .patient-weight-age,
+body .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-age{
+  position:absolute!important;
+  inset:10px 12px auto auto!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  width:max-content!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:20!important;
+  pointer-events:none!important;
+}
+body .page .patient-list > .whiteboard-patient-card > .patient-weight-age .whiteboard-weight,
+body .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-age .whiteboard-weight{
+  display:block!important;
+  margin:0!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
