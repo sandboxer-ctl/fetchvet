@@ -5932,3 +5932,10 @@ body .exam-dictate-button svg{width:14px!important;height:14px!important;flex:0 
 body .discharge .summary-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
 body .discharge .summary-actions>button{width:100%!important;min-width:0!important;justify-content:center!important}
 @media(max-width:560px){body .discharge .summary-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Saved physical exam history */
+body .physical-exam-history{display:grid;gap:8px;margin:12px 0 4px;min-width:0}
+body .physical-exam-record{min-width:0;padding:10px 12px;border:1px solid rgba(103,151,191,.18);border-radius:10px;background:rgba(240,247,253,.72)}
+body .physical-exam-record>summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;cursor:pointer;color:#263b4e;font:14px/1.4 Arial,Helvetica,sans-serif}
+body .physical-exam-record>summary span{color:#64788b;font:12px/1.4 Arial,Helvetica,sans-serif}
+body .physical-exam-record>div{padding-top:9px;color:#35495c;font:14px/1.5 Arial,Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
