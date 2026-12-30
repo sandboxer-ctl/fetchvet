@@ -3947,20 +3947,30 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .p
   text-align:left!important;
   white-space:nowrap!important;
 }
-body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-corner{
-  position:absolute!important;
-  inset:10px 12px auto auto!important;
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line > .patient-weight-corner{
+  position:static!important;
+  inset:auto!important;
   display:flex!important;
+  flex:0 0 auto!important;
   align-items:center!important;
   justify-content:flex-end!important;
   width:max-content!important;
-  max-width:45%!important;
+  max-width:38%!important;
   min-width:0!important;
-  margin:0!important;
+  margin:0 0 0 auto!important;
   padding:0!important;
   transform:none!important;
-  z-index:5!important;
+  z-index:auto!important;
   pointer-events:none!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line .patient-weight-corner .whiteboard-weight{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0 0 0 6px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
 }
 body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-weight-corner .whiteboard-weight{
   display:block!important;
