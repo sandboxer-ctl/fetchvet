@@ -5199,3 +5199,59 @@ body button:focus-visible{
 body button:focus:not(:focus-visible){
   outline:none!important;
 }
+
+
+/* Swap the patient-card corner positions: CPR status left, weight right. */
+body .page .patient-list>.whiteboard-patient-card{
+  position:relative!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age{
+  position:absolute!important;
+  top:8px!important;
+  right:15px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:5!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  border:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .patient-card-cpr{
+  position:absolute!important;
+  top:50%!important;
+  left:15px!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:5!important;
+}
+body .sheet-page .sheet-sticky>.sheet-patient-card{
+  position:relative!important;
+}
+body .sheet-page .sheet-sticky>.sheet-patient-card>.patient-weight-age{
+  position:absolute!important;
+  top:7px!important;
+  right:10px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:5!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+}
+body .sheet-page .sheet-sticky>.sheet-patient-card .patient-card-cpr{
+  position:absolute!important;
+  top:50%!important;
+  left:10px!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:5!important;
+}
