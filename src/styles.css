@@ -4936,3 +4936,32 @@ body .patient-fields>.owner-phone-field .phone-line>select{
   box-sizing:border-box!important;
   align-self:stretch!important;
 }
+
+
+/* Account settings label mirrors the bottom navigation icon-and-caption treatment. */
+body .top-user{align-items:center!important;gap:8px!important}
+body .top-user>.top-clock{align-self:center!important}
+body .top-user>.account-stack{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:44px!important;
+}
+body .top-user>.account-stack>.account-button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  height:30px!important;
+  min-height:30px!important;
+}
+body .top-user>.account-stack>.account-settings-label{
+  display:block!important;
+  margin:0!important;
+  color:#8196b1!important;
+  font:700 7px/1.1 Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+  white-space:nowrap!important;
+}
