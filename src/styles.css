@@ -5019,3 +5019,48 @@ body .top-appbar .top-hospital{
   background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
   background-image:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
 }
+
+
+/* Final visual audit: DEMO HOSPITAL and the default Estimate chip share one gradient token. */
+:root{
+  --cageside-estimate-gradient:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%);
+}
+body .top-appbar .top-hospital,
+body .fields.patient-fields>.estimate-field>.estimate-box:not(.is-confirmed){
+  background:var(--cageside-estimate-gradient)!important;
+  background-image:var(--cageside-estimate-gradient)!important;
+}
+body .top-appbar .top-hospital{
+  color:#345f89!important;
+  border:1px solid rgba(75,90,105,.18)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
+
+/* Compact native DOB control; keep iOS date text inside the actual 34px box. */
+body .fields.patient-fields>.dob-field>input[type="date"]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:block!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  padding:0 8px!important;
+  margin:0!important;
+  line-height:1!important;
+  box-sizing:border-box!important;
+}
+
+/* A whiteboard card opens on tap without text selection or a lingering press highlight. */
+body .page .patient-list>.whiteboard-patient-card{
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  -webkit-touch-callout:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:manipulation!important;
+}
+body .page .patient-list>.whiteboard-patient-card:active{
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
+  box-shadow:0 3px 12px rgba(67,105,151,.055)!important;
+}
