@@ -5922,3 +5922,13 @@ body .page .patient-list > .whiteboard-patient-card > .patient-card-actions{
 .summary-actions>button:nth-child(3){order:3}
 
 /* Preview deployment includes the latest whiteboard card alignment. */
+
+
+/* Dictation icon matches the Save action icon dimensions. */
+body .unified-dictate>button svg,
+body .exam-dictate-button svg{width:14px!important;height:14px!important;flex:0 0 14px!important}
+
+/* Visit summary actions: Save, Copy, Print, Add. */
+body .discharge .summary-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+body .discharge .summary-actions>button{width:100%!important;min-width:0!important;justify-content:center!important}
+@media(max-width:560px){body .discharge .summary-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
