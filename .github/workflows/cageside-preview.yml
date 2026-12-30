@@ -25,6 +25,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Verify application build and types
         run: npm run build
+      - name: Run automated tests
+        run: npm test
       - name: Deploy isolated Cloudflare preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
