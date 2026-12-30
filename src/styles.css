@@ -4906,3 +4906,33 @@ body .patient-fields>.estimate-field>.estimate-box .estimate-confirm-button{
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Match DOB to the Patient Name field dimensions; normalize country-code control height. */
+body .patient-fields>label:first-child,
+body .patient-fields>.dob-field{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields>.dob-field{
+  grid-column:span 1!important;
+}
+body .patient-fields>.dob-field>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields>.owner-phone-field .phone-line>select{
+  display:block!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+}
