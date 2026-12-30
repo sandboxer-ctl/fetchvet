@@ -4785,3 +4785,10 @@ body .top-appbar .top-user>.top-clock{
   font:700 14px/18px Arial,Helvetica,sans-serif!important;
   font-variant-numeric:tabular-nums!important;
 }
+
+
+/* Visit Summary button order: Save, Copy, Print, then Email. */
+body .discharge .summary-actions.visit-summary-actions>button:nth-child(1){order:1!important}
+body .discharge .summary-actions.visit-summary-actions>button:nth-child(2){order:2!important}
+body .discharge .summary-actions.visit-summary-actions>button:nth-child(3){order:3!important}
+body .discharge .summary-actions.visit-summary-actions>button:nth-child(4){order:4!important}
