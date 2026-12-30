@@ -5064,3 +5064,37 @@ body .page .patient-list>.whiteboard-patient-card:active{
   opacity:1!important;
   box-shadow:0 3px 12px rgba(67,105,151,.055)!important;
 }
+
+
+/* Consistent button treatment: one shared cageside blue gradient across every button. */
+:root{
+  --cageside-button-gradient:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%);
+}
+body button{
+  background:var(--cageside-button-gradient)!important;
+  background-image:var(--cageside-button-gradient)!important;
+  color:#345f89!important;
+  border-color:rgba(75,90,105,.18)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
+body button:disabled{
+  opacity:.55!important;
+}
+body .patient-detail-modal>header{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+body .patient-detail-modal>header .patient-detail-close{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:10px!important;
+}
