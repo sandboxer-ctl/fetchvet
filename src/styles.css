@@ -4546,3 +4546,22 @@ body .sheet-patient-card .pet-name-line .patient-weight-name{
   padding:0!important;
   text-align:right!important;
 }
+
+/* Visit summary: four full-width actions, in the requested vertical order. */
+body .discharge .summary-actions.visit-summary-actions{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+}
+body .discharge .summary-actions.visit-summary-actions>button{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  margin:0!important;
+  justify-content:center!important;
+}
