@@ -4049,3 +4049,95 @@ body .patient-fields>.dob-field>input[type="date"]{
   padding:9px 10px!important;
   font:14px Arial,Helvetica,sans-serif!important;
 }
+
+
+/* Verified final layout: DOB matches the Patient Name control; whiteboard uses a real grid. */
+body .patient-fields>.dob-field>input[type="date"]{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+
+/* The whiteboard card is a two-column grid: weight spans both rows. */
+body .page .patient-list>.patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:56px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "weight footer"!important;
+  align-items:stretch!important;
+  gap:9px 12px!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age{
+  grid-area:weight!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row>.pet-flags{
+  grid-area:footer!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px 34px max-content!important;
+  grid-template-areas:"status edit treatments cpr"!important;
+  align-items:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:4px 9px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important;grid-row:1!important}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{grid-column:2!important;grid-row:1!important}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  grid-column:3!important;grid-row:1!important;
+  justify-self:end!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+  grid-column:4!important;grid-row:1!important;justify-self:end!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name,
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  font-size:13px!important;line-height:1.2!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{color:#172033!important;font-weight:700!important}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{color:#8492a5!important;font-weight:600!important}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{color:#64758a!important;font-weight:400!important}
+body .page .patient-list>.patient-row>svg:last-of-type{display:none!important}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row[role="button"]{
+    grid-template-columns:48px minmax(0,1fr)!important;
+    gap:8px 9px!important;
+    padding:11px!important;
+  }
+  body .page .patient-list>.patient-row>.patient-weight-age{width:48px!important}
+  body .page .patient-list>.patient-row>.pet-flags{
+    grid-template-columns:minmax(0,1fr) 32px 32px max-content!important;
+    gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line{
+    grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+    column-gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name,
+  body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+  body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{font-size:12px!important}
+}
