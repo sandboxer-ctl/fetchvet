@@ -4694,3 +4694,94 @@ body .page .patient-list>.whiteboard-patient-card .patient-archive-button{
   body .page .patient-list>.whiteboard-patient-card{gap:8px!important;padding:10px!important}
   body .page .patient-list>.whiteboard-patient-card .pet-name-line{gap:7px!important}
 }
+
+
+/* Final card parity: match the treatment-sheet patient card's identity layout. */
+body .page .patient-list>.whiteboard-patient-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  padding:12px!important;
+  margin:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-name,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-owner-last,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.patient-weight-name{
+  color:#111111!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:18px!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-name,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-owner-last{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.patient-weight-name{
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  text-align:right!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment .pet-age,
+body .page .patient-list>.whiteboard-patient-card .patient-signalment-details{
+  font:13px/1.35 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment-details{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment>.patient-card-cpr{
+  position:static!important;
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  align-self:center!important;
+  white-space:nowrap!important;
+}
+
+/* Clock uses the same type size, weight, and line height as the patient name. */
+body .top-appbar .top-user>.top-clock{
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
