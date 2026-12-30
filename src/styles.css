@@ -4694,3 +4694,83 @@ body .fields.patient-fields>.estimate-field .estimate-confirm-button svg{
   height:14px!important;
   stroke-width:2!important;
 }
+
+
+/* Whiteboard patient card: exact shared layout and styling parity with the treatment-sheet card. */
+body .page .patient-list>.whiteboard-patient-card{
+  display:grid!important;
+  grid-template-columns:56px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "weight footer"!important;
+  align-items:stretch!important;
+  gap:9px 12px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:14px 15px!important;
+  border:1px solid rgba(105,145,190,.16)!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 3px 12px rgba(67,105,151,.055)!important;
+  box-sizing:border-box!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age{
+  grid-area:weight!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;flex:none!important;padding:4px 0!important;
+  border-right:1px solid rgba(105,145,190,.16)!important;text-align:center!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age .whiteboard-weight{
+  color:#315f9b!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info{
+  grid-area:identity!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;gap:6px!important;
+  width:100%!important;min-width:0!important;text-align:left!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line{
+  display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;justify-content:stretch!important;gap:4px 9px!important;
+  width:100%!important;min-width:0!important;margin:0!important;text-align:left!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-name{
+  grid-column:1!important;grid-row:1!important;color:#172033!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-owner-last{
+  grid-column:2!important;grid-row:1!important;color:#8492a5!important;font:600 13px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .patient-card-cpr{
+  grid-column:4!important;grid-row:1!important;justify-self:end!important;position:static!important;
+  margin:0!important;padding:7px 9px!important;border-radius:8px!important;white-space:nowrap!important;
+  font:700 11px/1 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info>span{
+  width:100%!important;color:#637286!important;font:12px/1.35 Arial,Helvetica,sans-serif!important;
+  text-align:left!important;white-space:normal!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-flags{
+  grid-area:footer!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+  gap:7px!important;width:100%!important;min-width:0!important;max-width:none!important;
+  padding-top:9px!important;border-top:1px solid rgba(105,145,190,.13)!important;
+}
+body .page .patient-list>.whiteboard-patient-card .whiteboard-status{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;padding:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .whiteboard-status select{
+  display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:34px!important;min-height:34px!important;padding:0 9px!important;
+  border:1px solid rgba(105,145,190,.2)!important;border-radius:9px!important;
+  background:#f8fbff!important;color:#506985!important;font:12px Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-edit-button,
+body .page .patient-list>.whiteboard-patient-card .whiteboard-treatment-button{
+  display:grid!important;place-items:center!important;flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  margin:0!important;padding:0!important;border-radius:9px!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.whiteboard-patient-card{
+    grid-template-columns:48px minmax(0,1fr)!important;gap:8px 9px!important;padding:11px!important;
+  }
+  body .page .patient-list>.whiteboard-patient-card .pet-name-line{column-gap:5px!important}
+  body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-name,
+  body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-owner-last{font-size:12px!important}
+  body .page .patient-list>.whiteboard-patient-card>.pet-flags{gap:6px!important}
+}
