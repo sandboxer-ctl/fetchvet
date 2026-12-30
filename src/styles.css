@@ -4024,3 +4024,28 @@ body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
   color:#64758a!important;
   font-weight:400!important;
 }
+
+
+/* DOB control matches the Patient Name input dimensions exactly. */
+body .patient-fields>.dob-field{
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:5px!important;
+}
+body .patient-fields>.dob-field>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:9px 10px!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
