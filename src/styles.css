@@ -4945,3 +4945,37 @@ body .page .patient-list > .patient-row.whiteboard-card-parity .patient-archive-
     width:auto!important;
   }
 }
+
+
+/* Full-width stacked action buttons across every page and modal. */
+body .page .actions,
+body .page .patient-form-actions,
+body .page .matrix-row-actions,
+body .page .archive-card-actions,
+body .page .template-actions,
+body .modal .actions,
+body .login-card .actions{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  width:100%!important;
+}
+body .page .actions>button:not(.icon-button),
+body .page .patient-form-actions>button:not(.icon-button),
+body .page .matrix-row-actions>button:not(.icon-button),
+body .page .archive-card-actions>button:not(.icon-button),
+body .page .template-actions>button:not(.icon-button),
+body .modal .actions>button:not(.icon-button),
+body .login-card .actions>button:not(.icon-button){
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
