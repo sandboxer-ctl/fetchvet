@@ -4095,3 +4095,12 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .w
 
 /* Patient form close control */
 .patient-form-panel{position:relative;padding-top:42px!important}.patient-form-close{position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid rgba(75,90,105,.18);border-radius:10px;background:rgba(255,255,255,.72);color:#303b46;cursor:pointer}.patient-form-close:active{transform:scale(.96)}
+
+
+/* Treatment sheet patient-card positions: weight with age; CPR above add-treatment. */
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line .patient-card-cpr{margin:0 0 0 auto!important;}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment{display:flex!important;align-items:center!important;gap:0!important;width:100%!important;}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment .pet-age{flex:0 0 auto!important;}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > span:not(.patient-weight-corner){min-width:0!important;}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > .patient-weight-corner{position:static!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;width:max-content!important;max-width:38%!important;min-width:0!important;margin:0 0 0 auto!important;padding:0!important;transform:none!important;pointer-events:none!important;}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > .patient-weight-corner .whiteboard-weight{margin:0!important;padding:0 0 0 8px!important;text-align:right!important;white-space:nowrap!important;}
