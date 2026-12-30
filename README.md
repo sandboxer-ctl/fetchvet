@@ -59,6 +59,9 @@ The D1 migrations currently provide schema groundwork only. The Worker has no D1
 - IDEXX SmartFlow: https://software.idexx.com/products/SmartFlow
 - SmartFlow whiteboards: https://docs.smartflowsheet.com/en/browse-documentation/whiteboards-monitor-in-clinic-patients/about-whiteboards
 - ezyVet overview: https://www.ezyvet.com/overview
+- ScribbleVet: https://instinct.vet/products/scribblevet/
+- CoVet: https://co.vet/veterinary-ai-scribe/
+- AAHA 2024 Fluid Therapy Guidelines: https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-8-fluid-administration-and-monitoring/
 - Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/design-principles
 - React custom Hooks: https://react.dev/learn/reusing-logic-with-custom-hooks
 - Web Vitals INP: https://web.dev/articles/inp
