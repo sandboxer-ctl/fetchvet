@@ -4170,3 +4170,8 @@ body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-name,bo
 /* DOB input: same 42px control height as Patient Name; retain its paired half-width column beside Estimate. */
 body .patient-fields>.dob-field{grid-column:span 1!important;width:100%!important;min-width:0!important}
 body .patient-fields>.dob-field>input[type="date"]{width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;box-sizing:border-box!important}
+
+
+/* DOB matches Patient Name exactly: same half-column width, 37px control height, padding, type and border. */
+body .patient-fields>.dob-field{grid-column:span 1!important;width:100%!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+body .patient-fields>.dob-field>input[type="date"]{display:block!important;appearance:none!important;-webkit-appearance:none!important;width:100%!important;min-width:0!important;max-width:none!important;height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;margin:0!important;padding:9px 10px!important;font:10px Arial,Helvetica,sans-serif!important;line-height:normal!important;border:1px solid rgba(75,90,105,.18)!important;border-radius:9px!important;background:rgba(255,255,255,.62)!important;color:#171b20!important}
