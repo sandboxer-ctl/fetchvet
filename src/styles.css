@@ -4104,3 +4104,13 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .p
 body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > span:not(.patient-weight-corner){min-width:0!important;}
 body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > .patient-weight-corner{position:static!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;width:max-content!important;max-width:38%!important;min-width:0!important;margin:0 0 0 auto!important;padding:0!important;transform:none!important;pointer-events:none!important;}
 body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment > .patient-weight-corner .whiteboard-weight{margin:0!important;padding:0 0 0 8px!important;text-align:right!important;white-space:nowrap!important;}
+
+
+/* Treatment-sheet editor surfaces share the patient editor's panel and close control. */
+.exam-popup-page{padding-top:0!important}
+.exam-popup-page>.patient-form-panel{width:100%!important;max-width:620px!important;margin:0 auto!important}
+.treatment-entry-panel{width:min(100%,620px)!important;max-height:calc(100svh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+.treatment-entry-panel>header{padding-right:42px!important}
+.treatment-entry-panel .modal-fields{min-width:0!important}
+.sheet-mode .treatment-list-page>.sheet-sticky{position:sticky!important;top:0!important;z-index:40!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.sheet-mode .treatment-list-page>.sheet-sticky>.sheet-patient-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-self:stretch!important}
