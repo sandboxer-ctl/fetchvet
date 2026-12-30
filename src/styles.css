@@ -5945,3 +5945,21 @@ body .login-card .forgot-password-button{width:100%!important;min-height:42px!im
 body .unified-dictate>button .dictate-star-icon,
 body .exam-dictate-button .dictate-star-icon,
 body .patient-row .dictate-star-icon{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;flex:0 0 14px!important;stroke-width:1.8!important}
+
+
+/* Final override: every AI Dictate sparkle is the same 14px size as Save icons. */
+body .scribe-controls button svg,
+body .unified-dictate button svg,
+body .exam-dictate-button svg,
+body .patient-row .dictate-star-icon,
+body .whiteboard-treatment-button .dictate-star-icon{
+  width:14px!important;
+  height:14px!important;
+  min-width:14px!important;
+  min-height:14px!important;
+  max-width:14px!important;
+  max-height:14px!important;
+  flex:0 0 14px!important;
+  stroke-width:1.8!important;
+  transform:none!important;
+}
