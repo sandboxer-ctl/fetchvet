@@ -4204,3 +4204,7 @@ body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padd
 @media(max-width:560px){
   .sheet-mode .treatment-list-page>.treatment-workspace-frame{margin:6px 7px 9px!important;border-radius:14px!important}
 }
+
+
+/* Treatment sheet begins immediately below the fixed cageside header; app-shell already reserves the header/safe-area space. */
+.sheet-mode .app-body{margin-top:0!important}
