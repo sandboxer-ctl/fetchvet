@@ -4151,3 +4151,9 @@ body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card .pat
 /* Dictate spans the same full field width as the surrounding inputs. */
 body .unified-dictate{display:flex!important;justify-content:stretch!important;align-items:stretch!important;width:100%!important;margin:0 0 12px!important;text-align:left!important}
 body .unified-dictate>button{display:flex!important;flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important;justify-content:center!important;box-sizing:border-box!important;margin:0!important}
+
+
+/* Treatment sheet header alignment: remove the obsolete top reserve and align with page content. */
+.sheet-mode .treatment-list-page>.sheet-sticky{padding:4px 12px 0!important;margin:0!important;top:0!important}
+body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padding:12px!important;margin:0!important}
+@media(max-width:560px){.sheet-mode .treatment-list-page>.sheet-sticky{padding:4px 8px 0!important}body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padding:10px!important}}
