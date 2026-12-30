@@ -4774,3 +4774,19 @@ body .page .patient-list>.whiteboard-patient-card .whiteboard-treatment-button{
   body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-owner-last{font-size:12px!important}
   body .page .patient-list>.whiteboard-patient-card>.pet-flags{gap:6px!important}
 }
+
+
+/* Keep the complete owner last name visible on the whiteboard patient card. */
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .pet-owner-last{
+  display:inline-block!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  flex:none!important;
+  text-transform:none!important;
+}
