@@ -4286,3 +4286,5 @@ body .top-appbar .top-user>.top-clock{font:700 20px/1.2 Arial,Helvetica,sans-ser
 /* Visit summary actions are arranged as a full-width vertical stack. */
 .visit-summary-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%!important}
 .visit-summary-actions>button{display:flex!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:42px!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:0!important}
+
+/* Ensure the latest combined login and visit-summary revision is the active preview. */
