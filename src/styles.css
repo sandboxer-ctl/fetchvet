@@ -4384,3 +4384,19 @@ body .fields.patient-fields>.estimate-field>.estimate-box{
   justify-content:space-between!important;
   margin:0!important;
 }
+
+
+/* Estimate control uses the exact physical-exam Dictate with AI gradient. */
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  background-image:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-confirm-button{
+  order:0!important;
+  flex:0 0 22px!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-text{
+  order:1!important;
+}
