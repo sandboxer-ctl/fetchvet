@@ -5385,3 +5385,129 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > 
   text-align:right!important;
   white-space:nowrap!important;
 }
+
+
+/* Treatment matrix: keep the order column and hour header anchored during two-axis scrolling. */
+.sheet-mode .main-content{
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+.sheet-mode .treatment-list-page{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+.sheet-mode .treatment-list-page .sheet-sticky{
+  position:relative!important;
+  top:auto!important;
+  z-index:40!important;
+  flex:0 0 auto!important;
+}
+.sheet-mode .treatment-list-page .treatment-category-rail{
+  position:relative!important;
+  z-index:25!important;
+  flex:0 0 auto!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-scroll{
+  position:relative!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:0!important;
+  overflow:auto!important;
+  overscroll-behavior: none!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x pan-y!important;
+  scrollbar-gutter:stable!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-head{
+  position:sticky!important;
+  top:0!important;
+  z-index:30!important;
+  isolation:isolate!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-head .treatment-order-label{
+  position:sticky!important;
+  left:0!important;
+  top:0!important;
+  z-index:35!important;
+  background:#edf5ff!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-row .treatment-order-label{
+  position:sticky!important;
+  left:0!important;
+  z-index:15!important;
+  background:rgba(248,251,255,.99)!important;
+  box-shadow:3px 0 7px rgba(55,103,157,.07)!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-section-title{
+  position:sticky!important;
+  left:0!important;
+  z-index:18!important;
+  background:linear-gradient(90deg,#eaf3ff,#f2f7fc)!important;
+}
+.sheet-mode .treatment-list-page .matrix-time-cell.due{
+  background:rgba(255,242,211,.78)!important;
+}
+.sheet-mode .treatment-list-page .matrix-time-cell.overdue{
+  background:rgba(255,231,228,.82)!important;
+}
+.sheet-mode .treatment-list-page .matrix-time-cell.due .matrix-due-count{
+  background:linear-gradient(120deg,#e8b65b,#d99738)!important;
+  color:#fff!important;
+}
+.sheet-mode .treatment-list-page .matrix-time-cell.overdue .matrix-due-count{
+  background:linear-gradient(120deg,#e78a83,#cf625f)!important;
+  color:#fff!important;
+}
+.treatment-confirm-modal .treatment-confirm-name{
+  margin:12px 0 3px!important;
+  color:#203b5c!important;
+  font:700 17px/1.25 Arial,Helvetica,sans-serif!important;
+}
+.treatment-confirm-modal .treatment-confirm-order{
+  margin:0 0 10px!important;
+  color:#6f8298!important;
+  font:12px/1.45 Arial,Helvetica,sans-serif!important;
+}
+.treatment-confirm-modal .treatment-confirm-meta{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  margin:0 0 13px!important;
+}
+.treatment-confirm-modal .treatment-confirm-meta span{
+  padding:5px 8px!important;
+  border-radius:7px!important;
+  background:#edf5ff!important;
+  color:#52769b!important;
+  font:700 11px Arial,Helvetica,sans-serif!important;
+}
+.treatment-confirm-modal label{
+  display:grid!important;
+  gap:6px!important;
+  margin:11px 0!important;
+  color:#526e8b!important;
+  font:700 12px Arial,Helvetica,sans-serif!important;
+}
+.treatment-confirm-modal input,
+.treatment-confirm-modal textarea{
+  width:100%!important;
+  min-width:0!important;
+  border:1px solid rgba(93,143,195,.22)!important;
+  border-radius:10px!important;
+  padding:10px 11px!important;
+  background:#fff!important;
+  color:#263d56!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+.treatment-confirm-modal .actions{
+  display:flex!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  margin-top:16px!important;
+}
