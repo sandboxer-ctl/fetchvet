@@ -4135,3 +4135,5 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .p
   .has-page-close{padding-top:40px!important}
   .sheet-page.has-page-close>.sheet-page-close{top:8px!important;right:15px!important}
 }
+
+.sheet-page.has-page-close{padding-top:0!important}
