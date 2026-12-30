@@ -5098,3 +5098,54 @@ body .patient-detail-modal>header .patient-detail-close{
   padding:0!important;
   border-radius:10px!important;
 }
+
+
+/* Header now contains only the cageside wordmark and clock. */
+body .top-appbar{
+  grid-template-columns:minmax(0,1fr) auto!important;
+}
+body .top-appbar .top-hospital{display:none!important}
+body .top-appbar .top-user{
+  grid-column:2!important;
+  justify-self:end!important;
+}
+
+/* Patient record closes with the X in the upper-right corner. */
+body .patient-detail-modal>header{
+  position:relative!important;
+  min-height:36px!important;
+  padding-right:44px!important;
+}
+body .patient-detail-modal>header .patient-detail-close{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+}
+
+/* One light text weight across the interface; only the cageside wordmark stays bold. */
+body *{
+  font-weight:300!important;
+}
+body .brand,
+body .brand *,
+body .brand-word,
+body .brand-period,
+body .top-appbar .brand{
+  font-weight:900!important;
+}
+
+/* Enforce the same button gradient in navigation, forms, dialogs, and patient records. */
+body button,
+body .app-shell button,
+body .overlay button{
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  background-image:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  color:#345f89!important;
+  border-color:rgba(75,90,105,.18)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
+body button:disabled,
+body .app-shell button:disabled,
+body .overlay button:disabled{
+  opacity:.55!important;
+}
