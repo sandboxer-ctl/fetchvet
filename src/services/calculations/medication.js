@@ -28,7 +28,21 @@ function doseInMg(weight, weightUnit, dose, doseUnit) {
 
 function formatQuantity(value) {
   if (!Number.isFinite(value) || value <= 0) return "";
-  return Number(value.toPrecision(7)).toString();
+  const rounded = Number(value.toPrecision(7)).toString();
+  if (!/[eE]/.test(rounded)) return rounded;
+  const [coefficient, exponentText] = rounded.toLowerCase().split("e");
+  const exponent = Number(exponentText);
+  const negative = coefficient.startsWith("-");
+  const unsigned = negative ? coefficient.slice(1) : coefficient;
+  const [whole, fraction = ""] = unsigned.split(".");
+  const digits = whole + fraction;
+  const decimalPosition = whole.length + exponent;
+  const expanded = decimalPosition <= 0
+    ? "0." + "0".repeat(-decimalPosition) + digits
+    : decimalPosition >= digits.length
+      ? digits + "0".repeat(decimalPosition - digits.length)
+      : digits.slice(0, decimalPosition) + "." + digits.slice(decimalPosition);
+  return (negative ? "-" : "") + expanded;
 }
 
 /**
