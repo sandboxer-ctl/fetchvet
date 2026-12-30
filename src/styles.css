@@ -4565,3 +4565,132 @@ body .discharge .summary-actions.visit-summary-actions>button{
   margin:0!important;
   justify-content:center!important;
 }
+
+/* Whiteboard patient cards use the treatment-sheet card's exact layout and typography. */
+body .page .patient-list>.whiteboard-patient-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:12px!important;
+  margin:0!important;
+  border-radius:16px!important;
+  overflow:visible!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info{
+  position:static!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-name,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-owner-last,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.patient-weight-name{
+  color:#111111!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:18px!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-name,
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.pet-owner-last{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line>.patient-weight-name{
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  text-align:right!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment .pet-age,
+body .page .patient-list>.whiteboard-patient-card .patient-signalment-details{
+  font:13px/1.35 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment-details{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-signalment>.patient-card-cpr{
+  position:static!important;
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  align-self:center!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-flags{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  flex-wrap:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card .whiteboard-status{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:36px!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-edit-button,
+body .page .patient-list>.whiteboard-patient-card .whiteboard-treatment-button,
+body .page .patient-list>.whiteboard-patient-card .patient-archive-button{
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.whiteboard-patient-card{gap:8px!important;padding:10px!important}
+  body .page .patient-list>.whiteboard-patient-card .pet-name-line{gap:7px!important}
+}
