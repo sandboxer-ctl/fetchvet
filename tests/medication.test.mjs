@@ -36,7 +36,8 @@ test("rejects invalid concentrations and impossible volume calculations", () => 
   assert.equal(calculateMedicationQuantity("0", "kg", "1", "mg/kg", "10 mg/mL"), "");
 });
 
-test("rounds displayed results to three decimals without scientific notation", () => {
-  assert.equal(calculateMedicationTotalMg("1", "kg", "0.123456", "mg/kg"), "0.123");
-  assert.equal(calculateMedicationQuantity("1", "kg", "0.123456", "mg/kg", "1 mg/mL"), "0.123");
+test("preserves useful precision without scientific notation or rounding tiny volumes to zero", () => {
+  assert.equal(calculateMedicationTotalMg("1", "kg", "0.123456", "mg/kg"), "0.123456");
+  assert.equal(calculateMedicationQuantity("1", "kg", "0.123456", "mg/kg", "1 mg/mL"), "0.123456");
+  assert.equal(calculateMedicationQuantity("1", "kg", "0.0004", "mg/kg", "10 mg/mL"), "0.00004");
 });
