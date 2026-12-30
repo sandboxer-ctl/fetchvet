@@ -4003,3 +4003,24 @@ body .overlay .modal,
 body .glass{
   border-radius:var(--ui-box-radius)!important;
 }
+
+
+/* Patient card identity: equal type size, differentiated text color. */
+body .page .patient-list>.patient-row .pet-name-line .pet-name,
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  font-size:13px!important;
+  line-height:1.2!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  color:#172033!important;
+  font-weight:700!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  color:#8492a5!important;
+  font-weight:600!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  color:#64758a!important;
+  font-weight:400!important;
+}
