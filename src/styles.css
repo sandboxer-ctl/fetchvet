@@ -5963,3 +5963,62 @@ body .whiteboard-treatment-button .dictate-star-icon{
   stroke-width:1.8!important;
   transform:none!important;
 }
+
+
+/* Treatment-sheet patient card: CPR/name left; age aligned with Add Treatment. */
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card{
+  position:relative!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .pet-info{
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-card-cpr{
+  position:static!important;
+  inset:auto!important;
+  order:0!important;
+  flex:0 0 auto!important;
+  margin:0 2px 0 0!important;
+  transform:none!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name{
+  order:1!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-owner-last{
+  order:2!important;
+  flex:0 1 auto!important;
+  white-space:nowrap!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-age{
+  order:3!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  padding-left:8px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment{
+  margin-top:3px!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .pet-flags{
+  grid-area:actions!important;
+}
+@media(max-width:560px){
+  body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line{gap:5px!important}
+  body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-age{padding-left:4px!important}
+}
