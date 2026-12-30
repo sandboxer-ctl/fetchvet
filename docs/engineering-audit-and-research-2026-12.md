@@ -278,3 +278,28 @@ This addendum was completed before the latest UI changes.
 ### Verification status
 
 The helper module and tests have been added, and the preview workflow has been updated to run them. The resulting build, tests, and deployment must be confirmed from the latest GitHub Actions run before the preview is shared. No production deployment, D1 migration, real-data integration, or production authentication has been performed. No claim of visual inspection is made.
+
+
+### Additional veterinary workflow research — 2026-12-29
+
+Public product documentation reviewed:
+- ScribbleVet: https://instinct.vet/products/scribblevet/
+- CoVet: https://co.vet/ and https://co.vet/veterinary-ai-scribe/
+- Digitail: https://digitail.com/
+- AAHA 2024 Fluid Therapy Guidelines, Section 8: https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-8-fluid-administration-and-monitoring/
+
+Findings translated into cageside requirements:
+
+- Veterinary scribe workflows should be consent-aware, preserve source context, produce editable drafts, and require clinician review before saving or sharing. ScribbleVet explicitly describes recording with client consent, generating structured SOAP notes, then reviewing/editing/saving; CoVet describes capture, generate, export, customizable templates, and multi-role workflow. These are product descriptions, not independent accuracy evidence.
+- AI output should be traceable to the underlying transcript, observations, vitals, orders, and clinician-entered assessment. Corrections should remain explicit; AI must not silently change the source record.
+- Veterinary treatment software should connect treatment sheets, patient status, monitoring, and handoffs while retaining the difference between a prescription, a due task, and a documented administration.
+- AAHA's fluid-monitoring guidance emphasizes that monitoring intensity depends on patient risk and delivery method. For high-risk patients it describes at-least-every-two-hour monitoring, serial weight, respiratory-rate checks, intake/output, and observation for edema. cageside should support clinician-defined monitoring schedules and visible reminders; it must not auto-prescribe a universal interval or fluid rate.
+- Client-facing recaps should be generated from reviewed clinical source information and reviewed before sending. A client summary must not turn an order into a completed treatment or invent home-care instructions.
+
+### Settings-page cleanup
+
+The old account-settings popup is now removed from the application. User profile, weight units, templates, specialties, and custom-treatment creation are handled on the SETTINGS page. Custom-treatment creation was moved rather than discarded, so saved custom treatments remain available to the treatment-entry selector. Password changes remain explicitly unavailable in the preview.
+
+### Latest verification
+
+The latest main-branch preview workflow run for commit 8a15d0998e8e98f72cfd8a09d0b6259ad56aeb15 completed successfully: TypeScript/Vite build passed, all 21 automated tests passed, and the isolated Cloudflare preview deployment succeeded. This verifies build, unit/schema tests, and deployment only; it does not constitute browser visual QA, iPhone Safari testing, security certification, or production readiness.
