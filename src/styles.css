@@ -4157,3 +4157,15 @@ body .unified-dictate>button{display:flex!important;flex:1 1 100%!important;widt
 .sheet-mode .treatment-list-page>.sheet-sticky{padding:4px 12px 0!important;margin:0!important;top:0!important}
 body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padding:12px!important;margin:0!important}
 @media(max-width:560px){.sheet-mode .treatment-list-page>.sheet-sticky{padding:4px 8px 0!important}body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padding:10px!important}}
+
+
+/* Final treatment-sheet top alignment and patient form actions. */
+.sheet-mode .treatment-list-page{margin-top:0!important;padding-top:0!important}
+.sheet-mode .treatment-list-page>.sheet-sticky{margin-top:0!important;padding-top:0!important;top:0!important;transform:none!important}
+.sheet-mode .treatment-list-page>.sheet-sticky>.sheet-patient-card{margin-top:0!important}
+.sheet-mode .treatment-list-page>.sheet-sticky>.sheet-patient-card .patient-form-close,
+.sheet-mode .treatment-list-page>.sheet-sticky>.sheet-patient-card .sheet-page-close{display:none!important}
+.patient-form-actions{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:9px!important}
+.patient-form-actions .patient-form-cancel{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important}
+.patient-form-actions .patient-form-save{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+@media(max-width:800px){.patient-form-actions{flex-direction:row!important;align-items:center!important}.patient-form-actions .patient-form-cancel{width:40px!important;min-width:40px!important}.patient-form-actions .patient-form-save{width:auto!important}}
