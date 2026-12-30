@@ -1,30 +1,64 @@
 # cageside
 
-Treatment-first veterinary treatment sheets and clinical documentation. This project is intentionally not a full EMR or practice-management system.
+**cageside** is a mobile-first, treatment-first veterinary workflow prototype focused on the patient treatment sheet and clinician-reviewed documentation. It is not a full EMR or practice-management system.
 
-The live treatment sheet is the primary workspace. Patient intake creates context; the whiteboard shows active treatment patients; SOAP and owner discharge are derived from reviewed source information.
+## Preview status
 
-## Current implementation status
-This branch is an interactive visual/product prototype. It includes demo login, patient intake, initial treatment-plan entry, responsive treatment timeline, whiteboard, SOAP editor, and owner discharge draft. Demo records are fictional and saved only in the browser. The preview SOAP generator calls Cloudflare Workers AI from a server-side Worker endpoint. It creates a structured draft from patient context, entered observations, treatment-entry statuses, and the reviewed transcript. Audio capture is not enabled yet; users can paste or dictate text into the transcript field. AI output must be reviewed by a veterinarian. Do not enter real client or patient data.
+The Cloudflare preview is a demo only. Patient records, templates, and user preferences are stored in the browser on the current device. Demo records are fictional. The preview login uses a shared test code; account creation only saves a local demo profile. There is no real account authentication, hospital-level authorization, shared patient database, or production backup.
 
-## Design
-Cooper Black wordmark (local font if installed, graceful serif fallback otherwise); cobalt blue; translucent blue-white surfaces; phone and tablet first. The treatment sheet has a sticky patient header, time strip, and category navigation.
+**Do not enter real client or patient information. Do not use this preview to direct patient care.**
 
-## Development
-Node.js 22+: npm install; npm run dev; npm run build.
+AI-generated SOAP notes, physical-exam drafts, and visit summaries are drafts only and require clinician review. Audio capture/transcription is browser-dependent and is not a validated clinical transcription service.
 
-## Clinical safety and next steps
-Before clinical use, implement server-side authentication and authorization, hospital-level tenant isolation, persisted treatment CRUD, append-only administration events, production transcription/AI provider integration with consent and review, EMR integration adapters, backup/recovery, and security review. AI output remains a draft until clinician approval. Orders remain distinct from actual administrations. This prototype does not recommend medication doses or fluid rates. Workers AI inference may incur Cloudflare usage charges when a SOAP draft is generated.
+## Current prototype workflows
+
+- Demo sign-in and local preview profile setup
+- Patient intake and editable patient records
+- Active-patient whiteboard and patient status
+- Treatment sheet with hour-based scheduling, due/overdue/completed states, and medication/fluid order entry
+- Physical-exam documentation and browser dictation where supported
+- Preview-only AI draft endpoints for SOAP, physical exam, and visit summaries
+- User settings and locally saved templates
+
+The prototype stores patient and treatment data in browser localStorage. It does not currently use the D1 schema for clinical persistence.
+
+## Engineering
+
+Requires Node.js 22 or newer.
+
+```sh
+npm install
+npm run dev
+npm run build
+npm test
+```
+
+The preview workflow runs the TypeScript/Vite build and automated tests before deployment. Dependencies are currently declared with floating latest tags and a committed lockfile is not yet present; reproducible dependency pinning remains an engineering task.
+
+## Clinical and security release gates
+
+Before any real clinical use, this project needs, at minimum:
+
+1. Server-side authentication, secure password handling, session revocation, account recovery, and role-based authorization.
+2. Hospital-level tenant isolation enforced by the server for every patient, encounter, treatment, document, and user preference.
+3. Durable D1 (or equivalent) persistence with reviewed migrations, backups, recovery tests, and append-only audit events.
+4. A canonical clinical data model separating treatment orders, scheduled administrations, actual administrations, vitals, diagnostics, source records, and reviewed documents.
+5. Concurrency controls and clear conflict handling for multiple clinicians editing the same encounter.
+6. Clinical validation and a veterinarian-reviewed benchmark for medication names, concentrations, units, doses, routes, frequencies, negation, laterality, and administration status.
+7. Consent, retention, access control, and data-processing review for audio and AI providers.
+8. iOS Safari/iPadOS device testing, accessibility checks, keyboard/touch testing, and performance measurement under realistic clinical workflows.
+9. A security review and a separate production release approval.
+
+The D1 migrations currently provide schema groundwork only. The Worker has no D1 binding and no clinical CRUD endpoints. The shared demo cookie is preview-only and is not authentication. Medication calculations are arithmetic helpers only; they do not validate clinical appropriateness or recommend doses.
 
 ## Research anchors
-Instinct Treatment Plan: https://instinct.vet/products/instinct-treatment-plan/
-IDEXX SmartFlow: https://software.idexx.com/products/SmartFlow
-AAHA 2024 Fluid Therapy: https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/
-AAHA 2020 Anesthesia and Monitoring: https://www.aaha.org/resources/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/
-AAHA 2022 Pain Management: https://www.aaha.org/resources/2022-aaha-pain-management-guidelines-for-dogs-and-cats/
-ScribbleVet: https://instinct.vet/products/scribblevet/
-PawfectNotes: https://pawfectnotes.com/en/vet-ai-scribe/
-Acorn: https://acorn.vet/
-Cloudflare React + Vite: https://developers.cloudflare.com/workers/framework-guides/web-apps/react/
 
-Never merge to main without explicit user approval. Confirm successful preview deployment and live smoke test before sharing a preview URL.
+- DoorDash design: https://about.doordash.com/en-us/design
+- Uber rider-app architecture: https://www.uber.com/us/en/blog/new-rider-app-architecture/
+- Instinct Treatment Plan: https://instinct.vet/products/instinct-treatment-plan/
+- IDEXX SmartFlow: https://software.idexx.com/products/SmartFlow
+- SmartFlow whiteboards: https://docs.smartflowsheet.com/en/browse-documentation/whiteboards-monitor-in-clinic-patients/about-whiteboards
+- ezyVet overview: https://www.ezyvet.com/overview
+- Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/design-principles
+- React custom Hooks: https://react.dev/learn/reusing-logic-with-custom-hooks
+- Web Vitals INP: https://web.dev/articles/inp
