@@ -4175,3 +4175,10 @@ body .patient-fields>.dob-field>input[type="date"]{width:100%!important;height:4
 /* DOB matches Patient Name exactly: same half-column width, 37px control height, padding, type and border. */
 body .patient-fields>.dob-field{grid-column:span 1!important;width:100%!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 body .patient-fields>.dob-field>input[type="date"]{display:block!important;appearance:none!important;-webkit-appearance:none!important;width:100%!important;min-width:0!important;max-width:none!important;height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;margin:0!important;padding:9px 10px!important;font:10px Arial,Helvetica,sans-serif!important;line-height:normal!important;border:1px solid rgba(75,90,105,.18)!important;border-radius:9px!important;background:rgba(255,255,255,.62)!important;color:#171b20!important}
+
+
+/* Estimate confirmation matches the patient-edit icon; confirmation switches to solid blue. */
+body .patient-fields .estimate-field>.estimate-box{justify-content:flex-start!important;padding:0!important;border:0!important;background:transparent!important}
+body .patient-fields .estimate-confirm-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;background:linear-gradient(135deg,#0756bd,#2588d6)!important;color:#fff!important;box-shadow:0 4px 12px rgba(23,105,210,.18)!important;cursor:pointer!important}
+body .patient-fields .estimate-confirm-button.is-confirmed{background:#1769d2!important;box-shadow:0 3px 9px rgba(23,105,210,.22)!important}
+body .patient-fields .estimate-confirm-button svg{width:15px!important;height:15px!important;stroke-width:2.5!important}
