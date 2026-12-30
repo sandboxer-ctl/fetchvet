@@ -5011,3 +5011,11 @@ body .fields.patient-fields>.estimate-field>.estimate-box{
   max-height:37px!important;
   box-sizing:border-box!important;
 }
+
+
+/* Final gradient parity: Estimate and DEMO HOSPITAL use the Dictate with AI gradient. */
+body .fields.patient-fields>.estimate-field>.estimate-box:not(.is-confirmed),
+body .top-appbar .top-hospital{
+  background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+  background-image:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+}
