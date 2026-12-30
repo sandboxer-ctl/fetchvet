@@ -4359,6 +4359,6 @@ body .fields.patient-fields>.estimate-field{
   padding-top:22px!important;
 }
 body .fields.patient-fields>.estimate-field>.estimate-box{
-  height:37px!important;
-  min-height:37px!important;
+  height:40px!important;
+  min-height:40px!important;
 }
