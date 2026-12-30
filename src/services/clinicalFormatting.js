@@ -43,15 +43,16 @@ export function ageFromDob(dob, referenceDate = new Date()) {
   const days = Math.floor((todayUtc - birthUtc) / MS_PER_DAY);
   if (days < 0) return "";
   if (days < 14) return days + (days === 1 ? " day" : " days");
-  if (days < 56) {
-    const weeks = Math.floor(days / 7);
-    return weeks + (weeks === 1 ? " week" : " weeks");
-  }
 
   let months = (todayYear - year) * 12 + (todayMonth - (month - 1));
   const lastDayOfCurrentMonth = new Date(todayYear, todayMonth + 1, 0).getDate();
-  if (todayDay < day && todayDay !== lastDayOfCurrentMonth) months -= 1;
+  const monthEndAnniversary = todayDay === lastDayOfCurrentMonth && day > lastDayOfCurrentMonth;
+  if (todayDay < day && !monthEndAnniversary) months -= 1;
   months = Math.max(0, months);
+  if (days < 56 && !monthEndAnniversary) {
+    const weeks = Math.floor(days / 7);
+    return weeks + (weeks === 1 ? " week" : " weeks");
+  }
   if (months < 24) return months + (months === 1 ? " month" : " months");
 
   const years = Math.floor(months / 12);
