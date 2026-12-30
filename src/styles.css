@@ -4612,3 +4612,36 @@ body .fields.patient-fields>.estimate-field .estimate-confirm-button svg{
   height:14px!important;
   stroke-width:2!important;
 }
+
+
+/* Final dimensional parity: Estimate occupies the same full half-column and control box as DOB. */
+body .fields.patient-fields>.estimate-field{
+  display:block!important;
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  padding-top:22px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(112,157,205,.2)!important;
+  border-radius:9px!important;
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  background-image:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  color:#345f89!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
