@@ -4362,3 +4362,25 @@ body .fields.patient-fields>.estimate-field>.estimate-box{
   height:40px!important;
   min-height:40px!important;
 }
+
+
+/* Final DOB / Estimate alignment: identical control dimensions and shared input baseline. */
+body .fields.patient-fields>.dob-field>input[type="date"],
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .fields.patient-fields>.estimate-field{
+  padding-top:22px!important;
+  align-self:start!important;
+  min-width:0!important;
+}
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  width:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  margin:0!important;
+}
