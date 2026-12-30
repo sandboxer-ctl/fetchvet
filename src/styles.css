@@ -4965,3 +4965,12 @@ body .top-user>.account-stack>.account-settings-label{
   letter-spacing:.035em!important;
   white-space:nowrap!important;
 }
+
+
+/* DEMO HOSPITAL uses the same blue gradient as the primary Save buttons. */
+body .top-hospital{
+  background:linear-gradient(135deg,#83adf8,#5f8fe9)!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:0 7px 16px #2554d633!important;
+}
