@@ -3932,6 +3932,10 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .p
   overflow:hidden!important;
   text-overflow:ellipsis!important;
 }
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-weight-corner .whiteboard-weight{
+  color:#172033!important;
+  font:700 13px/1.25 Arial,Helvetica,sans-serif!important;
+}
 body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-owner-last{
   flex:0 1 auto!important;
   min-width:0!important;
