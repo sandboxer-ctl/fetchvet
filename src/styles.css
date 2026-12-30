@@ -5939,3 +5939,9 @@ body .physical-exam-record{min-width:0;padding:10px 12px;border:1px solid rgba(1
 body .physical-exam-record>summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;cursor:pointer;color:#263b4e;font:14px/1.4 Arial,Helvetica,sans-serif}
 body .physical-exam-record>summary span{color:#64788b;font:12px/1.4 Arial,Helvetica,sans-serif}
 body .physical-exam-record>div{padding-top:9px;color:#35495c;font:14px/1.5 Arial,Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Login recovery control and optical parity for every dictation star. */
+body .login-card .forgot-password-button{width:100%!important;min-height:42px!important;background:rgba(255,255,255,.88)!important;border:1px solid rgba(83,111,180,.2)!important;color:#38548f!important;box-shadow:none!important}
+body .unified-dictate>button .dictate-star-icon,
+body .exam-dictate-button .dictate-star-icon,
+body .patient-row .dictate-star-icon{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;flex:0 0 14px!important;stroke-width:1.8!important}
