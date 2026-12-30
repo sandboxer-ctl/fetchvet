@@ -5920,3 +5920,5 @@ body .page .patient-list > .whiteboard-patient-card > .patient-card-actions{
 .summary-actions>button:nth-child(1){order:1}
 .summary-actions>button:nth-child(2){order:2}
 .summary-actions>button:nth-child(3){order:3}
+
+/* Preview deployment includes the latest whiteboard card alignment. */
