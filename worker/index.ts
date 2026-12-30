@@ -12,7 +12,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  if(url.pathname==="/api/demo-login"&&request.method==="POST"){
   if(!isPreview(env))return json({error:"Demo mode is available only on preview deployments."},404);
   const body=await request.json().catch(()=>null) as {code?:string}|null;
-  if(!body||body.code!=="111333")return json({error:"6 digits with repeating numbers"},401);
+  if(!body||body.code!=="111222")return json({error:"Use demo email 111222."},401);
   return json({ok:true,mode:"preview-demo"},200,{"set-cookie":"cageside_demo=preview; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600"});
  }
  if(url.pathname==="/api/soap-draft"&&request.method==="POST"){
