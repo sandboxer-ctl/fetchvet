@@ -78,3 +78,19 @@ export function scheduledTime(hour, period) {
   if (period !== "AM" && period !== "PM") return "";
   return Number(hour) + ":00 " + period;
 }
+
+
+/** Returns the visible 24-hour timeline offsets for a one-time or recurring order. */
+export function scheduledOccurrences(time, frequency = "Once", timelineStartHour = 0) {
+  const startHour = hourFromTime(time);
+  if (!Number.isInteger(startHour) || !Number.isInteger(timelineStartHour) || timelineStartHour < 0 || timelineStartHour > 23) return [];
+  const offset = (startHour - timelineStartHour + 24) % 24;
+  if (!frequency || /^(?:once|one[- ]time)$/i.test(String(frequency).trim())) return [offset];
+  const match = String(frequency).trim().match(/^q\s*(\d+)\s*(?:h|hr|hrs|hours?)?$/i);
+  if (!match) return [offset];
+  const interval = Number(match[1]);
+  if (!Number.isInteger(interval) || interval < 1 || interval > 168) return [offset];
+  const occurrences = [];
+  for (let elapsed = offset; elapsed < 24; elapsed += interval) occurrences.push(elapsed);
+  return occurrences;
+}
