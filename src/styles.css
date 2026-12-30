@@ -5353,3 +5353,57 @@ body .summary-actions>button svg,
 body .actions>button svg{
   flex:0 0 14px!important;
 }
+
+/* Patient record owner phone and email values match the patient-name heading scale. */
+body .patient-detail-modal .patient-detail-grid .owner-contact-value{
+  font-size:18px!important;
+  line-height:1.2!important;
+  font-weight:300!important;
+  color:#172033!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:560px){
+  body .patient-detail-modal .patient-detail-grid .owner-contact-value{font-size:16px!important}
+}
+/* Keep weight in the upper-right patient-card position, opposite the CPR badge. */
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.patient-weight-age{
+  top:8px!important;
+  right:15px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:7!important;
+  width:auto!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  padding:0!important;
+  margin:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-weight-age .whiteboard-weight,
+body .sheet-page .sheet-sticky>.sheet-patient-card .patient-weight-age .whiteboard-weight{
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+}
+/* Restore the vertical divider between the CPR column and patient signalment. */
+body .page .patient-list>.whiteboard-patient-card .pet-info,
+body .sheet-page .sheet-sticky>.sheet-patient-card .pet-info{
+  position:relative!important;
+  padding-left:68px!important;
+  padding-right:65px!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-info::before,
+body .sheet-page .sheet-sticky>.sheet-patient-card .pet-info::before{
+  content:""!important;
+  position:absolute!important;
+  left:57px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:1px!important;
+  background:rgba(91,125,158,.34)!important;
+  display:block!important;
+  pointer-events:none!important;
+}
