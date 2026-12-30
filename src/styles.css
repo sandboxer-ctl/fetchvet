@@ -3953,3 +3953,53 @@ body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
     grid-column:3!important;grid-row:1 / 3!important;
   }
 }
+
+
+/* Consistent corner radius across all interface boxes and controls. */
+:root{--ui-box-radius:10px}
+body input,
+body textarea,
+body select,
+body button,
+body .panel,
+body .modal,
+body .login-card,
+body .patient-row,
+body .timeline-entry,
+body .sheet-patient,
+body .stats>div,
+body .search-row>div,
+body .bottom-nav,
+body .bottom-nav button,
+body .pet-mark,
+body .primary,
+body .secondary,
+body .record-note,
+body .cpr-picker>div:last-child,
+body .units,
+body .units button,
+body .category-rail button,
+body .entry-status,
+body .entry-main>div small,
+body .entry-actions button,
+body .priority,
+body .cpr,
+body .patient-card-cpr,
+body .whiteboard-status select,
+body .patient-edit-button,
+body .whiteboard-treatment-button,
+body .estimate-box,
+body .brand-button,
+body .top-actions span,
+body .top-hospital,
+body .toast,
+body .bottom-nav,
+body .bottom-nav button,
+body .soap-actions>button,
+body .summary-actions>button,
+body .sheet-actions>button,
+body .actions>button,
+body .overlay .modal,
+body .glass{
+  border-radius:var(--ui-box-radius)!important;
+}
