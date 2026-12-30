@@ -4510,3 +4510,39 @@ body .login-card .demo-code-login{margin:0 0 14px!important;padding:0!important;
 body .login-card .demo-code-login>input{width:100%!important;box-sizing:border-box!important}
 body .login-card .create-account-action{display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:3px!important}
 body .login-card .create-account-action>.create-account-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:42px!important;padding:10px 16px!important;border:1px solid rgba(105,151,190,.25)!important;border-radius:12px!important;background:linear-gradient(120deg,#e8f3ff,#dceaff)!important;color:#315d91!important;box-shadow:0 3px 10px rgba(78,126,180,.08)!important;font:600 14px Arial,Helvetica,sans-serif!important}
+
+/* Treatment-sheet patient identity: pet name, owner surname, and weight share one type scale. */
+body .sheet-patient-card .pet-name-line{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .sheet-patient-card .pet-name-line .pet-name,
+body .sheet-patient-card .pet-name-line .pet-owner-last,
+body .sheet-patient-card .pet-name-line .patient-weight-name{
+  color:#111111!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:18px!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+body .sheet-patient-card .pet-name-line .pet-name,
+body .sheet-patient-card .pet-name-line .pet-owner-last{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body .sheet-patient-card .pet-name-line .patient-weight-name{
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  text-align:right!important;
+}
