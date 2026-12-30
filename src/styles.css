@@ -4037,3 +4037,57 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .s
     padding:0!important;
   }
 }
+
+
+/* Treatment-sheet patient card: slightly larger type, fitted to the available card width. */
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name{
+  font-size:15px!important;
+  line-height:1.3!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-owner-last{
+  font-size:14px!important;
+  line-height:1.3!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-age,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-signalment{
+  font-size:13px!important;
+  line-height:1.35!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-weight-corner .whiteboard-weight{
+  font-size:15px!important;
+  line-height:1.3!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .patient-card-cpr{
+  font-size:11px!important;
+}
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .whiteboard-status select{
+  font-size:13px!important;
+  min-height:36px!important;
+}
+/* Keep the patient card fixed while only the treatment matrix scrolls. */
+.sheet-mode .main-content{
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+.sheet-mode .treatment-list-page{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+.sheet-mode .treatment-list-page .sheet-sticky{
+  position:sticky!important;
+  top:0!important;
+  flex:0 0 auto!important;
+  z-index:50!important;
+}
+.sheet-mode .treatment-list-page .treatment-matrix-scroll{
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:0!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
