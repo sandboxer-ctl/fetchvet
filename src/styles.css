@@ -4832,3 +4832,32 @@ body .sheet-page .sheet-sticky>.sheet-patient-card .pet-name-line .pet-owner-las
   word-break:normal!important;
   text-transform:none!important;
 }
+
+
+/* Patient info sizing only: match the name input height and pair DOB/Estimate at equal width. */
+body .patient-fields>label:not(.belongings-field)>input,
+body .patient-fields>.owner-phone-field .phone-line>select,
+body .patient-fields>.owner-phone-field .phone-line>input,
+body .patient-fields>.calculated-age-field>input{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields>.dob-field,
+body .patient-fields>.estimate-field{
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields>.dob-field>input[type="date"],
+body .patient-fields>.estimate-field>.estimate-box{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+}
