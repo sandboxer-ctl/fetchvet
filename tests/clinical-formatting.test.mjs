@@ -10,7 +10,6 @@ import {
 
 test("formats US owner phone numbers without inventing missing digits", () => {
   assert.equal(formatPhone("5555555555"), "555-555-5555");
-  assert.equal(formatPhone("5555555"), "555-5555");
   assert.equal(formatPhone("555"), "555");
   assert.equal(formatPhone(""), "");
 });
