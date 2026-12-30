@@ -5290,3 +5290,66 @@ body .patient-detail-modal .patient-detail-actions>button svg{
   body .patient-detail-modal .patient-detail-actions{gap:5px!important}
   body .patient-detail-modal .patient-detail-actions>button{gap:4px!important;padding-left:7px!important;padding-right:7px!important;font-size:11px!important}
 }
+
+/* Patient-card swap audit: weight takes the former CPR corner; CPR takes the former weight column. */
+body .page .patient-list>.whiteboard-patient-card,
+body .sheet-page .sheet-sticky>.sheet-patient-card{
+  position:relative!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.patient-weight-age{
+  position:absolute!important;
+  top:8px!important;
+  right:15px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:6!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .patient-card-cpr,
+body .sheet-page .sheet-sticky>.sheet-patient-card .pet-name-line .patient-card-cpr{
+  position:absolute!important;
+  top:50%!important;
+  left:15px!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:6!important;
+  margin:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-info,
+body .sheet-page .sheet-sticky>.sheet-patient-card .pet-info{
+  padding-left:68px!important;
+  padding-right:65px!important;
+  box-sizing:border-box!important;
+}
+/* Detail modal uses the same swapped order: CPR occupies the former weight cell, weight the former CPR cell. */
+body .patient-detail-modal .patient-detail-grid>div:nth-child(7),
+body .patient-detail-modal .patient-detail-grid>div:nth-child(8){
+  order:initial!important;
+}
+body .patient-detail-modal .patient-detail-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+body .patient-detail-modal .patient-detail-grid>div:nth-child(7){grid-column:1!important}
+body .patient-detail-modal .patient-detail-grid>div:nth-child(8){grid-column:2!important}
+/* Keep icon-before-label order consistent for save/copy/print/email actions. */
+body .summary-actions>button,
+body .actions>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+}
+body .summary-actions>button svg,
+body .actions>button svg{
+  flex:0 0 14px!important;
+}
