@@ -5823,3 +5823,100 @@ body .patient-fields>.dob-field>input[type="date"]::-webkit-datetime-edit-fields
     column-gap:8px!important;
   }
 }
+
+
+/* Whiteboard patient card mirrors the treatment-sheet identity layout. */
+body .page .patient-list > .whiteboard-patient-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:39px 14px 13px!important;
+  overflow:visible!important;
+}
+body .page .patient-list > .whiteboard-patient-card > .patient-card-cpr{
+  position:absolute!important;
+  top:10px!important;
+  left:13px!important;
+  right:auto!important;
+  bottom:auto!important;
+  inset:10px auto auto 13px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:45%!important;
+  min-width:0!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:5!important;
+}
+body .page .patient-list > .whiteboard-patient-card > .patient-weight-age{
+  position:absolute!important;
+  top:10px!important;
+  right:13px!important;
+  left:auto!important;
+  bottom:auto!important;
+  inset:10px 13px auto auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:max-content!important;
+  max-width:45%!important;
+  min-width:0!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:5!important;
+}
+body .page .patient-list > .whiteboard-patient-card > .pet-info{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .page .patient-list > .whiteboard-patient-card .pet-name-line{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:6px!important;
+}
+body .page .patient-list > .whiteboard-patient-card .pet-name-line .pet-age{
+  display:block!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  padding-left:8px!important;
+  color:inherit!important;
+  font:inherit!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+}
+body .page .patient-list > .whiteboard-patient-card > .patient-card-actions{
+  display:grid!important;
+  grid-template-columns:34px 34px 34px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:560px){
+  body .page .patient-list > .whiteboard-patient-card{padding:39px 12px 12px!important}
+  body .page .patient-list > .whiteboard-patient-card > .patient-card-cpr{left:12px!important}
+  body .page .patient-list > .whiteboard-patient-card > .patient-weight-age{right:12px!important}
+}
+
+/* All Save / Copy / Add action rows use the requested left-to-right order. */
+.summary-actions{display:flex!important}
+.summary-actions>button:nth-child(1){order:1}
+.summary-actions>button:nth-child(2){order:2}
+.summary-actions>button:nth-child(3){order:3}
