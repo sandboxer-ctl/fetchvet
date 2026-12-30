@@ -140,7 +140,6 @@ return <div className={"app-shell"+(page==="sheet"?" sheet-mode":"")}><div class
 <button className={page==="create"?"active":""} aria-label="dvm orders" title="dvm orders" onClick={()=>nav("create")}><ClipboardPlus size={21}/><span>DVM ORDERS</span></button>
 <button className={page==="sheet"?"active":""} aria-label="TREATMENTS" title="TREATMENTS" onClick={()=>nav("sheet")}><ClipboardList size={21}/><span>TREATMENTS</span></button>
 <button className={page==="discharge"?"active":""} aria-label="visit summary" title="visit summary" onClick={()=>nav("discharge")}><FileText size={21}/><span>VISIT SUMMARY</span></button>
-<button className={page==="settings"?"active":""} aria-label="settings" title="settings" onClick={()=>nav("settings")}><Settings size={21}/><span>SETTINGS</span></button>
 <button className={page==="archive"?"active":""} aria-label="archive" title="archive" onClick={()=>nav("archive")}><Archive size={21}/><span>ARCHIVE</span></button>
 <button type="button" aria-label="SETTINGS" title="SETTINGS" onClick={()=>{setAccountSection("menu");setAccountOpen(true)}}><UserRound size={21}/><span>SETTINGS</span></button>
 <button aria-label="SIGN OUT" title="SIGN OUT" onClick={()=>setLogged(false)}><LogOut size={21}/><span>SIGN OUT</span></button>
