@@ -5689,3 +5689,137 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > 
     left:12px!important;
   }
 }
+
+
+/* Full-width AI dictation controls, matching the Save / Add / Copy row width. */
+body .unified-dictate{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  justify-content:stretch!important;
+  align-items:stretch!important;
+}
+body .unified-dictate>button{
+  display:flex!important;
+  flex:1 1 100%!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+}
+
+/* Patient identity: CPR left and vertically centered; name/age above signalment;
+   weight sits at the far right without covering the name or age. */
+body .patient-row.whiteboard-patient-card,
+body .patient-row.sheet-patient-card{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) max-content!important;
+  grid-template-areas:
+    "cpr identity weight"
+    "cpr identity weight"
+    "status status status"
+    "actions actions actions"!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  row-gap:8px!important;
+}
+body .patient-row.whiteboard-patient-card>.patient-card-cpr,
+body .patient-row.sheet-patient-card>.patient-card-cpr{
+  position:static!important;
+  inset:auto!important;
+  grid-area:cpr!important;
+  align-self:center!important;
+  justify-self:start!important;
+  margin:0!important;
+  max-width:44px!important;
+  white-space:nowrap!important;
+}
+body .patient-row.whiteboard-patient-card>.pet-info,
+body .patient-row.sheet-patient-card>.pet-info{
+  grid-area:identity!important;
+  width:100%!important;
+  min-width:0!important;
+  align-self:center!important;
+}
+body .patient-row.whiteboard-patient-card>.patient-weight-age,
+body .patient-row.sheet-patient-card>.patient-weight-age{
+  position:static!important;
+  inset:auto!important;
+  grid-area:weight!important;
+  align-self:center!important;
+  justify-self:end!important;
+  display:flex!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+body .patient-row .pet-name-line{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0 6px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-row .pet-name-line .pet-age{
+  display:block!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  padding-left:8px!important;
+  color:inherit!important;
+  font:inherit!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+}
+body .patient-row .patient-signalment{
+  display:block!important;
+  min-width:0!important;
+  margin-top:4px!important;
+  text-align:left!important;
+}
+body .patient-row.whiteboard-patient-card>.whiteboard-status-row,
+body .patient-row.sheet-patient-card>.pet-flags{
+  grid-area:status!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-row.whiteboard-patient-card>.patient-card-actions{
+  grid-area:actions!important;
+  width:100%!important;
+}
+body .patient-row.sheet-patient-card>.pet-flags{
+  flex-wrap:wrap!important;
+}
+
+/* Vertically center the native DOB value in its field on iOS Safari. */
+body .patient-fields>.dob-field>input[type="date"]{
+  display:flex!important;
+  align-items:center!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  line-height:normal!important;
+}
+body .patient-fields>.dob-field>input[type="date"]::-webkit-datetime-edit,
+body .patient-fields>.dob-field>input[type="date"]::-webkit-datetime-edit-fields-wrapper{
+  display:flex!important;
+  align-items:center!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  line-height:normal!important;
+}
+@media(max-width:560px){
+  body .patient-row.whiteboard-patient-card,
+  body .patient-row.sheet-patient-card{
+    grid-template-columns:40px minmax(0,1fr) max-content!important;
+    column-gap:8px!important;
+  }
+}
