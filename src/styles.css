@@ -5511,3 +5511,181 @@ body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > 
   gap:9px!important;
   margin-top:16px!important;
 }
+
+
+/* Patient identity card: the card itself is the positioning context.
+   CPR is a direct child at upper-left; weight is a direct child at upper-right. */
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:39px 14px 13px!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-weight-corner,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-corner{
+  position:absolute!important;
+  top:10px!important;
+  right:13px!important;
+  bottom:auto!important;
+  left:auto!important;
+  inset:auto 13px auto auto!important;
+  display:flex!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:45%!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  float:none!important;
+  z-index:30!important;
+  pointer-events:none!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-weight-corner .whiteboard-weight,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-corner .whiteboard-weight{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:4px 0 4px 8px!important;
+  color:#315d89!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-card-cpr,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-card-cpr{
+  position:absolute!important;
+  top:10px!important;
+  left:13px!important;
+  right:auto!important;
+  bottom:auto!important;
+  inset:10px auto auto 13px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:45%!important;
+  min-width:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:5px 8px!important;
+  transform:none!important;
+  z-index:30!important;
+  font:700 10px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .pet-info,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .pet-info{
+  position:static!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  grid-area:auto!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card .pet-name-line,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card .pet-name-line{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:5px 10px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .pet-info > span,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .pet-info > span{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:3px 0 0!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .whiteboard-status-row{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card .whiteboard-status{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-card-actions{
+  display:grid!important;
+  grid-template-columns:34px 34px 34px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding-top:9px!important;
+  border-top:1px solid rgba(105,145,190,.13)!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-card-actions > button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+}
+body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .pet-flags,
+body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .pet-flags{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+@media(max-width:560px){
+  body .app-shell .main-content .page .patient-list > .whiteboard-patient-card,
+  body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card{
+    padding:39px 12px 12px!important;
+  }
+  body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-weight-corner,
+  body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-weight-corner{
+    right:12px!important;
+  }
+  body .app-shell .main-content .page .patient-list > .whiteboard-patient-card > .patient-card-cpr,
+  body .app-shell .main-content .sheet-page .sheet-sticky > .sheet-patient-card > .patient-card-cpr{
+    left:12px!important;
+  }
+}
