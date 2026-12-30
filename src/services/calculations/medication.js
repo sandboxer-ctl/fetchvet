@@ -28,7 +28,7 @@ function doseInMg(weight, weightUnit, dose, doseUnit) {
 
 function formatQuantity(value) {
   if (!Number.isFinite(value) || value <= 0) return "";
-  return Number(value.toFixed(3)).toString();
+  return Number(value.toPrecision(7)).toString();
 }
 
 /**
