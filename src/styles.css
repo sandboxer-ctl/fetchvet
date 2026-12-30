@@ -4509,7 +4509,7 @@ body .login-card .demo-code-login>button{margin:0!important;min-height:42px!impo
 body .login-card .demo-code-login{margin:0 0 14px!important;padding:0!important;border:0!important;gap:7px!important}
 body .login-card .demo-code-login>input{width:100%!important;box-sizing:border-box!important}
 body .login-card .create-account-action{display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:3px!important}
-body .login-card .create-account-action>.create-account-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:42px!important;padding:10px 16px!important;border:1px solid rgba(105,151,190,.25)!important;border-radius:12px!important;background:linear-gradient(120deg,#e8f3ff,#dceaff)!important;color:#315d91!important;box-shadow:0 3px 10px rgba(78,126,180,.08)!important;font:600 14px Arial,Helvetica,sans-serif!important}
+body .login-card .create-account-action>.create-account-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:42px!important;padding:10px 16px!important;border:1px solid rgba(105,151,190,.25)!important;border-radius:12px!important;background:linear-gradient(120deg,#e8f3ff,#dceaff)!important;color:#315d91!important;box-shadow:0 3px 10px rgba(78,126,180,.08)!important;font:400 14px Arial,Helvetica,sans-serif!important}
 
 /* Treatment-sheet patient identity: pet name, owner surname, and weight share one type scale. */
 body .sheet-patient-card .pet-name-line{
