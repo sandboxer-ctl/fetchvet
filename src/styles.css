@@ -4454,3 +4454,52 @@ body .fields.patient-fields .estimated-age-detail{
 @media(max-width:560px){
   body .fields.patient-fields{row-gap:13px!important;column-gap:9px!important}
 }
+
+
+/* Login actions: stacked, with recovery and account creation separated. */
+body .login-card .login-actions-stack{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+  margin-top:14px!important;
+}
+body .login-card .login-actions-stack>button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:43px!important;
+  margin:0!important;
+}
+body .login-card .login-actions-stack>.forgot-password-button{
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(105,137,177,.2)!important;
+  color:#465c78!important;
+  box-shadow:none!important;
+}
+body .login-card .login-create-divider{
+  width:100%!important;
+  height:1px!important;
+  min-height:1px!important;
+  margin:5px 0 2px!important;
+  background:rgba(99,123,151,.22)!important;
+}
+body .login-card .login-actions-stack>.create-account-button{
+  background:transparent!important;
+  border:0!important;
+  color:#4c6fae!important;
+  box-shadow:none!important;
+}
+body .login-card .demo-code-login{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  margin-top:18px!important;
+  padding-top:13px!important;
+  border-top:1px solid rgba(99,123,151,.14)!important;
+}
+body .login-card .demo-code-login label{margin:0!important}
+body .login-card .demo-code-login>button{margin:0!important;min-height:42px!important}
