@@ -4645,3 +4645,52 @@ body .fields.patient-fields>.estimate-field>.estimate-box{
   color:#345f89!important;
   box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
 }
+
+
+/* Final Estimate control parity with Dictate with AI: identical label/icon spacing and gradient. */
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-direction:row!important;
+  gap:7px!important;
+  padding:0 14px!important;
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  background-image:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-text{
+  order:0!important;
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-confirm-button,
+body .fields.patient-fields>.estimate-field .estimate-confirm-button.is-confirmed{
+  order:1!important;
+  display:inline-flex!important;
+  flex:0 0 14px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  color:#345f89!important;
+  box-shadow:none!important;
+}
+body .fields.patient-fields>.estimate-field .estimate-confirm-button svg{
+  width:14px!important;
+  height:14px!important;
+  stroke-width:2!important;
+}
