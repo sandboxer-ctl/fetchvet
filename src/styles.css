@@ -4182,3 +4182,69 @@ body .patient-fields .estimate-field>.estimate-box{display:flex!important;justif
 body .patient-fields .estimate-confirm-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;flex:0 0 34px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;background:linear-gradient(135deg,#0756bd,#2588d6)!important;color:#fff!important;box-shadow:0 4px 12px rgba(23,105,210,.18)!important;cursor:pointer!important}
 body .patient-fields .estimate-confirm-button.is-confirmed{background:#1769d2!important;box-shadow:0 3px 9px rgba(23,105,210,.22)!important}
 body .patient-fields .estimate-confirm-button svg{width:15px!important;height:15px!important;stroke-width:2.5!important}
+
+
+/* Estimate control: compact blue hospital-style chip, aligned with the DOB/name inputs. */
+body .patient-fields>.estimate-field{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  align-self:start!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:37px!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+}
+body .patient-fields>.estimate-field>.estimate-box{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:max-content!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0 9px 0 11px!important;
+  border:1px solid rgba(115,164,218,.22)!important;
+  border-radius:10px!important;
+  background:linear-gradient(110deg,#dcecff 0%,#f8fbff 100%)!important;
+  color:#416b99!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.10)!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields>.estimate-field .estimate-text{
+  display:inline-block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#416b99!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+body .patient-fields>.estimate-field .estimate-confirm-button{
+  display:inline-flex!important;
+  flex:0 0 24px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:24px!important;
+  min-width:24px!important;
+  height:24px!important;
+  min-height:24px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:7px!important;
+  background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#fff 100%)!important;
+  color:#315d8b!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.10)!important;
+}
+body .patient-fields>.estimate-field .estimate-confirm-button.is-confirmed{
+  background:#1769d2!important;
+  color:#fff!important;
+}
+body .patient-fields>.estimate-field .estimate-confirm-button svg{
+  width:14px!important;height:14px!important;stroke-width:2.5!important;
+}
