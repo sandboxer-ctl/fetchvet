@@ -4275,5 +4275,5 @@ body .page .patient-list>.whiteboard-patient-card .patient-archive-button{
   body .page .patient-list>.whiteboard-patient-card{gap:8px!important;padding:10px!important}
   body .page .patient-list>.whiteboard-patient-card .pet-name-line{gap:4px!important}
 }
-body .top-appbar .top-user>.top-clock{font:700 14px/1.2 Arial,Helvetica,sans-serif!important;font-variant-numeric:tabular-nums!important}
+body .top-appbar .top-user>.top-clock{font:700 20px/1.2 Arial,Helvetica,sans-serif!important;font-variant-numeric:tabular-nums!important}
 .bottom-icon-nav button:not(.always-back) svg{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
