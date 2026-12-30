@@ -5407,3 +5407,110 @@ body .sheet-page .sheet-sticky>.sheet-patient-card .pet-info::before{
   display:block!important;
   pointer-events:none!important;
 }
+
+
+/* Final patient-card layout reset: CPR left, signalment centered in its own lane, weight upper-right. */
+body .page .patient-list>.whiteboard-patient-card,
+body .sheet-page .sheet-sticky>.sheet-patient-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"identity" "footer"!important;
+  align-items:center!important;
+  column-gap:0!important;
+  row-gap:9px!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  padding:14px 15px!important;
+  overflow:visible!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.patient-weight-age,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.patient-weight-age{
+  position:absolute!important;
+  grid-area:auto!important;
+  top:9px!important;
+  right:15px!important;
+  bottom:auto!important;
+  left:auto!important;
+  z-index:8!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.pet-info{
+  position:relative!important;
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  padding:5px 68px 5px 68px!important;
+  margin:0!important;
+  text-align:left!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-info::before,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.pet-info::before{
+  content:""!important;
+  position:absolute!important;
+  display:block!important;
+  left:57px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:1px!important;
+  background:rgba(91,125,158,.34)!important;
+  pointer-events:none!important;
+}
+body .page .patient-list>.whiteboard-patient-card .pet-name-line .patient-card-cpr,
+body .sheet-page .sheet-sticky>.sheet-patient-card .pet-name-line .patient-card-cpr{
+  position:absolute!important;
+  top:50%!important;
+  left:0!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:8!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  max-width:58px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.whiteboard-patient-card>.pet-flags,
+body .sheet-page .sheet-sticky>.sheet-patient-card>.pet-flags{
+  grid-area:footer!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.whiteboard-patient-card .patient-weight-age .whiteboard-weight,
+body .sheet-page .sheet-sticky>.sheet-patient-card .patient-weight-age .whiteboard-weight{
+  display:block!important;
+  font:600 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.whiteboard-patient-card,
+  body .sheet-page .sheet-sticky>.sheet-patient-card{
+    padding:12px!important;
+  }
+  body .page .patient-list>.whiteboard-patient-card>.pet-info,
+  body .sheet-page .sheet-sticky>.sheet-patient-card>.pet-info{
+    padding-left:66px!important;
+    padding-right:64px!important;
+  }
+  body .page .patient-list>.whiteboard-patient-card>.pet-info::before,
+  body .sheet-page .sheet-sticky>.sheet-patient-card>.pet-info::before{
+    left:55px!important;
+  }
+}
