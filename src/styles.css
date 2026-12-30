@@ -4208,3 +4208,12 @@ body .app-shell .main-content .sheet-page .sheet-sticky>.sheet-patient-card{padd
 
 /* Treatment sheet begins immediately below the fixed cageside header; app-shell already reserves the header/safe-area space. */
 .sheet-mode .app-body{margin-top:0!important}
+
+
+/* Match the header-to-patient-card inset and let the treatment workspace fill to the bottom navigation. */
+.sheet-mode .app-body{height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;min-height:0!important;margin-top:0!important;padding-bottom:0!important}
+.sheet-mode .main-content{height:100%!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important}
+.sheet-mode .sheet-page,.sheet-mode .treatment-list-page{height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding-bottom:0!important;overflow:hidden!important}
+.sheet-mode .treatment-list-page>.sheet-sticky{padding:8px 12px 0!important;margin:0!important;top:0!important}
+.sheet-mode .treatment-list-page>.treatment-workspace-frame{min-height:0!important;margin-bottom:0!important}
+@media(max-width:560px){.sheet-mode .treatment-list-page>.sheet-sticky{padding:8px 8px 0!important}.sheet-mode .treatment-list-page>.treatment-workspace-frame{margin-bottom:0!important}}
