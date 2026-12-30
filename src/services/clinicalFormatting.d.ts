@@ -1,0 +1,7 @@
+export function formatPhone(value: string): string;
+export function convertWeightValue(value: string, from: "kg" | "lb", to: "kg" | "lb"): string;
+export function ageFromDob(dob: string, referenceDate?: Date): string;
+/** Returns NaN when the clock label is malformed or outside the 12-hour clock. */
+export function hourFromTime(value: string): number;
+/** Returns an empty string for an invalid hour or period; valid schedules are on the hour. */
+export function scheduledTime(hour: string, period: "AM" | "PM"): string;
