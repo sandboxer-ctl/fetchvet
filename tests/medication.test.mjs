@@ -40,4 +40,5 @@ test("preserves useful precision without scientific notation or rounding tiny vo
   assert.equal(calculateMedicationTotalMg("1", "kg", "0.123456", "mg/kg"), "0.123456");
   assert.equal(calculateMedicationQuantity("1", "kg", "0.123456", "mg/kg", "1 mg/mL"), "0.123456");
   assert.equal(calculateMedicationQuantity("1", "kg", "0.0004", "mg/kg", "10 mg/mL"), "0.00004");
+  assert.equal(calculateMedicationTotalMg("1", "kg", "0.00000001", "mg/kg"), "0.00000001");
 });
