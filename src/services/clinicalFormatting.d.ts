@@ -5,3 +5,6 @@ export function ageFromDob(dob: string, referenceDate?: Date): string;
 export function hourFromTime(value: string): number;
 /** Returns an empty string for an invalid hour or period; valid schedules are on the hour. */
 export function scheduledTime(hour: string, period: "AM" | "PM"): string;
+
+/** Visible 24-hour timeline offsets for a one-time or q# recurring order. */
+export function scheduledOccurrences(time: string, frequency?: string, timelineStartHour?: number): number[];
