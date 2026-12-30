@@ -1634,3 +1634,2534 @@ body .dob-age {
 .vital-order-field{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;min-width:0!important}
 .vital-order-field .vital-frequency-label{font:600 8px Arial,sans-serif!important;color:#6f849c!important;letter-spacing:.04em!important;text-transform:uppercase!important;margin-top:3px!important}
 .vital-order-field select{width:100%!important;min-width:0!important}
+
+.patient-detail-modal{width:min(100%,620px);display:flex;flex-direction:column;max-height:90svh}
+.patient-detail-content{overflow-y:auto;padding:4px 2px 8px}
+.patient-detail-content h3{font:700 11px Arial,Helvetica,sans-serif;letter-spacing:1px;color:#52718a;margin:18px 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.patient-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.patient-detail-grid>div{display:grid;gap:4px;min-width:0;padding:8px 10px;border-radius:10px;background:#ffffff9c}
+.patient-detail-grid small{font-size:9px;color:#7a8b9a}
+.patient-detail-grid b{font-size:11px;font-weight:600;color:#253744;overflow-wrap:anywhere;white-space:pre-wrap}
+.patient-detail-grid .detail-full{grid-column:1/-1}
+@media(max-width:560px){.patient-detail-modal{max-height:88svh}.patient-detail-grid{gap:7px}.patient-detail-grid>div{padding:7px}.patient-detail-grid b{font-size:10px}}
+
+/* Stronger cageside wordmark and glanceable patient weight. */
+.top-appbar .brand{font-size:clamp(29px,8vw,36px)!important;letter-spacing:-2px!important;line-height:1!important}
+.pet-info>b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px}
+.pet-info>b .pet-weight{font-size:10px!important;font-weight:800!important;color:#397fc0!important;margin-left:2px!important;white-space:nowrap}
+.sheet-weight-edit{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;padding:3px 6px;background:#eaf3ff;color:#2865a5;font:700 10px Arial,sans-serif;cursor:pointer}
+.sheet-weight-edit span{font-size:7px;letter-spacing:.5px;color:#6f91b4}
+@media(max-width:420px){.top-appbar .brand{font-size:clamp(27px,8.5vw,32px)!important;letter-spacing:-1.8px!important}.pet-info>b .pet-weight{font-size:9px!important}.sheet-weight-edit{font-size:9px}}
+
+
+/* Unified cageside page-heading system: Cooper Black, black lettering, blue-gradient period */
+.brand,
+.brand .brand-word,
+.page-head h1,
+.page h1,
+.treatment-current-time>span{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-weight:900!important;
+  letter-spacing:-.025em!important;
+  font-size:24px!important;
+  line-height:1.15!important;
+  color:#171b20!important;
+  -webkit-text-fill-color:#171b20!important;
+  text-transform:none!important;
+}
+.brand{display:inline-flex!important;align-items:baseline!important}
+.brand .brand-word{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important}
+.brand .brand-period,
+.page-head h1::after,
+.page h1::after,
+.treatment-current-time>span::after{
+  display:inline-block!important;
+  background:linear-gradient(110deg,#75b8f5 0%,#3988df 45%,#8da9f0 100%)!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+.brand .brand-period{font:inherit!important;font-size:24px!important}
+.page-head h1::after,.page h1::after,.treatment-current-time>span::after{content:"."!important;padding-left:1px!important}
+.treatment-current-time>span{display:inline-flex!important;align-items:baseline!important}
+@media(max-width:560px){
+  .brand,.brand .brand-word,.page-head h1,.page h1,.treatment-current-time>span{font-size:21px!important}
+  .brand .brand-period{font-size:21px!important}
+}
+
+
+/* Match top-bar account/header icon surfaces to the translucent brand header. */
+.top-appbar .account-button,
+.top-appbar .top-user button,
+.top-appbar .icon-button{
+  background:rgba(249,252,255,.97)!important;
+  border:1px solid rgba(96,151,218,.18)!important;
+  color:#466e9b!important;
+  box-shadow:none!important;
+}
+
+
+/* Whiteboard patient identity row: name, CPR status, and weight. */
+.pet-name-line{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;width:100%!important}
+.pet-name-line .pet-name{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.pet-name-line .cpr{flex:none!important;margin:0!important}
+.pet-name-line .pet-weight{margin-left:auto!important;flex:none!important;white-space:nowrap!important;font-size:9px!important;font-weight:700!important;color:#71809d!important}
+.cpr.yes{background:#e4f5eb!important;color:#218653!important}
+.cpr.dnr{background:#ffe7eb!important;color:#c43e55!important}
+.cpr.unset{background:#e7f0ff!important;color:#356fc3!important}
+@media(max-width:560px){.pet-name-line{gap:5px!important}.pet-name-line .pet-weight{font-size:8px!important}}
+
+
+/* Whiteboard: keep CPR status at the far trailing edge of each patient card. */
+.patient-row{position:relative!important}
+.patient-card-cpr{flex:none!important;align-self:center!important;margin-left:2px!important;order:10!important}
+.patient-row>.patient-card-cpr{margin-right:0!important}
+@media(max-width:560px){
+  .patient-card-cpr{font-size:7px!important;padding:4px 5px!important}
+}
+
+/* Page and section headings are text-only: remove the surrounding header chrome. */
+.page-head,.page-head h1,.page h1,.sheet-head,.sheet-head h2,.sheet-overview,.sheet-overview h2{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.page-head,.sheet-head,.sheet-overview{border-radius:0!important;padding-left:0!important;padding-right:0!important}
+
+
+/* Whiteboard mobile spacing: the app shell already reserves the fixed header height. */
+.app-body{margin-top:0!important}
+.main-content{padding-top:0!important}
+.main-content>.page{padding-top:4px!important}
+.main-content>.page .page-head{margin-top:0!important;margin-bottom:12px!important}
+@media(max-width:600px){
+  .main-content>.page{padding-top:4px!important}
+  .main-content>.page .page-head{margin-top:0!important;margin-bottom:12px!important}
+}
+
+/* Patient-card actions sit together at the bottom-right, not in a floating middle column. */
+@media(max-width:560px){
+  .patient-row[role="button"]{
+    position:relative!important;
+    align-items:flex-start!important;
+    min-height:176px!important;
+    padding:13px 12px 56px!important;
+    gap:7px!important;
+  }
+  .patient-row .pet-info{flex:1 1 calc(100% - 52px)!important;min-width:0!important}
+  .patient-row .pet-flags{
+    flex:1 1 100%!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:wrap!important;
+    min-width:0!important;
+    gap:6px!important;
+    padding-left:42px!important;
+  }
+  .patient-row .whiteboard-status{flex:0 1 auto!important;padding-top:0!important}
+  .patient-row .whiteboard-status select{max-width:180px!important}
+  .patient-row .patient-edit-button{
+    position:absolute!important;right:58px!important;bottom:12px!important;
+    margin:0!important;width:40px!important;height:40px!important;padding:0!important;
+  }
+  .patient-row .patient-edit-button span{display:none!important}
+  .patient-row .whiteboard-treatment-button{
+    position:absolute!important;right:12px!important;bottom:12px!important;
+    margin:0!important;width:40px!important;height:40px!important;
+  }
+  .patient-row>.lucide-chevron-right,
+  .patient-row>svg:last-of-type{display:none!important}
+  .patient-row>.patient-card-cpr{
+    position:absolute!important;right:12px!important;top:13px!important;
+    margin:0!important;align-self:auto!important;
+  }
+}
+
+
+/* Header account glyph matches the bottom navigation glyphs exactly. */
+.top-appbar .top-user .account-button{
+  display:grid!important;place-items:center!important;
+  width:22px!important;height:22px!important;min-width:22px!important;
+  padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;
+  color:#8196b1!important;box-shadow:none!important;
+}
+.top-appbar .top-user .account-button svg{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+}
+
+/* DOB: date + estimate control on one line, age on its own line beneath. */
+body .dob-line{
+  display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;gap:9px!important;width:100%!important;
+}
+body .dob-line>input[type="date"]{
+  width:100%!important;min-width:0!important;height:38px!important;
+  padding:7px 9px!important;letter-spacing:0!important;
+}
+body .dob-line>input[type="date"]:disabled{opacity:.5!important}
+body .estimate-check{
+  display:flex!important;align-items:center!important;gap:5px!important;
+  justify-self:end!important;white-space:nowrap!important;
+  color:#607e9d!important;font:700 10px Arial,sans-serif!important;
+}
+body .estimate-check input{
+  width:16px!important;height:16px!important;margin:0!important;accent-color:#6098d6!important;
+}
+body .estimated-age-input{
+  display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;
+  align-items:center!important;gap:9px!important;margin-top:8px!important;
+  color:#7189a2!important;font:700 10px Arial,sans-serif!important;
+}
+body .estimated-age-input input{min-width:0!important;width:100%!important}
+body .dob-age-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin-top:7px!important;padding:7px 10px!important;border-radius:9px!important;
+  background:rgba(232,242,252,.62)!important;color:#7189a2!important;
+  font:700 10px Arial,sans-serif!important;
+}
+body .dob-age-row strong{color:#4e7eae!important;font:700 11px Arial,sans-serif!important}
+@media(max-width:360px){
+  body .dob-line{grid-template-columns:minmax(0,1fr) max-content!important;gap:6px!important}
+  body .estimate-check{font-size:9px!important;gap:3px!important}
+}
+
+
+/* Whiteboard patient card: use the full card width and keep actions beside status. */
+@media(max-width:560px){
+  .patient-row[role="button"]{
+    display:grid!important;
+    grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-areas:"avatar identity" "actions actions"!important;
+    align-items:start!important;
+    gap:12px 10px!important;
+    width:100%!important;min-height:0!important;
+    padding:14px!important;
+  }
+  .patient-row>.pet-mark{grid-area:avatar!important}
+  .patient-row>.pet-info{grid-area:identity!important;width:100%!important;max-width:none!important;min-width:0!important}
+  .patient-row>.pet-flags{
+    grid-area:actions!important;
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:stretch!important;
+    flex-wrap:nowrap!important;gap:7px!important;
+    width:100%!important;min-width:0!important;
+    padding:0!important;margin:0!important;
+  }
+  .patient-row .whiteboard-status{
+    display:flex!important;flex:1 1 auto!important;
+    min-width:0!important;align-items:center!important;gap:7px!important;
+    padding:0!important;font-size:10px!important;
+  }
+  .patient-row .whiteboard-status>span{flex:none!important;font-size:10px!important}
+  .patient-row .whiteboard-status select{
+    display:block!important;flex:1 1 auto!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:40px!important;padding:7px 10px!important;
+    font-size:12px!important;border-radius:10px!important;
+  }
+  .patient-row .patient-edit-button,
+  .patient-row .whiteboard-treatment-button{
+    position:static!important;flex:0 0 42px!important;
+    display:grid!important;place-items:center!important;
+    width:42px!important;height:42px!important;min-width:42px!important;
+    margin:0!important;padding:0!important;border-radius:10px!important;
+  }
+  .patient-row .patient-edit-button span{display:none!important}
+  .patient-row>.patient-card-cpr{
+    position:absolute!important;right:14px!important;top:14px!important;
+    margin:0!important;align-self:auto!important;
+  }
+}
+
+
+/* Final page-title cleanup: titles remain, all surrounding header chrome is removed. */
+body .page-head,
+body .page-head>div,
+body .page-head h1,
+body .page h1,
+body .sheet-head,
+body .sheet-head h2,
+body .sheet-overview,
+body .sheet-overview h2{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body .page-head,
+body .sheet-head,
+body .sheet-overview{
+  border-radius:0!important;
+}
+
+/* DOB control: date and estimate on one line; calculated age clearly below. */
+body .patient-fields .dob-field{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+body .patient-fields .dob-field>.dob-line{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  column-gap:16px!important;
+  row-gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  margin:0!important;
+  padding:8px 10px!important;
+  letter-spacing:0!important;
+}
+body .patient-fields .dob-field .estimate-check{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+  line-height:1.3!important;
+  font:700 11px/1.3 Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field .estimate-check input[type="checkbox"]{
+  display:block!important;
+  flex:0 0 17px!important;
+  width:17px!important;
+  min-width:17px!important;
+  height:17px!important;
+  min-height:17px!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-fields .dob-field>.dob-age-row{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  column-gap:18px!important;
+  width:100%!important;
+  min-height:38px!important;
+  margin:2px 0 0!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  line-height:1.35!important;
+}
+body .patient-fields .dob-field>.dob-age-row>span{
+  display:block!important;
+  min-width:max-content!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body .patient-fields .dob-field>.dob-age-row>strong{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:right!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.35!important;
+}
+body .patient-fields .dob-field>.estimated-age-input{
+  display:grid!important;
+  grid-template-columns:minmax(0,110px) minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:12px!important;
+  width:100%!important;
+  margin:0!important;
+}
+body .patient-fields .dob-field>.estimated-age-input>span{
+  display:block!important;
+  min-width:0!important;
+  white-space:normal!important;
+  line-height:1.35!important;
+}
+body .patient-fields .dob-field>.estimated-age-input>input{
+  display:block!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+}
+@media(max-width:380px){
+  body .patient-fields .dob-field>.dob-line{column-gap:10px!important}
+  body .patient-fields .dob-field .estimate-check{gap:5px!important;font-size:10px!important}
+  body .patient-fields .dob-field>.dob-age-row{column-gap:12px!important}
+}
+
+
+/* Patient information form: paired status/location controls and matched complaint/belongings fields. */
+.patient-status-location-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;grid-column:1/-1!important;align-items:start!important;
+}
+.patient-status-location-row>label{min-width:0!important}
+.patient-status-location-row select{width:100%!important;min-width:0!important}
+.patient-status-location-row .full{grid-column:1/-1!important}
+.patient-fields .dob-field{grid-column:span 1!important;min-width:0!important}
+.patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important;gap:9px!important}
+.patient-fields .dob-field>.dob-line>input[type="date"]{max-width:100%!important;width:100%!important;min-width:0!important}
+.patient-fields .belongings-field,
+.patient-fields label:has(textarea[placeholder="Presenting complaint"]){grid-column:1/-1!important}
+.patient-fields .belongings-field textarea,
+.patient-fields textarea[placeholder="Presenting complaint"]{
+  width:100%!important;min-height:68px!important;height:68px!important;
+  resize:vertical!important;box-sizing:border-box!important;
+}
+.treatment-current-time{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:8px 2px 10px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.treatment-current-time h1{
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:22px!important;font-weight:900!important;color:#171b20!important;
+  line-height:1.15!important;
+}
+.treatment-current-time h1:after{content:"."!important;background:linear-gradient(120deg,#75b8f5,#3988df,#8da9f0)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.treatment-current-time>b{flex:none!important}
+@media(max-width:560px){
+  .patient-status-location-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+  .patient-fields .dob-field{grid-column:span 1!important}
+  .patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+  .patient-fields .dob-field .estimate-check{justify-self:start!important}
+  .treatment-current-time h1{font-size:20px!important}
+}
+
+
+/* DOB stays compact: date field and estimate control share one row. */
+.patient-fields .dob-field{max-width:340px!important;width:100%!important}
+.patient-fields .dob-field>.dob-line{
+  display:grid!important;grid-template-columns:minmax(0,220px) max-content!important;
+  gap:12px!important;align-items:center!important;
+}
+.patient-fields .dob-field>.dob-line>input[type="date"]{
+  width:100%!important;max-width:220px!important;min-width:0!important;
+}
+@media(max-width:560px){
+  .patient-fields .dob-field{max-width:340px!important}
+  .patient-fields .dob-field>.dob-line{
+    grid-template-columns:minmax(0,220px) max-content!important;gap:9px!important;
+  }
+}
+@media(max-width:360px){
+  .patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important}
+}
+
+
+/* Consistent icon system across the app: one 20px glyph, one stroke and tint. */
+.top-appbar button svg,
+.bottom-icon-nav button svg,
+.page-head button svg,
+.icon-only-action svg,
+.scribe-controls button svg,
+.patient-info-icon svg,
+.patient-edit-button svg,
+.whiteboard-treatment-button svg,
+.draft-order-tools button svg{
+  width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
+  stroke-width:1.8!important;
+}
+.top-appbar .top-user .account-button{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  color:#8196b1!important;padding:0!important;box-shadow:none!important;
+}
+.top-appbar .top-user .account-button svg{width:20px!important;height:20px!important}
+.bottom-icon-nav button:not(.always-back) svg{width:20px!important;height:20px!important}
+.bottom-icon-nav .always-back svg{width:20px!important;height:20px!important}
+.page-head h1,.page h1,.treatment-current-time h1{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:24px!important;font-weight:900!important;letter-spacing:-.025em!important;
+  line-height:1.15!important;text-transform:none!important;
+}
+.treatment-current-time h1{font-size:24px!important}
+@media(max-width:560px){
+  .brand,.brand .brand-word,.page-head h1,.page h1,.treatment-current-time h1{font-size:21px!important}
+  .treatment-current-time h1{font-size:21px!important}
+}
+/* Icon-only actions retain accessible names and generous tap targets. */
+.icon-only-action{
+  display:inline-grid!important;place-items:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  padding:0!important;gap:0!important;border-radius:12px!important;
+}
+.icon-only-action svg{width:20px!important;height:20px!important}
+.summary-mode-options{display:flex!important;align-items:center!important;gap:10px!important}
+.communication-modes{display:flex!important;align-items:center!important;gap:10px!important}
+.communication-modes .icon-only-action{width:40px!important;height:40px!important;min-width:40px!important}
+.client-communication>button[aria-label="Record conversation"],
+.client-communication>button[title="Record conversation"]{
+  min-height:40px!important;padding:0 14px!important;
+}
+.pet-name-line .patient-info-icon{
+  display:inline-grid!important;place-items:center!important;flex:none!important;
+  width:24px!important;height:24px!important;min-width:24px!important;
+  padding:0!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;color:#8196b1!important;box-shadow:none!important;
+}
+.pet-name-line .patient-info-icon svg{width:20px!important;height:20px!important}
+.pet-name-line .pet-weight{margin-left:7px!important}
+.pet-name-line .patient-card-cpr{margin-left:auto!important;flex:none!important}
+
+/* Final icon-size parity for the named primary controls. */
+.top-appbar .account-button svg,
+.bottom-icon-nav svg,
+.page-head .icon-button svg,
+.scribe-controls button svg,
+.pet-name-line .patient-info-icon svg,
+.icon-only-action svg,
+.add-treatment-button svg{
+  width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
+  stroke-width:1.8!important;
+}
+
+
+/* Whiteboard patient card hierarchy and identity. */
+.pet-name-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important}
+.pet-name-line .pet-name{font-family:"Cooper Black","Cooper Std",Georgia,serif!important;font-weight:900!important;letter-spacing:-.025em!important}
+.pet-name-line .pet-owner-last{font-size:10px!important;font-weight:650!important;color:#657b96!important;white-space:nowrap!important}
+.pet-name-line .patient-info-icon{order:3!important}
+.pet-name-line .patient-card-cpr{order:4!important;margin-left:auto!important}
+.pet-name-line .pet-weight{order:5!important;flex-basis:100%!important;margin:0 0 0 auto!important;text-align:right!important;font-size:9px!important}
+.patient-row .pet-info{flex:1 1 auto!important;min-width:0!important}
+.patient-row .pet-flags{flex:0 0 112px!important;min-width:0!important;max-width:112px!important}
+.patient-row .whiteboard-status select{width:100%!important;max-width:112px!important;font-size:9px!important;padding:5px 6px!important;min-height:30px!important}
+.patient-row .patient-edit-button,.patient-row .whiteboard-treatment-button{flex:0 0 34px!important}
+@media(max-width:560px){
+ .patient-row .pet-info{flex:1 1 calc(100% - 44px)!important;min-width:0!important}
+ .patient-row .pet-flags{flex:0 0 96px!important;max-width:96px!important;min-width:0!important}
+ .patient-row .whiteboard-status select{max-width:96px!important;font-size:8px!important}
+}
+.page-head h1::after,.page h1::after,.treatment-current-time>span::after{content:none!important;display:none!important}
+body .page-head h1,body .page h1,body .treatment-current-time h1{font-family:"Cooper Black","Cooper Std",Georgia,serif!important;font-size:24px!important;font-weight:900!important;letter-spacing:-.025em!important;text-transform:none!important}
+@media(max-width:560px){body .page-head h1,body .page h1,body .treatment-current-time h1{font-size:21px!important}}
+body .patient-fields .dob-field{grid-column:span 1!important;max-width:none!important;width:100%!important}
+body .patient-fields .dob-field>.dob-line{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;align-items:center!important;gap:8px!important;width:100%!important}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{width:100%!important;max-width:none!important;min-width:0!important;min-height:42px!important;height:42px!important;box-sizing:border-box!important;font:inherit!important;padding:9px 10px!important}
+body .patient-fields .dob-field .estimate-check{display:flex!important;align-items:center!important;gap:5px!important;white-space:nowrap!important;font-size:10px!important}
+body .patient-fields .dob-field>.dob-age-row{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;margin:9px auto 0!important;text-align:center!important}
+body .patient-fields .dob-field>.dob-age-row>span{display:none!important}
+body .patient-fields .dob-field>.dob-age-row>strong{display:block!important;width:100%!important;text-align:center!important;font-size:12px!important;font-weight:700!important}
+body .patient-fields .dob-field>.estimated-age-input{margin-top:7px!important}
+
+
+/* Blue action gradients run consistently dark-left to light-right. */
+.primary,
+.login-card .primary,
+button.primary,
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on,
+.flow-filters button.active,
+.icon-button.primary,
+.order-type-toggle button.active{
+  background:linear-gradient(90deg,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+}
+.primary:hover,button.primary:hover{
+  background:linear-gradient(90deg,#0646a5 0%,#155fca 55%,#3184e5 100%)!important;
+}
+
+
+/* Consistent action-button gradient: deep blue on the left, lighter blue on the right. */
+button.primary,
+.primary,
+.login-card button.primary,
+.sheet-filters button.active,
+button[type="submit"].primary{
+  background:linear-gradient(to right,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  background-image:linear-gradient(to right,#064db5 0%,#1769d2 55%,#398ff0 100%)!important;
+}
+button.primary:hover,.primary:hover{
+  background:linear-gradient(to right,#d2e7fb 0%,#c2dcf5 55%,#afd1f0 100%)!important;
+}
+.clinical-notes-input{
+  display:block!important;
+  width:100%!important;
+  min-height:68px!important;
+  height:68px!important;
+  box-sizing:border-box!important;
+  resize:vertical!important;
+}
+.whiteboard-other-status{
+  display:block!important;
+  width:100%!important;
+  max-width:112px!important;
+  margin-top:5px!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  font-size:9px!important;
+}
+.settings-panel .settings-hint{font-size:10px;color:#71839a;margin:4px 0 10px}
+.settings-panel textarea{width:100%;box-sizing:border-box;resize:vertical}
+
+
+/* User typography spec: Arial everywhere except the cageside wordmark. */
+html,body,#root,body *:not(.brand):not(.brand *):not(.brand-period){
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+body,body *{
+  font-size:10px!important;
+}
+body h1,body h2,body h3,body h4,body p,body label,body button,
+body input,body select,body textarea,body span,body small,body strong,
+body b,body i,body li,body td,body th{
+  font-size:10px!important;
+}
+body .brand,body .brand *,body .brand-period{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+}
+body .brand{font-size:14px!important}
+body .page-head h1,body .page h1,body .sheet-head h2,
+body .sheet-overview h2,body .treatment-current-time h1{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;font-weight:700!important;
+}
+body .patient-row .pet-name{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important}
+body .patient-row .patient-card-cpr,
+body .patient-row .pet-info>span,
+body .patient-row .pet-weight,
+body .patient-row .pet-owner-last,
+body .patient-row .pet-flags,
+body .patient-row .whiteboard-status,
+body .patient-row .whiteboard-status select,
+body .patient-row .whiteboard-status input{
+  font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;
+}
+/* Restore a compact, content-sized whiteboard status selector; prior
+   late flex rules constrained the whole flags column to 96/112px. */
+.patient-row .pet-flags{
+  flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+}
+.patient-row .whiteboard-status{
+  display:block!important;flex:0 0 auto!important;min-width:0!important;
+}
+.patient-row .whiteboard-status select{
+  display:block!important;width:auto!important;min-width:132px!important;
+  max-width:170px!important;height:34px!important;min-height:34px!important;
+  padding:6px 9px!important;font-size:12px!important;box-sizing:border-box!important;
+}
+.patient-row .whiteboard-other-status{
+  width:100%!important;max-width:170px!important;font-size:12px!important;
+}
+.patient-row .pet-name-line .patient-card-cpr,
+.patient-row .pet-info>span,
+.patient-row .pet-info .pet-weight{font-size:12px!important}
+.patient-row .pet-name-line .pet-name{font-size:14px!important}
+.patient-row svg,.patient-row button svg,.bottom-icon-nav svg,
+.top-appbar svg,.page-head svg,.icon-only-action svg{
+  width:14px!important;height:14px!important;
+  min-width:14px!important;min-height:14px!important;
+}
+
+
+/* Softer icon-matched blue actions and physical-exam dictation layout. */
+.exam-dictate-controls{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin-top:10px!important}
+.exam-dictate-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:36px!important;padding:8px 14px!important;border:1px solid rgba(112,157,205,.2)!important;border-radius:10px!important;background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;color:#345f89!important;box-shadow:0 2px 7px rgba(93,137,183,.12)!important}
+.exam-dictate-button svg{width:14px!important;height:14px!important}
+.exam-formatted-findings{display:grid!important;gap:2px!important;margin-top:10px!important;padding:10px 12px!important;border:1px solid rgba(112,157,205,.16)!important;border-radius:10px!important;background:rgba(255,255,255,.62)!important;color:#34495e!important;font:12px/1.5 Arial,Helvetica,sans-serif!important;white-space:pre-wrap!important}
+.exam-formatted-findings p{margin:0!important;font:12px/1.5 Arial,Helvetica,sans-serif!important}
+.exam-formatted-findings strong{font:700 12px/1.5 Arial,Helvetica,sans-serif!important;color:#243b55!important}
+
+
+.page-head h1{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important;text-transform:uppercase!important}
+.summary-mode-options{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;width:100%!important;margin-bottom:12px!important}
+.password-requirements{margin:2px 0 8px!important;color:#71839a!important;font:10px/1.4 Arial,Helvetica,sans-serif!important}
+
+
+/* Match every gradient action to the page's base background color. */
+.primary,
+button.primary,
+.login-card .primary,
+button[type="submit"].primary,
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on,
+.flow-filters button.active,
+.icon-button.primary,
+.order-type-toggle button.active,
+.exam-dictate-button {
+  background:#eef3ff!important;
+  background-image:none!important;
+  color:#192b5a!important;
+  border:1px solid rgba(83,111,180,.15)!important;
+  box-shadow:none!important;
+}
+.primary:hover,
+button.primary:hover,
+.exam-dictate-button:hover {
+  background:#eef3ff!important;
+  background-image:none!important;
+  color:#192b5a!important;
+  box-shadow:none!important;
+}
+
+/* DOB and calculated age: compact paired date/estimate controls, full-width age field. */
+.patient-fields .dob-field {
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+}
+.patient-fields .dob-field>.dob-line {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+}
+.patient-fields .dob-field>.dob-line>input[type="date"] {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+  padding:9px 10px!important;
+}
+.patient-fields .dob-field .estimate-check {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  width:max-content!important;
+  white-space:nowrap!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+}
+.patient-fields .dob-field .estimate-check input[type="checkbox"] {
+  width:16px!important;
+  min-width:16px!important;
+  height:16px!important;
+  min-height:16px!important;
+  margin:0!important;
+}
+.patient-fields .calculated-age-field {
+  grid-column:1/-1!important;
+  width:100%!important;
+  margin-top:0!important;
+}
+.patient-fields .calculated-age-field input {
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+}
+
+/* Patient name and owner surname share one black, same-size line. */
+.patient-row .pet-name-line {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+.patient-row .pet-name-line .pet-name,
+.patient-row .pet-name-line .pet-owner-last {
+  color:#111111!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.patient-row .pet-name-line .pet-owner-last {
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+
+/* Give the location/status control enough room and align the two actions with CPR. */
+.patient-row .pet-flags {
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-self:flex-start!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-top:0!important;
+}
+.patient-row .whiteboard-status {
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.patient-row .whiteboard-status select {
+  width:180px!important;
+  min-width:180px!important;
+  max-width:200px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:6px 9px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+  box-sizing:border-box!important;
+}
+.patient-row .patient-edit-button,
+.patient-row .whiteboard-treatment-button {
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.patient-row .patient-edit-button span {display:none!important}
+.patient-row .pet-name-line .patient-card-cpr {
+  align-self:center!important;
+  margin-left:auto!important;
+}
+
+/* Three equal patient-record actions, balanced across the modal footer. */
+.patient-detail-actions {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  margin-top:16px!important;
+}
+.patient-detail-actions>button {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  padding:8px 6px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+@media(max-width:560px) {
+  .patient-row .whiteboard-status select {
+    width:145px!important;
+    min-width:145px!important;
+    max-width:145px!important;
+  }
+  .patient-row .pet-flags {gap:5px!important}
+  .patient-detail-actions {gap:6px!important}
+  .patient-detail-actions>button {font-size:10px!important;padding:7px 3px!important}
+}
+
+
+/* Account setup: multi-select suffixes and specialties. */
+.signup-choice-group{
+  display:block!important;
+  min-width:0!important;
+  margin:8px 0!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(90,135,190,.2)!important;
+  border-radius:12px!important;
+}
+.signup-choice-group legend{padding:0 5px!important;color:#304c70!important}
+.signup-choice-grid{display:flex!important;flex-wrap:wrap!important;gap:14px!important}
+.signup-choice-grid label,
+.specialty-menu-options label{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+}
+.signup-choice-grid input,
+.specialty-menu-options input{width:18px!important;height:18px!important;min-width:18px!important;margin:0!important}
+.specialty-menu{
+  width:100%!important;
+  margin:8px 0 12px!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(90,135,190,.2)!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.48)!important;
+}
+.specialty-menu>summary{
+  cursor:pointer!important;
+  font-weight:700!important;
+  color:#304c70!important;
+  padding:3px 0!important;
+}
+.specialty-menu-options{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px 14px!important;
+  max-height:320px!important;
+  overflow:auto!important;
+  padding:12px 2px!important;
+}
+.specialty-custom-editor{display:block!important;margin-top:12px!important}
+.settings-specialty-menu{margin-top:18px!important}
+.forgot-password-link{
+  display:block!important;
+  width:100%!important;
+  min-height:36px!important;
+  padding:7px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#426f9f!important;
+  text-decoration:underline!important;
+  box-shadow:none!important;
+}
+.summary-mode-options{display:flex!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:wrap!important}
+.summary-choice{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-width:180px!important;
+}
+
+/* Every gradient action uses the same pale-blue-to-white gradient and dimensions. */
+button.primary,
+.primary,
+.login-card button.primary,
+button[type="submit"].primary,
+.sheet-filters button.active,
+.units button.on,
+.cpr-picker button.on,
+.flow-filters button.active,
+.icon-button.primary,
+.order-type-toggle button.active,
+.treatment-category-rail button.active,
+.communication-modes button.active,
+.dob-mode-toggle button.on,
+.exam-dictate-button,
+.task-complete,
+.create-account-action>button,
+.summary-choice{
+  background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+  background-image:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+  color:#315d8b!important;
+  border:1px solid rgba(112,157,205,.25)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.10)!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 14px!important;
+  border-radius:10px!important;
+  box-sizing:border-box!important;
+}
+button.primary:hover,
+.primary:hover,
+.exam-dictate-button:hover,
+.summary-choice:hover{
+  background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+  background-image:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#ffffff 100%)!important;
+}
+.icon-button.primary{width:40px!important;min-width:40px!important;padding:0!important}
+.summary-choice svg{width:14px!important;height:14px!important}
+
+/* Requested app-wide typography: Arial, 14px for every visible text element. */
+html,body,#root,body *{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+}
+
+
+/* === Patient card alignment reset: one shared layout for whiteboard + treatment sheet. === */
+.patient-row,
+.patient-row.sheet-patient-card{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  grid-template-areas:"mark identity" "actions actions"!important;
+  align-items:center!important;
+  gap:7px 9px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  padding:10px!important;
+  position:relative!important;
+  overflow:visible!important;
+}
+.patient-row>.pet-mark{grid-area:mark!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+.patient-row>.pet-info{
+  grid-area:identity!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:center!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+.patient-row .pet-name-line{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:18px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.patient-row .pet-name-line .pet-name,
+.patient-row .pet-name-line .pet-owner-last{
+  display:inline-block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:42%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#111!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+}
+.patient-row .pet-name-line .pet-weight{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  color:#111!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  order:initial!important;
+}
+.patient-row .pet-info>span{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:#53606c!important;
+  font:12px/16px Arial,Helvetica,sans-serif!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.patient-row>.pet-flags{
+  grid-area:actions!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.patient-row .whiteboard-status{
+  display:block!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.patient-row .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 9px!important;
+  border-radius:9px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+}
+.patient-row .whiteboard-status .whiteboard-other-status{
+  width:100%!important;
+  max-width:none!important;
+  height:34px!important;
+  box-sizing:border-box!important;
+  margin-top:4px!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+}
+.patient-row .patient-edit-button,
+.patient-row .whiteboard-treatment-button,
+.patient-row .sheet-add-treatment-button{
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+  box-sizing:border-box!important;
+}
+.patient-row .patient-edit-button span{display:none!important}
+.patient-row .patient-edit-button.icon-button.primary,
+.patient-row .whiteboard-treatment-button.icon-button.primary,
+.patient-row .sheet-add-treatment-button.icon-button.primary{
+  background:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#fff 100%)!important;
+  background-image:linear-gradient(90deg,#d8eaff 0%,#edf5ff 58%,#fff 100%)!important;
+  color:#315d8b!important;
+  border:1px solid rgba(112,157,205,.25)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.10)!important;
+}
+.patient-row .patient-edit-button svg,
+.patient-row .whiteboard-treatment-button svg,
+.patient-row .sheet-add-treatment-button svg{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important}
+.patient-row .patient-card-cpr{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  order:initial!important;
+  position:static!important;
+  width:auto!important;
+  min-width:42px!important;
+  height:26px!important;
+  min-height:26px!important;
+  margin:0 0 0 auto!important;
+  padding:0 7px!important;
+  border-radius:7px!important;
+  box-sizing:border-box!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-row>svg{display:none!important}
+.patient-row.sheet-patient-card{margin:0!important}
+.sheet-sticky{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  padding:8px 9px 0!important;
+}
+.sheet-page-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-height:24px!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+}
+.sheet-page-head h1{
+  margin:0!important;
+  padding:0!important;
+  color:#171b20!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+}
+.sheet-page .sheet-patient-card .pet-info>span{color:#53606c!important}
+.sheet-page .sheet-patient-card .pet-weight{color:#111!important}
+.sheet-page .sheet-patient-card .sheet-add-treatment-button{display:inline-flex!important}
+.sheet-page .treatment-current-time{display:none!important}
+.sheet-start-time-field{display:block!important;max-width:100%!important}
+.sheet-start-time-field input[type="time"]{
+  width:100%!important;
+  min-height:40px!important;
+  height:40px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  .patient-row,.patient-row.sheet-patient-card{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    grid-template-areas:"mark identity" "actions actions"!important;
+    gap:7px!important;
+    padding:9px!important;
+  }
+  .patient-row>.pet-flags{gap:5px!important}
+  .patient-row .whiteboard-status select{height:34px!important;min-height:34px!important}
+  .patient-row .patient-edit-button,
+  .patient-row .whiteboard-treatment-button,
+  .patient-row .sheet-add-treatment-button{
+    flex-basis:32px!important;width:32px!important;min-width:32px!important;height:34px!important;
+  }
+  .patient-row .pet-name-line .pet-name,
+  .patient-row .pet-name-line .pet-owner-last,
+  .patient-row .pet-name-line .pet-weight{font-size:14px!important}
+}
+
+
+/* Higher-specificity cleanup for legacy whiteboard card rules. */
+body .patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  grid-template-areas:"mark identity" "actions actions"!important;
+  align-items:center!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:10px!important;
+  gap:7px 9px!important;
+  overflow:visible!important;
+}
+body .patient-row[role="button"]>.pet-mark{grid-area:mark!important}
+body .patient-row[role="button"]>.pet-info{
+  grid-area:identity!important;
+  display:grid!important;
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-row[role="button"]>.pet-flags{
+  grid-area:actions!important;
+  display:flex!important;
+  position:static!important;
+  flex:initial!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+}
+body .patient-row[role="button"] .patient-edit-button,
+body .patient-row[role="button"] .whiteboard-treatment-button{
+  position:static!important;
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-row[role="button"] .whiteboard-status{
+  display:block!important;
+  position:static!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+body .patient-row[role="button"] .whiteboard-status select{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+}
+body .patient-row[role="button"] .pet-name-line{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  min-height:18px!important;
+  width:100%!important;
+}
+body .patient-row[role="button"] .pet-name-line .pet-weight{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+}
+body .patient-row[role="button"] .patient-card-cpr{
+  position:static!important;
+  align-self:center!important;
+  flex:0 0 auto!important;
+  order:initial!important;
+  margin:0 0 0 auto!important;
+}
+@media(max-width:560px){
+  body .patient-row[role="button"]{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    grid-template-areas:"mark identity" "actions actions"!important;
+    min-height:0!important;
+    padding:9px!important;
+    gap:7px!important;
+  }
+  body .patient-row[role="button"]>.pet-info{flex:none!important;width:100%!important}
+  body .patient-row[role="button"]>.pet-flags{flex:initial!important;width:100%!important;padding:0!important}
+  body .patient-row[role="button"] .patient-edit-button,
+  body .patient-row[role="button"] .whiteboard-treatment-button{
+    position:static!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+    height:34px!important;
+  }
+}
+
+
+/* Patient form: matched field geometry and requested order. */
+body .patient-fields .dob-field{
+  grid-column:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+body .patient-fields .dob-field>.dob-line{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+  padding:9px 10px!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field .estimate-check{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  color:#303b46!important;
+  font:14px/18px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field .estimate-check input[type="checkbox"]{
+  appearance:auto!important;
+  display:inline-block!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-cpr-status-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:10px!important;
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .patient-cpr-status-row>label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .patient-fields .patient-cpr-status-row select{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-location-field{
+  display:grid!important;
+  grid-column:1/-1!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .patient-location-field select,
+body .patient-fields .patient-location-field+label input{
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .patient-fields .patient-location-field+label{grid-column:1/-1!important}
+@media(max-width:560px){
+  body .patient-fields .patient-cpr-status-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+
+/* SOAP: manual-first mode selector, right-side microphone, and save actions. */
+body .soap-mode-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  align-items:end!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .soap-mode-row>label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .soap-mode-row select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+body .soap-mode-row>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body .soap-mode-row>button svg{width:18px!important;height:18px!important}
+body .soap-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  margin-top:12px!important;
+}
+body .soap-actions>button{
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 13px!important;
+}
+body .communication-modes{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  margin:0 0 10px!important;
+}
+body .communication-modes>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+}
+body .client-communication textarea{
+  display:block!important;
+  width:100%!important;
+  min-height:108px!important;
+  box-sizing:border-box!important;
+  margin:0 0 9px!important;
+}
+body .client-communication>button[aria-label="Record conversation"],
+body .client-communication>button[title="Record conversation"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 14px!important;
+}
+body .patient-soap-record{
+  grid-column:1/-1!important;
+  min-width:0!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(103,151,191,.18)!important;
+  border-radius:10px!important;
+  background:rgba(240,247,253,.72)!important;
+}
+body .patient-soap-record>summary{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px 12px!important;
+  cursor:pointer!important;
+  color:#263b4e!important;
+  font:14px/1.4 Arial,Helvetica,sans-serif!important;
+}
+body .patient-soap-record>summary span{
+  color:#64788b!important;
+  font:12px/1.4 Arial,Helvetica,sans-serif!important;
+}
+body .patient-soap-record>div{padding-top:8px!important}
+body .patient-soap-record p{
+  margin:7px 0!important;
+  color:#35495c!important;
+  font:14px/1.45 Arial,Helvetica,sans-serif!important;
+  white-space:pre-wrap!important;
+}
+body .patient-soap-record p>b{font-weight:700!important;color:#263b4e!important}
+
+
+/* Match compact patient inputs exactly (the base patient-name control is 37px). */
+body .patient-fields .dob-field>.dob-line>input[type="date"],
+body .patient-fields .patient-cpr-status-row select,
+body .patient-fields .patient-location-field select,
+body .patient-fields .patient-location-field+label input{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+}
+body .soap-mode-row select,
+body .soap-mode-row>button{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+}
+body .soap-mode-row>button{width:37px!important;min-width:37px!important}
+body .soap-mode-row{grid-template-columns:minmax(0,1fr) 37px!important}
+
+
+/* User-requested final patient-card, DOB, exam-mode, navigation and header refinements. */
+.sheet-page .sheet-sticky>.sheet-page-head{display:none!important}
+.patient-row.sheet-patient-card{
+  grid-template-columns:58px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "actions actions"!important;
+  position:relative!important;
+  padding:10px!important;
+  padding-top:31px!important;
+}
+.sheet-patient-card>.sheet-weight{
+  grid-area:weight!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;min-width:0!important;min-height:38px!important;padding:4px!important;
+  border-radius:9px!important;background:linear-gradient(110deg,#dcecff 0%,#f7fbff 100%)!important;
+  color:#243b54!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;text-align:center!important;white-space:nowrap!important;
+}
+.sheet-patient-card>.pet-info{grid-area:identity!important}
+.sheet-patient-card .patient-card-cpr{position:absolute!important;top:7px!important;right:10px!important;z-index:2!important;margin:0!important;font:700 10px/1 Arial,Helvetica,sans-serif!important}
+.sheet-patient-card>.pet-flags{grid-area:actions!important}
+body .patient-fields .dob-field{grid-column:span 1!important;width:100%!important;max-width:none!important;min-width:0!important}
+body .patient-fields .dob-field>.dob-line{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;align-items:center!important;gap:8px!important;width:100%!important}
+body .patient-fields .dob-field>.dob-line>input[type="date"]{width:100%!important;min-width:0!important;height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;padding:7px 8px!important;font:14px Arial,Helvetica,sans-serif!important}
+body .patient-fields .dob-field .estimate-check{font:12px/16px Arial,Helvetica,sans-serif!important;white-space:nowrap!important}
+.exam-mode-options{justify-content:flex-start!important;margin:0 0 14px!important}
+.exam-mode-options .summary-choice{flex:1 1 0!important;min-height:36px!important}
+.top-hospital{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center!important;width:max-content!important;max-width:100%!important;padding:6px 13px!important;border:1px solid rgba(115,164,218,.22)!important;border-radius:10px!important;background:linear-gradient(110deg,#dcecff 0%,#f8fbff 100%)!important;color:#416b99!important;box-shadow:0 2px 7px rgba(93,137,183,.10)!important}
+.bottom-icon-nav button:not(.always-back) span{text-transform:uppercase!important}
+.page-head h1{text-transform:uppercase!important}
+
+
+/* Settings: compact, matching template controls and specialty menu typography. */
+.settings-panel .template-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:8px 0 18px!important;
+}
+.settings-panel .template-actions>button{width:100%!important;min-width:0!important}
+.settings-panel>h2{
+  margin:20px 0 10px!important;
+  color:#304c70!important;
+  font:700 14px/1.25 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.02em!important;
+}
+.settings-panel>h2:first-child{margin-top:0!important}
+.settings-panel>input,
+.settings-panel>textarea{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  margin:7px 0!important;color:#303b46!important;font:14px Arial,Helvetica,sans-serif!important;
+}
+.settings-panel>input::placeholder,
+.settings-panel>textarea::placeholder{color:#9aa6b3!important;opacity:1!important}
+.settings-panel .settings-specialty-menu{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  padding:0!important;margin:16px 0 0!important;border-radius:0!important;
+}
+.settings-panel .settings-specialty-menu>summary{
+  color:#303b46!important;font:14px Arial,Helvetica,sans-serif!important;
+  font-weight:400!important;padding:7px 0!important;
+}
+.settings-panel .specialty-menu-options label{
+  color:#303b46!important;font:14px/1.35 Arial,Helvetica,sans-serif!important;
+  font-weight:400!important;
+}
+.settings-panel .specialty-menu-options input{
+  width:14px!important;height:14px!important;min-width:14px!important;
+}
+.template-editor-page .template-name-list{
+  display:flex!important;flex-direction:column!important;gap:8px!important;margin:8px 0 14px!important;
+}
+.template-editor-page .template-name-list>button{
+  width:100%!important;justify-content:flex-start!important;text-align:left!important;
+}
+.template-editor-page .template-edit-fields{
+  display:flex!important;flex-direction:column!important;gap:9px!important;margin:10px 0 16px!important;
+}
+.template-editor-page .template-edit-fields input,
+.template-editor-page .template-edit-fields textarea{
+  width:100%!important;box-sizing:border-box!important;font:14px Arial,Helvetica,sans-serif!important;color:#303b46!important;
+}
+.template-editor-page .template-edit-fields textarea{min-height:180px!important}
+
+
+/* Remove page-title spacing while retaining page actions. */
+.page-tools{display:flex!important;justify-content:flex-end!important;align-items:center!important;min-height:0!important;margin:0 0 12px!important}
+.patient-row.sheet-patient-card{
+  display:grid!important;
+  grid-template-columns:58px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "actions actions"!important;
+  align-items:center!important;
+  gap:7px 10px!important;
+  position:relative!important;
+  padding:31px 10px 10px!important;
+}
+.sheet-patient-card>.sheet-weight{
+  grid-area:weight!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:58px!important;min-width:58px!important;min-height:38px!important;
+  padding:4px!important;border-radius:9px!important;
+  background:linear-gradient(110deg,#dcecff 0%,#f7fbff 100%)!important;
+  color:#243b54!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+.sheet-patient-card>.pet-info{grid-area:identity!important;min-width:0!important}
+.sheet-patient-card .pet-name-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0 5px!important}
+.sheet-patient-card .pet-owner-last{margin-left:5px!important}
+.sheet-patient-card .patient-card-cpr{
+  position:absolute!important;top:7px!important;right:10px!important;
+  z-index:3!important;margin:0!important;font:700 10px/1 Arial,Helvetica,sans-serif!important;
+}
+.sheet-patient-card>.pet-flags{
+  grid-area:actions!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;gap:6px!important;
+  width:100%!important;min-width:0!important;
+}
+body .soap-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;justify-content:center!important;
+  gap:9px!important;width:min(100%,640px)!important;
+  margin:14px auto 2px!important;
+}
+body .soap-actions>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:5px 7px!important;box-sizing:border-box!important;
+  white-space:normal!important;text-align:center!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+@media(max-width:390px){
+  body .soap-actions{gap:6px!important}
+  body .soap-actions>button{font-size:11px!important;padding:4px!important}
+}
+
+
+/* Match all Manual entry / AI scribe controls to the Visit Summary buttons. */
+body .summary-mode-options,
+body .soap-mode-row,
+body .exam-mode-options,
+body .communication-modes{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .summary-mode-options .summary-choice,
+body .soap-mode-row .summary-choice,
+body .exam-mode-options .summary-choice,
+body .communication-modes .summary-choice{
+  display:inline-flex!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+body .summary-mode-options .summary-choice svg,
+body .soap-mode-row .summary-choice svg,
+body .exam-mode-options .summary-choice svg,
+body .communication-modes .summary-choice svg{
+  width:14px!important;height:14px!important;flex:none!important;
+}
+body .soap-mode-row{display:flex!important;grid-template-columns:none!important}
+body .soap-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  justify-content:center!important;
+  justify-items:stretch!important;
+  align-items:stretch!important;
+  width:min(100%,640px)!important;
+  margin:14px auto 2px!important;
+}
+body .soap-actions>button{
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:5px 7px!important;text-align:center!important;justify-content:center!important;
+}
+
+/* Patient weight occupies the former initial position; CPR stays at the top-right. */
+.patient-row>.whiteboard-weight{
+  grid-area:mark!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:30px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#111!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-row:not(.sheet-patient-card)>.pet-flags>.patient-card-cpr{
+  position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  z-index:4!important;
+  margin:0!important;
+}
+@media(max-width:390px){
+  body .soap-actions{gap:6px!important}
+  body .soap-actions>button{font-size:11px!important;padding:4px!important}
+}
+
+
+/* Requested typography and top-bar alignment. */
+html,body,#root,body *:not(.brand):not(.brand *){
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12px!important;
+}
+body h1,body h2,body h3,body .page-head h1,body .sheet-head h2{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+}
+body .brand,body .brand *,body .brand .brand-word,body .brand .brand-period,
+body .top-appbar .brand{
+  font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
+  font-size:21.33px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
+body .top-hospital{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  min-width:34px!important;
+  height:34px!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:rgba(225,239,255,.65)!important;
+  color:#4b8bd0!important;
+  box-shadow:none!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+body .unified-dictate{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+body .unified-dictate button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:auto!important;
+  min-width:180px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 14px!important;
+  font:700 12px/1 Arial,Helvetica,sans-serif!important;
+}
+body .unified-dictate button svg{width:14px!important;height:14px!important}
+body .soap .soap-section-heading{margin-top:0!important}
+
+/* End of requested header, typography, and dictation updates. */
+
+
+/* Patient form: DOB and Estimate are paired controls matching the first-name field geometry. */
+body .patient-fields .dob-field,
+body .patient-fields .estimate-field{
+  display:grid!important;
+  grid-column:auto!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-fields .dob-field>input[type="date"],
+body .patient-fields .estimate-field>.estimate-box{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+  padding:7px 9px!important;
+  border:1px solid rgba(75,90,105,.18)!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,.62)!important;
+  color:#171b20!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+body .patient-fields .dob-field>input[type="date"]{
+  display:block!important;
+  appearance:auto!important;
+  -webkit-appearance:auto!important;
+}
+body .patient-fields .dob-field>input[type="date"]:disabled{
+  opacity:.48!important;
+}
+body .patient-fields .estimate-field>.estimate-box{
+  justify-content:flex-start!important;
+  gap:8px!important;
+}
+body .patient-fields .estimate-field>.estimate-box>input[type="checkbox"]{
+  appearance:auto!important;
+  -webkit-appearance:auto!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0!important;
+  padding:0!important;
+}
+body .patient-fields .calculated-age-field input{
+  height:37px!important;
+  min-height:37px!important;
+  box-sizing:border-box!important;
+}
+
+/* Whiteboard and treatment-sheet patient cards share one identity row and weight placement. */
+.patient-row.sheet-patient-card{
+  display:flex!important;
+  grid-template-columns:none!important;
+  grid-template-areas:none!important;
+  align-items:center!important;
+  gap:13px!important;
+  padding:14px!important;
+  padding-top:14px!important;
+  position:relative!important;
+  text-align:left!important;
+}
+.sheet-patient-card>.pet-info{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:grid!important;
+  gap:5px!important;
+}
+.sheet-patient-card .pet-name-line,
+.patient-row:not(.sheet-patient-card) .pet-name-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:0 9px!important;
+  min-width:0!important;
+}
+.sheet-patient-card .pet-name-line .whiteboard-weight,
+.patient-row:not(.sheet-patient-card) .pet-name-line .whiteboard-weight{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#263b54!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.sheet-patient-card .pet-name-line .pet-owner-last,
+.patient-row:not(.sheet-patient-card) .pet-name-line .pet-owner-last{
+  margin:0!important;
+}
+.sheet-patient-card>.pet-flags{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:auto!important;
+  min-width:76px!important;
+}
+.sheet-patient-card .patient-card-cpr{
+  position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  z-index:4!important;
+  margin:0!important;
+}
+@media(max-width:560px){
+  .patient-row.sheet-patient-card{
+    gap:8px!important;
+    padding:11px 9px!important;
+  }
+  .sheet-patient-card>.pet-flags{min-width:58px!important}
+  .sheet-patient-card .pet-name-line,
+  .patient-row:not(.sheet-patient-card) .pet-name-line{gap:0 7px!important}
+}
+
+/* SOAP actions use the same single-column stacked layout as Visit Summary. */
+body .soap-actions,
+body .summary-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:8px 0 14px!important;
+}
+body .soap-actions>button,
+body .summary-actions>button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  height:40px!important;
+  max-height:40px!important;
+  padding:0 12px!important;
+}
+
+
+/* Patient identity: weight sits in a dedicated left column, with age directly below. */
+.patient-row:not(.sheet-patient-card),
+.patient-row.sheet-patient-card{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+}
+.patient-weight-age{
+  display:flex!important;
+  flex:0 0 64px!important;
+  width:64px!important;
+  min-width:64px!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:4px!important;
+  align-self:stretch!important;
+  padding:2px 0!important;
+  color:#263b54!important;
+  text-align:left!important;
+}
+.patient-weight-age .whiteboard-weight{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-weight-age>small:not(.whiteboard-weight){
+  display:block!important;
+  margin:0!important;
+  color:#566779!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+.patient-weight-age+.pet-info{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.patient-weight-age+.pet-info .pet-name-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:0 8px!important;
+}
+
+/* Every Dictate with AI control is aligned to the right edge of its panel. */
+body .unified-dictate{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%!important;
+  margin-left:auto!important;
+  text-align:right!important;
+}
+body .unified-dictate>button{
+  margin-left:auto!important;
+}
+@media(max-width:560px){
+  .patient-row:not(.sheet-patient-card),
+  .patient-row.sheet-patient-card{gap:8px!important}
+  .patient-weight-age{flex-basis:58px!important;width:58px!important;min-width:58px!important}
+}
+
+
+/* Center the patient identity line within each patient card. */
+.patient-row .pet-info{
+  align-items:center!important;
+  text-align:center!important;
+}
+.patient-row .pet-info .pet-name-line{
+  width:100%!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.patient-row .pet-info>span{
+  width:100%!important;
+  text-align:center!important;
+}
+
+
+/* Whiteboard patient cards: stable two-row clinical hierarchy. */
+body .page .patient-list>.patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:64px minmax(0,1fr)!important;
+  grid-template-areas:"measure identity" "footer footer"!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  row-gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:14px 15px!important;
+  border:1px solid rgba(105,145,190,.16)!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 3px 12px rgba(67,105,151,.055)!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age{
+  grid-area:measure!important;
+  width:64px!important;
+  min-width:64px!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  padding:4px 0!important;
+  border-right:1px solid rgba(105,145,190,.16)!important;
+  text-align:center!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age .whiteboard-weight{
+  color:#315f9b!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age>small:not(.whiteboard-weight){
+  color:#758398!important;
+  font-size:11px!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  width:100%!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:2px 8px!important;
+  width:100%!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  color:#243b59!important;
+  font:700 15px/1.2 Arial,Helvetica,sans-serif!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  color:#78879b!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row>.pet-info>span{
+  width:100%!important;
+  color:#637286!important;
+  font:12px/1.35 Arial,Helvetica,sans-serif!important;
+  text-align:left!important;
+  white-space:normal!important;
+}
+body .page .patient-list>.patient-row>.pet-flags{
+  grid-area:footer!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px 34px auto!important;
+  grid-template-areas:"status edit treatments cpr"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding-top:9px!important;
+  border-top:1px solid rgba(105,145,190,.13)!important;
+}
+body .page .patient-list>.patient-row .whiteboard-status{
+  grid-area:status!important;
+  display:block!important;
+  min-width:0!important;
+  width:100%!important;
+  padding:0!important;
+}
+body .page .patient-list>.patient-row .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:34px!important;
+  height:34px!important;
+  padding:0 9px!important;
+  border:1px solid rgba(105,145,190,.2)!important;
+  border-radius:9px!important;
+  background:#f8fbff!important;
+  color:#506985!important;
+  font:12px Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row .whiteboard-other-status{
+  width:100%!important;
+  max-width:none!important;
+  margin-top:5px!important;
+}
+body .page .patient-list>.patient-row .patient-edit-button{
+  grid-area:edit!important;
+}
+body .page .patient-list>.patient-row .whiteboard-treatment-button{
+  grid-area:treatments!important;
+  margin:0!important;
+}
+body .page .patient-list>.patient-row .patient-card-cpr{
+  grid-area:cpr!important;
+  justify-self:end!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  font:700 11px/1 Arial,Helvetica,sans-serif!important;
+  padding:7px 9px!important;
+  border-radius:8px!important;
+}
+body .page .patient-list>.patient-row .patient-edit-button,
+body .page .patient-list>.patient-row .whiteboard-treatment-button{
+  display:grid!important;
+  place-items:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+}
+body .page .patient-list>.patient-row>svg:last-of-type{display:none!important}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row[role="button"]{
+    grid-template-columns:56px minmax(0,1fr)!important;
+    column-gap:10px!important;
+    row-gap:9px!important;
+    padding:12px!important;
+  }
+  body .page .patient-list>.patient-row>.patient-weight-age{
+    width:56px!important;
+    min-width:56px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name{font-size:14px!important}
+  body .page .patient-list>.patient-row>.pet-info>span{font-size:11px!important}
+  body .page .patient-list>.patient-row>.pet-flags{
+    grid-template-columns:minmax(0,1fr) 32px 32px auto!important;
+    gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .patient-edit-button,
+  body .page .patient-list>.patient-row .whiteboard-treatment-button{
+    width:32px!important;
+    min-width:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+  }
+}
+
+
+/* Whiteboard identity row: name, owner, breed, CPR from left to right. */
+body .page .patient-list>.patient-row>.patient-weight-age{
+  align-self:stretch!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:0!important;
+  padding:0!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:7px!important;
+  text-align:left!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:9px!important;
+  row-gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  grid-column:1!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  grid-column:2!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  grid-column:3!important;
+  justify-self:end!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#64758a!important;
+  font:12px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+  grid-column:4!important;
+  justify-self:end!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row>.pet-info>span{
+  text-align:left!important;
+  font-size:12px!important;
+  color:#637286!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row .pet-name-line{
+    grid-template-columns:max-content minmax(0,1fr) max-content!important;
+    column-gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important}
+  body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{grid-column:2!important}
+  body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+    grid-column:1 / 3!important;
+    grid-row:2!important;
+    justify-self:start!important;
+    font-size:11px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+    grid-column:3!important;
+    grid-row:1 / 3!important;
+  }
+}
+
+
+/* Whiteboard identity: keep breed directly beside the pet name. */
+body .page .patient-list>.patient-row .pet-name-line{
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  column-gap:9px!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  grid-column:2!important;
+  justify-self:start!important;
+  margin-left:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  grid-column:3!important;
+  justify-self:end!important;
+  margin-left:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+  grid-column:4!important;
+  justify-self:end!important;
+}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row .pet-name-line{
+    grid-template-columns:max-content minmax(0,1fr) max-content!important;
+    column-gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important;grid-row:1!important}
+  body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+    grid-column:2!important;grid-row:1!important;justify-self:start!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+    grid-column:1 / 3!important;grid-row:2!important;justify-self:start!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+    grid-column:3!important;grid-row:1 / 3!important;
+  }
+}
+
+
+/* Consistent corner radius across all interface boxes and controls. */
+:root{--ui-box-radius:10px}
+body input,
+body textarea,
+body select,
+body button,
+body .panel,
+body .modal,
+body .login-card,
+body .patient-row,
+body .timeline-entry,
+body .sheet-patient,
+body .stats>div,
+body .search-row>div,
+body .bottom-nav,
+body .bottom-nav button,
+body .pet-mark,
+body .primary,
+body .secondary,
+body .record-note,
+body .cpr-picker>div:last-child,
+body .units,
+body .units button,
+body .category-rail button,
+body .entry-status,
+body .entry-main>div small,
+body .entry-actions button,
+body .priority,
+body .cpr,
+body .patient-card-cpr,
+body .whiteboard-status select,
+body .patient-edit-button,
+body .whiteboard-treatment-button,
+body .estimate-box,
+body .brand-button,
+body .top-actions span,
+body .top-hospital,
+body .toast,
+body .bottom-nav,
+body .bottom-nav button,
+body .soap-actions>button,
+body .summary-actions>button,
+body .sheet-actions>button,
+body .actions>button,
+body .overlay .modal,
+body .glass{
+  border-radius:var(--ui-box-radius)!important;
+}
+
+
+/* Patient card identity: equal type size, differentiated text color. */
+body .page .patient-list>.patient-row .pet-name-line .pet-name,
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  font-size:13px!important;
+  line-height:1.2!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{
+  color:#172033!important;
+  font-weight:700!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{
+  color:#8492a5!important;
+  font-weight:600!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  color:#64758a!important;
+  font-weight:400!important;
+}
+
+
+/* DOB control matches the Patient Name input dimensions exactly. */
+body .patient-fields>.dob-field{
+  grid-column:span 1!important;
+  width:100%!important;
+  min-width:0!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:5px!important;
+}
+body .patient-fields>.dob-field>input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:9px 10px!important;
+  font:14px Arial,Helvetica,sans-serif!important;
+}
+
+
+/* Verified final layout: DOB matches the Patient Name control; whiteboard uses a real grid. */
+body .patient-fields>.dob-field>input[type="date"]{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  box-sizing:border-box!important;
+}
+
+/* The whiteboard card is a two-column grid: weight spans both rows. */
+body .page .patient-list>.patient-row[role="button"]{
+  display:grid!important;
+  grid-template-columns:56px minmax(0,1fr)!important;
+  grid-template-areas:"weight identity" "weight footer"!important;
+  align-items:stretch!important;
+  gap:9px 12px!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row>.patient-weight-age{
+  grid-area:weight!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row>.pet-info{
+  grid-area:identity!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row>.pet-flags{
+  grid-area:footer!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px 34px max-content!important;
+  grid-template-areas:"status edit treatments cpr"!important;
+  align-items:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+body .page .patient-list>.patient-row .pet-name-line{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:4px 9px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{grid-column:1!important;grid-row:1!important}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{grid-column:2!important;grid-row:1!important}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  grid-column:3!important;grid-row:1!important;
+  justify-self:end!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .patient-card-cpr{
+  grid-column:4!important;grid-row:1!important;justify-self:end!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name,
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{
+  font-size:13px!important;line-height:1.2!important;
+}
+body .page .patient-list>.patient-row .pet-name-line .pet-name{color:#172033!important;font-weight:700!important}
+body .page .patient-list>.patient-row .pet-name-line .pet-owner-last{color:#8492a5!important;font-weight:600!important}
+body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{color:#64758a!important;font-weight:400!important}
+body .page .patient-list>.patient-row>svg:last-of-type{display:none!important}
+@media(max-width:560px){
+  body .page .patient-list>.patient-row[role="button"]{
+    grid-template-columns:48px minmax(0,1fr)!important;
+    gap:8px 9px!important;
+    padding:11px!important;
+  }
+  body .page .patient-list>.patient-row>.patient-weight-age{width:48px!important}
+  body .page .patient-list>.patient-row>.pet-flags{
+    grid-template-columns:minmax(0,1fr) 32px 32px max-content!important;
+    gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line{
+    grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;
+    column-gap:6px!important;
+  }
+  body .page .patient-list>.patient-row .pet-name-line .pet-name,
+  body .page .patient-list>.patient-row .pet-name-line .pet-owner-last,
+  body .page .patient-list>.patient-row .pet-name-line .whiteboard-breed{font-size:12px!important}
+}
+
+
+/* Final audited overrides: match DOB to the standard patient-name control. */
+body .patient-fields>.dob-field{grid-column:span 1!important;width:100%!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+body .patient-fields>.dob-field>input[type="date"]{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;margin:0!important;padding:9px 10px!important;font:14px Arial,Helvetica,sans-serif!important}
+
+/* Final audited whiteboard card structure: real two-column grid. */
+body .page .patient-list>.patient-row[role="button"]{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"weight identity" "weight footer"!important;align-items:stretch!important;gap:9px 12px!important;min-width:0!important}
+body .page .patient-list>.patient-row[role="button"]>.patient-weight-age{grid-area:weight!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important}
+body .page .patient-list>.patient-row[role="button"]>.pet-info{grid-area:identity!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;width:100%!important}
+body .page .patient-list>.patient-row[role="button"]>.pet-flags{grid-area:footer!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;min-width:0!important;width:100%!important}
+body .page .patient-list>.patient-row[role="button"]>svg:last-of-type{display:none!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line{display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;align-items:center!important;justify-content:stretch!important;gap:4px 9px!important;width:100%!important;min-width:0!important;margin:0!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-name{grid-column:1!important;grid-row:1!important;color:#172033!important;font-weight:700!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-owner-last{grid-column:2!important;grid-row:1!important;color:#8492a5!important;font-weight:600!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .whiteboard-breed{grid-column:3!important;grid-row:1!important;justify-self:end!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#64758a!important;font-weight:400!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .patient-card-cpr{grid-column:4!important;grid-row:1!important;justify-self:end!important;margin:0!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-name,body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-owner-last,body .page .patient-list>.patient-row[role="button"] .pet-name-line .whiteboard-breed{font-size:13px!important;line-height:1.2!important}
+@media(max-width:560px){
+body .page .patient-list>.patient-row[role="button"]{grid-template-columns:48px minmax(0,1fr)!important;gap:8px 9px!important;padding:11px!important}
+body .page .patient-list>.patient-row[role="button"]>.patient-weight-age{width:48px!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line{grid-template-columns:max-content max-content minmax(0,1fr) max-content!important;column-gap:5px!important}
+body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-name,body .page .patient-list>.patient-row[role="button"] .pet-name-line .pet-owner-last,body .page .patient-list>.patient-row[role="button"] .pet-name-line .whiteboard-breed{font-size:12px!important}
+}
