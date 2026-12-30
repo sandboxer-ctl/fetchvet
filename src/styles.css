@@ -4974,3 +4974,40 @@ body .top-hospital{
   border:0!important;
   box-shadow:0 7px 16px #2554d633!important;
 }
+
+
+/* Final sizing audit: use the Estimate's unselected gradient for DEMO HOSPITAL. */
+body .top-appbar .top-hospital{
+  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
+  color:#345f89!important;
+  border:1px solid rgba(75,90,105,.18)!important;
+  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
+}
+
+/* Owner email and phone number controls share the same 37px control box. */
+body .patient-fields>.owner-email-field>input,
+body .patient-fields>.owner-phone-field .phone-line>input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  margin:0!important;
+  padding:9px 10px!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(75,90,105,.18)!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,.62)!important;
+  color:#171b20!important;
+  font:10px Arial,Helvetica,sans-serif!important;
+}
+
+/* Native DOB and Estimate controls must remain exactly the same height. */
+body .fields.patient-fields>.dob-field>input[type="date"],
+body .fields.patient-fields>.estimate-field>.estimate-box{
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  box-sizing:border-box!important;
+}
