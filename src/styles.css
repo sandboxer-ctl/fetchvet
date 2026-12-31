@@ -5748,5 +5748,5 @@ html body .page .panel.glass .fields{
 
 
 /* New Patient label matches the top-right date/time typography; active state is light blue. */
-body .bottom-icon-nav>button:first-child>span{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;letter-spacing:.02em!important;}
-body .bottom-icon-nav>button:first-child.active>span{color:#9bc8f2!important;}
+ .app-shell .bottom-icon-nav>button:first-child>span{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;letter-spacing:.02em!important;}
+.app-shell .bottom-icon-nav>button:first-child.active>span{color:#9bc8f2!important;}
