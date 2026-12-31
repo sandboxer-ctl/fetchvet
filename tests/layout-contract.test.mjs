@@ -78,7 +78,7 @@ test("SOAP through Notes stay disabled until a Whiteboard patient is selected", 
 });
 
 test("page panels and form controls share consistent spacing tokens", () => {
-  assert.match(css, /html body \.page \.panel\.glass\{\s*padding:18px!important/);
+  assert.match(css, /html body \.page \.panel\.glass\{[^}]*padding:18px!important/);
   assert.match(css, /html body \.page \.panel\.glass \.fields\{[\s\S]*?gap:12px!important/);
   assert.match(css, /html body \.page \.panel\.glass :is\(input[^}]*padding:11px 12px!important/);
   assert.match(css, /@media\(max-width:560px\)\{\s*html body \.page \.panel\.glass\{\s*padding:14px!important/);
