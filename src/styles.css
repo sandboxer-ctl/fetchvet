@@ -5552,3 +5552,28 @@ body .top-appbar .top-user>.top-clock{font:700 14px/18px Arial,Helvetica,sans-se
 /* Give the signalment its own breathing room beneath the patient name. */
 body .patient-row.sheet-patient-card>.pet-info{gap:7px!important}body .patient-row.sheet-patient-card .patient-signalment{display:flex!important;align-items:center!important;gap:5px!important;min-height:19px!important;margin-top:2px!important;line-height:18px!important}body .patient-row.sheet-patient-card .patient-signalment-details{line-height:18px!important}
 body .notes-page>.unified-dictate{width:100%!important;margin:0!important}body .notes-page>.unified-dictate>button,body .discharge>.unified-dictate>button{width:100%!important;min-height:40px!important;justify-content:center!important}
+
+
+/* Final chrome, card, button and compact unit-toggle alignment. */
+body .top-appbar .top-user>.top-date,body .top-appbar .top-user>.top-clock{font:700 10px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;font-variant-numeric:tabular-nums!important;letter-spacing:.035em!important}
+body .bottom-icon-nav button:not(.always-back) span{font:700 10px/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:.025em!important}
+body .clinical-patient-sticky{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;margin:0 0 10px!important;border:0!important;outline:0!important;box-shadow:none!important}
+body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
+body .patient-row.sheet-patient-card,body .page .patient-list>.patient-row{border:1px solid rgba(157,174,190,.34)!important;outline:0!important;box-shadow:none!important;filter:none!important}
+body .patient-row.sheet-patient-card::before,body .patient-row.sheet-patient-card::after,body .page .patient-list>.patient-row::before,body .page .patient-list>.patient-row::after{content:none!important;display:none!important}
+body .page button:not(.icon-button):not(.matrix-due-count):not(.matrix-scheduled):not(.units button):not(.bottom-icon-nav button){box-sizing:border-box!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#83adf8,#5f8fe9)!important;color:#fff!important;box-shadow:0 7px 16px #2554d633!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;min-height:38px!important;padding:9px 13px!important}
+body .page .add-treatment-button{display:flex!important;width:100%!important;min-width:100%!important;min-height:42px!important;justify-content:center!important}
+body .page .units{position:absolute!important;top:30px!important;right:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:auto!important;min-width:0!important;height:22px!important;padding:2px!important;margin:0!important;border:1px solid rgba(133,164,198,.25)!important;border-radius:7px!important;background:#edf2f8!important;box-sizing:border-box!important}
+body .page .units button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:25px!important;height:18px!important;min-height:18px!important;margin:0!important;padding:1px 5px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#71809d!important;box-shadow:none!important;font:700 9px/1 Arial,Helvetica,sans-serif!important}
+body .page .units button.on{background:#fff!important;color:#2858a0!important;box-shadow:0 1px 3px rgba(37,61,122,.12)!important}
+body .treatment-status-menu .treatment-status-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;margin-top:12px!important}
+body .treatment-status-menu .treatment-status-actions>button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:44px!important;text-align:left!important;padding:10px 14px!important}
+body .treatment-status-menu .treatment-status-actions>button svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+body .treatment-status-menu label{display:grid!important;gap:6px!important;font:700 12px Arial,Helvetica,sans-serif!important;color:#36536f!important}
+body .treatment-status-menu textarea{width:100%!important;min-height:84px!important;box-sizing:border-box!important}
+body .treatment-matrix-row.hourly-order .matrix-time-cell.scheduled{background:#e5f3e9!important}
+body .treatment-matrix-row.hourly-order .matrix-time-cell.due{background:#fff4c9!important}
+body .treatment-matrix-row.hourly-order .matrix-time-cell.overdue{background:#f7d8d8!important}
+body .treatment-matrix-row .matrix-time-cell.scheduled{background:#e5f3e9!important}
+body .treatment-matrix-row .matrix-time-cell.due{background:#fff4c9!important}
+body .treatment-matrix-row .matrix-time-cell.overdue{background:#f7d8d8!important}
