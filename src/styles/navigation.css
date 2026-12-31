@@ -41,3 +41,14 @@
   stroke:#8196b1!important;
   stroke-width:1.8!important;
 }
+
+/* SOAP stays visibly unavailable until a patient is selected on the whiteboard. */
+#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled,
+#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled > span,
+#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled > svg.lucide.bottom-nav-glyph{
+  color:#c7d0dc!important;
+  stroke:#c7d0dc!important;
+}
+#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled{
+  cursor:not-allowed!important;
+}
