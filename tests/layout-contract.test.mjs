@@ -46,3 +46,18 @@ test("footer glyphs override the global 14px Lucide rule and footer labels match
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
   assert.doesNotMatch(css, /html body nav\.bottom-icon-nav/);
 });
+
+
+test("selected-patient cards share Whiteboard width and treatment-sheet inset", () => {
+  assert.match(css, /html body \.page\.narrow\{\s*max-width:1050px!important;/);
+  assert.match(css, /html body \.page\.narrow > \.panel\{\s*width:100%!important;\s*max-width:850px!important;/);
+  assert.match(css, /html body \.sheet-mode \.treatment-list-page > \.sheet-sticky\{[\s\S]*?max-width:1050px!important;[\s\S]*?padding-left:clamp\(18px,4vw,50px\)!important;/);
+  assert.match(card, /"patient-row glass sheet-patient-card"\+\(whiteboard\?" whiteboard-card-parity":""\)/);
+  assert.match(app, /const renderClinicalPatientCard=\(p:Patient,sticky=true\)=>\{const card=<PatientCard[^;]+variant="whiteboard"/);
+});
+
+test("bottom navigation labels match the treatment sheet ORDER / FREQUENCY heading", () => {
+  assert.match(navigationCss, /font:800 9px Arial,sans-serif!important/);
+  assert.match(navigationCss, /letter-spacing:\.09em!important/);
+  assert.match(css, /\.treatment-matrix-head \.treatment-order-label\{[^}]*font:800 9px Arial,sans-serif;letter-spacing:\.09em/);
+});
