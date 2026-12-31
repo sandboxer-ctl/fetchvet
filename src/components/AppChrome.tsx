@@ -1,5 +1,5 @@
 import React from "react";
-import {Archive,ClipboardList,ClipboardPenLine,ClipboardPlus,FileText,LayoutDashboard,LogOut,PawPrint,Stethoscope,UserRound} from "lucide-react";
+import {Archive,ClipboardPenLine,ClipboardPlus,FileText,LayoutDashboard,LogOut,PawPrint,UserRound} from "lucide-react";
 import type {Page} from "../domain/cageside";
 
 export function Brand({small=false}:{small?:boolean}) {
@@ -15,7 +15,6 @@ type BottomNavigationProps = {
   hasSelectedPatient:boolean;
   onWhiteboard:()=>void;
   onNewPatient:()=>void;
-  onPhysicalExam:()=>void;
   onSoap:()=>void;
   onOrders:()=>void;
   onTreatments:()=>void;
@@ -26,11 +25,10 @@ type BottomNavigationProps = {
 };
 
 export function BottomNavigation(props:BottomNavigationProps) {
-  const {page,hasSelectedPatient,onWhiteboard,onNewPatient,onPhysicalExam,onSoap,onOrders,onTreatments,onVisitSummary,onArchive,onSettings,onSignOut}=props;
+  const {page,hasSelectedPatient,onWhiteboard,onNewPatient,onSoap,onOrders,onTreatments,onVisitSummary,onArchive,onSettings,onSignOut}=props;
   return <nav className="bottom-icon-nav" aria-label="Main navigation">
     <button className={page==="patient"?"active":""} aria-label="CREATE PATIENT" title="CREATE PATIENT" onClick={onNewPatient}><PawPrint size={21}/><span>NEW PATIENT</span></button>
     <button className={page==="whiteboard"?"active":""} aria-label="whiteboard" title="whiteboard" onClick={onWhiteboard}><LayoutDashboard size={21}/><span>WHITEBOARD</span></button>
-    <button className={page==="exam"?"active":""} aria-label="physical exam" title="physical exam" disabled={!hasSelectedPatient} onClick={onPhysicalExam}><Stethoscope size={21}/><span>PHYSICAL EXAM</span></button>
     <button className={page==="soap"?"active":""} aria-label="SOAP" title="SOAP" disabled={!hasSelectedPatient} onClick={onSoap}><ClipboardPenLine size={21}/><span>SOAP</span></button>
     <button className={page==="create"?"active":""} aria-label="dvm orders" title="dvm orders" disabled={!hasSelectedPatient} onClick={onOrders}><ClipboardPlus size={21}/><span>DVM ORDERS</span></button>
     <button className={page==="sheet"?"active":""} aria-label="TREATMENTS" title="TREATMENTS" disabled={!hasSelectedPatient} onClick={onTreatments}><Stethoscope size={21}/><span>TREATMENTS</span></button>
