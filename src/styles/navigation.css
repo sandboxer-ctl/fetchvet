@@ -42,6 +42,19 @@
   stroke-width:1.8!important;
 }
 
+/* Other patient-dependent destinations remain disabled functionally, but keep the normal footer appearance. */
+#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]){
+  opacity:1!important;
+  color:#8196b1!important;
+}
+#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]) > span{
+  color:#8196b1!important;
+}
+#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]) > svg.lucide.bottom-nav-glyph{
+  color:#8196b1!important;
+  stroke:#8196b1!important;
+}
+
 /* SOAP stays visibly unavailable until a patient is selected on the whiteboard. */
 #root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled,
 #root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled > span,
