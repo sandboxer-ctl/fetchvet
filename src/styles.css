@@ -5207,6 +5207,9 @@ body .exam-popup-page .patient-form-panel>.page-close-row .close-control{
 
 /* Compact patient identity card pinned above patient-specific clinical pages. */
 body .patient-record-header{
+  position:sticky!important;
+  top:8px!important;
+  z-index:25!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
