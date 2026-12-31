@@ -39,4 +39,5 @@ test("footer glyphs override the global 14px Lucide rule without changing labels
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
   assert.match(navigationCss, /font:700 12px\/1\.2 Arial,Helvetica,sans-serif!important/);
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
+  assert.doesNotMatch(css, /html body nav\.bottom-icon-nav/);
 });
