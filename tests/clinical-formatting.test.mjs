@@ -6,7 +6,8 @@ import {
   formatPhone,
   hourFromTime,
   scheduledTime,
-  roundClockTimes
+  roundClockTimes,
+  isValidTreatmentFrequency
 } from "../src/services/clinicalFormatting.js";
 
 test("formats US owner phone numbers without inventing missing digits", () => {
@@ -59,4 +60,10 @@ test("rounds documented times at minute 30 and removes minute precision", () => 
   assert.equal(roundClockTimes("Recheck CBC @ 8:30am"), "Recheck CBC @ 9am");
   assert.equal(roundClockTimes("Start: 09:20"), "Start: 09:00");
   assert.equal(roundClockTimes("Start: 09:30"), "Start: 10:00");
+});
+
+
+test("accepts only whole-number q-hour and q-minute treatment frequencies", () => {
+  for (const value of ["Once", "q1hr", "q12hr", "q30min", "q120min"]) assert.equal(isValidTreatmentFrequency(value), true);
+  for (const value of ["q1.5hr", "q0hr", "q30.5min", "q3h", "q3", "every 3 hours", "q-2min"]) assert.equal(isValidTreatmentFrequency(value), false);
 });
