@@ -39,8 +39,8 @@ test("footer glyphs override the global 14px Lucide rule and footer labels match
   assert.match(css, /#root svg\.lucide\{width:14px!important/);
   assert.match(main, /import "\.\/styles\/navigation\.css";/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > svg\.lucide\.bottom-nav-glyph/);
-  assert.match(navigationCss, /width:28px!important/);
-  assert.match(navigationCss, /height:28px!important/);
+  assert.match(navigationCss, /width:26px!important/);
+  assert.match(navigationCss, /height:26px!important/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
   assert.match(navigationCss, /font:800 9px Arial,sans-serif!important/);
   assert.match(navigationCss, /color:#8196b1!important/);
