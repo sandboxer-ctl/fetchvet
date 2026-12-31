@@ -5612,3 +5612,6 @@ body .app-shell :is(h1,h2,h3,h4,label,.eyebrow,.hint,.saved-document summary){fo
 body .app-shell :is(p,span,small,li,td,th){font-weight:400!important;}
 body .app-shell svg{width:13px;height:13px;stroke-width:1.55!important;}
 body .app-shell button svg{width:13px!important;height:13px!important;stroke-width:1.55!important;}
+
+/* Weight stays on the patient-name line with its existing typography; only its position changes. */
+body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 0 auto!important;margin:0 0 0 6px!important;padding:0!important;text-align:left!important;align-self:baseline!important}
