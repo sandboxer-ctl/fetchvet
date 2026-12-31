@@ -34,7 +34,7 @@ export function BottomNavigation(props:BottomNavigationProps) {
     <button className={page==="create"?"active":""} aria-label="dvm orders" title="dvm orders" disabled={!hasSelectedPatient} onClick={onOrders}><ClipboardPlus size={40} className="bottom-nav-glyph"/><span>DVM ORDERS</span></button>
     <button className={page==="sheet"?"active":""} aria-label="TREATMENTS" title="TREATMENTS" disabled={!hasSelectedPatient} onClick={onTreatments}><Stethoscope size={40} className="bottom-nav-glyph"/><span>TREATMENTS</span></button>
     <button className={page==="discharge"?"active":""} aria-label="visit summary" title="visit summary" disabled={!hasSelectedPatient} onClick={onVisitSummary}><FileText size={40} className="bottom-nav-glyph"/><span>VISIT SUMMARY</span></button>
-    <button className={page==="notes"?"active":""} aria-label="notes" title="notes" onClick={onNotes}><NotebookText size={40} className="bottom-nav-glyph"/><span>NOTES</span></button>
+    <button className={page==="notes"?"active":""} aria-label="notes" title="notes" disabled={!hasSelectedPatient} onClick={onNotes}><NotebookText size={40} className="bottom-nav-glyph"/><span>NOTES</span></button>
     <button className={page==="archive"?"active":""} aria-label="archive" title="archive" onClick={onArchive}><Archive size={40} className="bottom-nav-glyph"/><span>ARCHIVE</span></button>
     <button type="button" className={page==="settings"?"active":""} aria-label="SETTINGS" title="SETTINGS" onClick={onSettings}><UserRound size={40} className="bottom-nav-glyph"/><span>SETTINGS</span></button>
     <button aria-label="SIGN OUT" title="SIGN OUT" onClick={onSignOut}><LogOut size={40} className="bottom-nav-glyph"/><span>SIGN OUT</span></button>
