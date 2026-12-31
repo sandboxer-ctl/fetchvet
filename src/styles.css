@@ -5555,8 +5555,8 @@ body .notes-page>.unified-dictate{width:100%!important;margin:0!important}body .
 
 
 /* Final chrome, card, button and compact unit-toggle alignment. */
-body .top-appbar .top-user>.top-date,body .top-appbar .top-user>.top-clock{font:700 10px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;font-variant-numeric:tabular-nums!important;letter-spacing:.035em!important}
-body .bottom-icon-nav button:not(.always-back) span{font:700 10px/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:.025em!important}
+body .top-appbar .top-user>.top-date,body .top-appbar .top-user>.top-clock{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;font-variant-numeric:tabular-nums!important;letter-spacing:.02em!important}
+body .bottom-icon-nav button:not(.always-back) span{font:700 13.5px/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:.015em!important}
 body .clinical-patient-sticky{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;margin:0 0 10px!important;border:0!important;outline:0!important;box-shadow:none!important}
 body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
 body .patient-row.sheet-patient-card,body .page .patient-list>.patient-row{border:1px solid rgba(157,174,190,.34)!important;outline:0!important;box-shadow:none!important;filter:none!important}
