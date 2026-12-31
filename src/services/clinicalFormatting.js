@@ -106,7 +106,7 @@ export function roundClockTimes(value) {
     let rounded = hour + (minute >= 30 ? 1 : 0);
     if (suffix.trim()) {
       if (rounded > 12) rounded = 1;
-      return String(rounded) + ":00" + suffix;
+      return String(rounded) + suffix;
     }
     return String(rounded % 24).padStart(2, "0") + ":00";
   });
