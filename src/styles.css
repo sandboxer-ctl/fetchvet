@@ -5693,6 +5693,8 @@ html body .patient-row.sheet-patient-card.whiteboard-card-parity .sheet-add-trea
   margin:0!important;
 }
 @media(max-width:560px){
+  html body .page .panel.glass{padding:14px!important}
+  html body .page .panel.glass .fields{column-gap:10px!important;row-gap:12px!important}
   html body .patient-row.sheet-patient-card.whiteboard-card-parity{
     flex-wrap:wrap!important;
     gap:8px!important;
@@ -5719,6 +5721,8 @@ html body .page .panel.glass{
   border-radius:18px!important;
   box-shadow:0 4px 16px rgba(43,66,91,.045)!important;
   outline:0!important;
+  padding:18px!important;
+  box-sizing:border-box!important;
 }
 html body .page .panel.glass::before,
 html body .page .panel.glass::after{
@@ -5741,10 +5745,31 @@ html body .page .panel.glass>.page-close-row{
   margin:0 0 12px!important;
   padding:0!important;
 }
-html body .page .panel.glass .fields{
-  row-gap:10px!important;
-  column-gap:12px!important;
+html body .page .panel.glass label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:7px!important;
+  margin:0 0 12px!important;
+  min-width:0!important;
 }
+html body .page .panel.glass label:last-child{margin-bottom:0!important}
+html body .page .panel.glass .fields{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  row-gap:12px!important;
+  column-gap:12px!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body .page .panel.glass .fields>label{margin:0!important;min-width:0!important}
+html body .page .panel.glass :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea){
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  min-height:40px!important;margin:0!important;padding:11px 12px!important;border-radius:10px!important;line-height:1.35!important;
+}
+html body .page .panel.glass textarea{min-height:84px!important;padding:11px 12px!important;resize:vertical}
+html body .page .panel.glass .create-section{padding:14px 0!important;margin:0!important}
+html body .page .panel.glass .page-close-row{margin:0 0 12px!important}
 
 
 
@@ -5771,71 +5796,5 @@ html body .sheet-mode .treatment-list-page > .sheet-sticky{
   html body .sheet-mode .treatment-list-page > .sheet-sticky{
     padding-left:9px!important;
     padding-right:9px!important;
-  }
-}
-
-
-/* Consistent form spacing: one panel gutter, one field gap, one control inset. */
-html body .page .panel.glass{
-  padding:18px!important;
-  box-sizing:border-box!important;
-}
-html body .page .panel.glass label{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  align-content:start!important;
-  gap:7px!important;
-  margin:0 0 12px!important;
-  min-width:0!important;
-}
-html body .page .panel.glass label:last-child{
-  margin-bottom:0!important;
-}
-html body .page .panel.glass .fields{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:12px!important;
-  margin:0!important;
-  padding:0!important;
-}
-html body .page .panel.glass .fields>label{
-  margin:0!important;
-  min-width:0!important;
-}
-html body .page .panel.glass :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea){
-  display:block!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  min-height:40px!important;
-  margin:0!important;
-  padding:11px 12px!important;
-  border-radius:10px!important;
-  line-height:1.35!important;
-}
-html body .page .panel.glass textarea{
-  min-height:84px!important;
-  padding:11px 12px!important;
-  resize:vertical;
-}
-html body .page .panel.glass .create-section{
-  padding:14px 0!important;
-  margin:0!important;
-}
-html body .page .panel.glass .create-section .fields{
-  row-gap:12px!important;
-  column-gap:12px!important;
-}
-html body .page .panel.glass .page-close-row{
-  margin:0 0 12px!important;
-}
-@media(max-width:560px){
-  html body .page .panel.glass{
-    padding:14px!important;
-  }
-  html body .page .panel.glass .fields{
-    column-gap:10px!important;
-    row-gap:12px!important;
   }
 }
