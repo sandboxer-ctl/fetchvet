@@ -34,15 +34,16 @@ test("visit summary has no dictation control", () => {
   assert.doesNotMatch(summary, /unified-dictate/);
 });
 
-test("footer glyphs override the global 14px Lucide rule and footer labels match header clock weight", () => {
+test("footer glyphs override the global 14px Lucide rule and footer labels match treatment sheet ORDER / FREQUENCY typography", () => {
   assert.match(css, /#root svg\.lucide\{width:14px!important/);
   assert.match(main, /import "\.\/styles\/navigation\.css";/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > svg\.lucide\.bottom-nav-glyph/);
   assert.match(navigationCss, /width:28px!important/);
   assert.match(navigationCss, /height:28px!important/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
-  assert.match(navigationCss, /font:600 12px\/1\.35 Arial,Helvetica,sans-serif!important/);
+  assert.match(navigationCss, /font:800 9px Arial,sans-serif!important/);
   assert.match(navigationCss, /color:#8196b1!important/);
+  assert.match(navigationCss, /letter-spacing:\.09em!important/);
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
   assert.doesNotMatch(css, /html body nav\.bottom-icon-nav/);
 });
