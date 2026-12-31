@@ -8,3 +8,8 @@ export function scheduledTime(hour: string, period: "AM" | "PM"): string;
 
 /** Visible 24-hour timeline offsets for a one-time or q# recurring order. */
 export function scheduledOccurrences(time: string, frequency?: string, timelineStartHour?: number): number[];
+
+/** Rounds clock labels at minute 30 for hour-only clinical documentation. */
+export function roundClockTime(value: string): string;
+/** Rounds embedded 12-hour and 24-hour clock labels to the nearest hour. */
+export function roundClockTimes(value: string): string;
