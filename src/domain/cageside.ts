@@ -1,5 +1,5 @@
 /** Shared domain types, demo fixtures, and pure formatting helpers. */
-export type Page="whiteboard"|"patient"|"create"|"exam"|"sheet"|"soap"|"scribe"|"discharge"|"settings"|"archive";
+export type Page="whiteboard"|"patient"|"create"|"sheet"|"soap"|"scribe"|"discharge"|"settings"|"archive";
 export type FlowStatus="Ready for triage"|"Outpatient"|"ICU"|"Ready to admit"|"Ready for discharge"|"Discharged"|"Medical boarding"|"Other";
 export type Cat="All"|"Vitals"|"Monitoring"|"Fluids"|"Diagnostics"|"Medications"|"Treatments"|"Appetite"|"Elimination"|"Misc";
 export type Status="Scheduled"|"Due"|"Completed"|"Overdue"|"Held"|"Not completed"|"Discontinued"|"Skipped";
