@@ -117,17 +117,3 @@ export function scheduledOccurrences(time, frequency = "Once", timelineStartHour
 }
 
 /** Normalizes embedded clinical clock times to hour-only documentation. */
-export function roundClockTimes(value) {
-  if (typeof value !== "string") return value;
-  return value.replace(/\b(\d{1,2}):(\d{2})(\s*(?:AM|PM))?\b/gi, (whole, hourText, minuteText, suffix = "") => {
-    const hour = Number(hourText);
-    const minute = Number(minuteText);
-    if (minute < 0 || minute > 59 || hour < 0 || hour > (suffix.trim() ? 12 : 23)) return whole;
-    let rounded = hour + (minute >= 30 ? 1 : 0);
-    if (suffix.trim()) {
-      if (rounded > 12) rounded = 1;
-      return String(rounded) + suffix;
-    }
-    return String(rounded % 24).padStart(2, "0") + ":00";
-  });
-}
