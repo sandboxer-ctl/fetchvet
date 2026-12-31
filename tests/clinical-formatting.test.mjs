@@ -63,7 +63,7 @@ test("rounds documented times at minute 30 and removes minute precision", () => 
 });
 
 
-test("accepts only whole-number q-hour and q-minute treatment frequencies", () => {
-  for (const value of ["Once", "q1hr", "q12hr", "q30min", "q120min"]) assert.equal(isValidTreatmentFrequency(value), true);
-  for (const value of ["q1.5hr", "q0hr", "q30.5min", "q3h", "q3", "every 3 hours", "q-2min"]) assert.equal(isValidTreatmentFrequency(value), false);
+test("accepts only whole-hour treatment frequencies", () => {
+  for (const value of ["Once", "q1hr", "q3hr", "q12hr", "q3h", "q24hours"]) assert.equal(isValidTreatmentFrequency(value), true);
+  for (const value of ["q15min", "q30min", "q120min", "q1.5hr", "q0hr", "q3", "every 3 hours", "q-2hr"]) assert.equal(isValidTreatmentFrequency(value), false);
 });
