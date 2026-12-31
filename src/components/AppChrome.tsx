@@ -1,5 +1,5 @@
 import React from "react";
-import {Archive,ClipboardPenLine,ClipboardPlus,FileText,LayoutDashboard,LogOut,PawPrint,UserRound} from "lucide-react";
+import {Archive,ClipboardPenLine,ClipboardPlus,FileText,LayoutDashboard,LogOut,PawPrint,Stethoscope,UserRound} from "lucide-react";
 import type {Page} from "../domain/cageside";
 
 export function Brand({small=false}:{small?:boolean}) {
