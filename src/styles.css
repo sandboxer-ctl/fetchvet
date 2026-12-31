@@ -5664,3 +5664,26 @@ body .treatment-matrix-row .matrix-time-cell .matrix-completed-button{display:fl
 body .treatment-matrix-row .matrix-time-cell .matrix-scheduled:focus-visible,
 body .treatment-matrix-row .matrix-time-cell .matrix-due-count:focus-visible,
 body .treatment-matrix-row .matrix-time-cell .matrix-completed-button:focus-visible{outline:2px solid #477fb7!important;outline-offset:-2px!important}
+
+
+/* Bottom navigation icon hard override: outrank legacy global SVG rules. */
+html body nav.bottom-icon-nav > button > svg.bottom-nav-glyph{
+  display:block!important;
+  box-sizing:content-box!important;
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  max-width:48px!important;
+  max-height:48px!important;
+  flex:0 0 48px!important;
+  stroke-width:1.9!important;
+}
+html body nav.bottom-icon-nav > button:not(.always-back){
+  height:84px!important;
+  min-height:84px!important;
+  gap:4px!important;
+}
+html body nav.bottom-icon-nav{
+  height:calc(96px + env(safe-area-inset-bottom))!important;
+}
