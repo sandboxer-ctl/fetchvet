@@ -4979,3 +4979,8 @@ body .login-card .actions>button:not(.icon-button){
   min-width:0!important;
   margin:0!important;
 }
+
+/* Icon glyph parity: every close X, AI star, and add plus uses the same 14px visual size. */
+body svg.lucide-x,
+body svg.lucide-sparkles,
+body svg.lucide-plus{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;flex:0 0 14px!important;}
