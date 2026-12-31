@@ -6,6 +6,7 @@ type PatientCardProps = {
   patient:Patient;
   variant:"whiteboard"|"sheet";
   ageLabel:string;
+  overdueCount?:number;
   onOpen:()=>void;
   onStatusChange:(status:FlowStatus)=>void;
   onOtherStatusChange:(value:string)=>void;
@@ -15,14 +16,14 @@ type PatientCardProps = {
   onAddTreatment?:()=>void;
 };
 
-export function PatientCard({patient,variant,ageLabel,onOpen,onStatusChange,onOtherStatusChange,onEdit,onScribe,onArchive,onAddTreatment}:PatientCardProps) {
+export function PatientCard({patient,variant,ageLabel,overdueCount=0,onOpen,onStatusChange,onOtherStatusChange,onEdit,onScribe,onArchive,onAddTreatment}:PatientCardProps) {
   const whiteboard=variant==="whiteboard";
   const openOnCard=whiteboard?onOpen:undefined;
   const openOnIdentity=whiteboard?undefined:onOpen;
   const handleKeyDown=(event:React.KeyboardEvent)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onOpen()}};
   return <div className={"patient-row glass sheet-patient-card"+(whiteboard?" whiteboard-card-parity":"")} role={whiteboard?"button":undefined} tabIndex={whiteboard?0:undefined} onClick={openOnCard} onKeyDown={whiteboard?handleKeyDown:undefined}>
     <span className="pet-info" role={whiteboard?undefined:"button"} tabIndex={whiteboard?undefined:0} aria-label={whiteboard?undefined:"Open full patient record for "+patient.name} onClick={openOnIdentity} onKeyDown={whiteboard?undefined:handleKeyDown}>
-      <b className="pet-name-line"><span className="pet-name">{patient.name}</span><small className="pet-owner-last">{patient.ownerLast||"Owner not entered"}</small><span className="pet-name patient-weight-name">{patient.weight?patient.weight+" "+patient.weightUnit:"—"}</span></b>
+      <b className="pet-name-line"><span className="pet-name">{patient.name}</span>{overdueCount>0&&<small className="patient-overdue-count">Overdue {overdueCount}</small>}<small className="pet-owner-last">{patient.ownerLast||"Owner not entered"}</small><span className="pet-name patient-weight-name">{patient.weight?patient.weight+" "+patient.weightUnit:"—"}</span></b>
       <span className="patient-signalment"><small className="pet-age">{ageLabel||"Age unknown"}</small><span className="patient-signalment-details"> · {patient.sex||"Sex not entered"} · {patient.breedOther||patient.breed||"Breed not entered"}</span><i className={"cpr patient-card-cpr "+(patient.cpr==="DNR"?"dnr":patient.cpr==="CPR"?"yes":"unset")}>{patient.cpr==="Not established"?"CPR?":patient.cpr}</i></span>
     </span>
     <span className="pet-flags">
