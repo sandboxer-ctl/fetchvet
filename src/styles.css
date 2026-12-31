@@ -5561,7 +5561,7 @@ body .clinical-patient-sticky{background:transparent!important;-webkit-backdrop-
 body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
 body .patient-row.sheet-patient-card,body .page .patient-list>.patient-row{border:1px solid rgba(157,174,190,.34)!important;outline:0!important;box-shadow:none!important;filter:none!important}
 body .patient-row.sheet-patient-card::before,body .patient-row.sheet-patient-card::after,body .page .patient-list>.patient-row::before,body .page .patient-list>.patient-row::after{content:none!important;display:none!important}
-body .app-shell button:not(.icon-button):not(.matrix-due-count):not(.matrix-scheduled):not(.units button):not(.bottom-icon-nav button):not(.account-button){box-sizing:border-box!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#83adf8,#5f8fe9)!important;color:#fff!important;box-shadow:0 7px 16px #2554d633!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;min-height:38px!important;padding:9px 13px!important}
+body .page button:not(.icon-button):not(.matrix-due-count):not(.matrix-scheduled):not(.units button):not(.bottom-icon-nav button){box-sizing:border-box!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#83adf8,#5f8fe9)!important;color:#fff!important;box-shadow:0 7px 16px #2554d633!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;min-height:38px!important;padding:9px 13px!important}
 body .page .add-treatment-button{display:flex!important;width:100%!important;min-width:100%!important;min-height:42px!important;justify-content:center!important}
 body .page .units{position:absolute!important;top:30px!important;right:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:auto!important;min-width:0!important;height:22px!important;padding:2px!important;margin:0!important;border:1px solid rgba(133,164,198,.25)!important;border-radius:7px!important;background:#edf2f8!important;box-sizing:border-box!important}
 body .page .units button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:25px!important;height:18px!important;min-height:18px!important;margin:0!important;padding:1px 5px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#71809d!important;box-shadow:none!important;font:700 9px/1 Arial,Helvetica,sans-serif!important}
@@ -5589,7 +5589,6 @@ body .clinical-patient-sticky>.patient-row{pointer-events:auto!important}
 body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
 body .sheet-mode .clinical-patient-sticky{position:static!important;transform:none!important;width:100%!important;pointer-events:auto!important}
 body .sheet-mode .clinical-patient-sticky>.patient-row{pointer-events:auto!important}
-body .patient-row.sheet-patient-card{background:rgba(255,255,255,.97)!important}
 body .patient-row.sheet-patient-card .patient-signalment{display:flex!important;align-items:center!important;min-width:0!important}
 body .patient-row.sheet-patient-card .patient-signalment-details{flex:0 1 auto!important;min-width:0!important}
 body .patient-row.sheet-patient-card .patient-weight-name{flex:0 0 auto!important;margin-left:6px!important;white-space:nowrap!important;text-align:left!important}
@@ -5601,6 +5600,15 @@ body .discharge>label>select{width:100%!important;order:2!important}
 body .discharge>label{font-weight:700!important}
 
 /* Keep the fixed patient card below the app bar and reserve its space in the page flow. */
-body .page .panel.glass:has(>.clinical-patient-sticky){padding-top:118px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body .page .panel.glass:has(>.clinical-patient-sticky){padding-top:118px!important}
 body .clinical-patient-sticky{top:calc(58px + env(safe-area-inset-top) + 34px)!important}
 body .sheet-mode .page .panel.glass:has(>.clinical-patient-sticky){padding-top:initial!important}
+
+
+/* Refined, lighter typography and icon scale. Preserve all existing gradients and surfaces. */
+body .app-shell{ -webkit-font-smoothing:antialiased!important; }
+body .app-shell button{font-size:11px!important;font-weight:500!important;}
+body .app-shell :is(h1,h2,h3,h4,label,.eyebrow,.hint,.saved-document summary){font-weight:500!important;}
+body .app-shell :is(p,span,small,li,td,th){font-weight:400!important;}
+body .app-shell svg{width:13px;height:13px;stroke-width:1.55!important;}
+body .app-shell button svg{width:13px!important;height:13px!important;stroke-width:1.55!important;}
