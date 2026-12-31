@@ -3,7 +3,6 @@ import {Brand,TopAppBar,BottomNavigation} from "./components/AppChrome";
 import {PatientDetailModal} from "./components/PatientDetailModal";
 import {LoginScreen} from "./components/LoginScreen";
 import {PatientCard} from "./components/PatientCard";
-import {PatientRecordHeader} from "./components/PatientRecordHeader";
 import {TreatmentEntryModal} from "./components/TreatmentEntryModal";
 import {type Page,type FlowStatus,type Cat,type Status,type Administration,type Entry,type SoapRecord,type PhysicalExamRecord,type Patient,safeGetLocalStorage,safeSetLocalStorage,now,physicalExamDateTime,hour12Now,periodNow,hourlyTimeNow,breedOptions,colorOptions,frequencyOptions,entryOptions,id,makeDemoEntries,seed,demoPatients,cats,treatmentSections,statusClass} from "./domain/cageside";
 import {ageFromDob,convertWeightValue,formatPhone,hourFromTime,scheduledTime,scheduledOccurrences} from "./services/clinicalFormatting.js";
