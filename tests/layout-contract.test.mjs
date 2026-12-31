@@ -6,6 +6,7 @@ const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 const navigationCss = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
 const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
 const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+const card = readFileSync(new URL("../src/components/PatientCard.tsx", import.meta.url), "utf8");
 
 test("page buttons keep component-owned visual variants", () => {
   assert.match(css, /\.primary\s*\{/);
