@@ -18,6 +18,11 @@ test("patient cards scroll with the page above the panel border", () => {
   assert.match(css, /body \.sheet-mode \.sheet-sticky\{position:static!important/);
 });
 
+test("whiteboard patient cards do not show overdue counts", () => {
+  const whiteboard = app.slice(app.indexOf("{visible.map(p=>"), app.indexOf("{page!==\"whiteboard\""));
+  assert.doesNotMatch(whiteboard, /overdueCount=\{getOverdueCount\(p\)\}/);
+});
+
 test("visit summary has no dictation control", () => {
   const summary = app.slice(app.indexOf('page==="discharge"'), app.indexOf('page==="notes"'));
   assert.doesNotMatch(summary, /unified-dictate/);
