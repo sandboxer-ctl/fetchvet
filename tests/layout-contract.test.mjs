@@ -34,14 +34,14 @@ test("visit summary has no dictation control", () => {
   assert.doesNotMatch(summary, /unified-dictate/);
 });
 
-test("footer glyphs override the global 14px Lucide rule without changing labels", () => {
+test("footer glyphs override the global 14px Lucide rule and footer labels match header clock weight", () => {
   assert.match(css, /#root svg\.lucide\{width:14px!important/);
   assert.match(main, /import "\.\/styles\/navigation\.css";/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > svg\.lucide\.bottom-nav-glyph/);
   assert.match(navigationCss, /width:18px!important/);
   assert.match(navigationCss, /height:18px!important/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
-  assert.match(navigationCss, /font:12px\/1\.35 Arial,Helvetica,sans-serif!important/);
+  assert.match(navigationCss, /font:700 12px\/1\.35 Arial,Helvetica,sans-serif!important/);
   assert.match(navigationCss, /color:#637286!important/);
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
   assert.doesNotMatch(css, /html body nav\.bottom-icon-nav/);
