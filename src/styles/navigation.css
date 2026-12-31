@@ -2,16 +2,14 @@
 #root nav.bottom-icon-nav{
   height:calc(96px + env(safe-area-inset-bottom))!important;
   padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  scrollbar-width:none!important;
-  -webkit-overflow-scrolling:touch!important;
+  display:grid!important;
+  grid-template-columns:repeat(10,minmax(0,1fr))!important;
+  overflow:hidden!important;
 }
-#root nav.bottom-icon-nav::-webkit-scrollbar{display:none!important}
 #root nav.bottom-icon-nav > button:not(.always-back){
-  flex:0 0 auto!important;
-  width:auto!important;
-  min-width:max-content!important;
+  flex:initial!important;
+  width:100%!important;
+  min-width:0!important;
   height:84px!important;
   min-height:84px!important;
   display:flex!important;
@@ -22,10 +20,12 @@
   color:#8196b1!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > span{
-  font:800 9px Arial,sans-serif!important;
+  font:800 8px Arial,sans-serif!important;
   color:#8196b1!important;
-  letter-spacing:.09em!important;
-  white-space:nowrap!important;
+  letter-spacing:.04em!important;
+  white-space:normal!important;
+  text-align:center!important;
+  line-height:1.1!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
   display:block!important;
@@ -42,26 +42,13 @@
   stroke-width:1.8!important;
 }
 
-/* Other patient-dependent destinations remain disabled functionally, but keep the normal footer appearance. */
-#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]){
-  opacity:1!important;
-  color:#8196b1!important;
-}
-#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]) > span{
-  color:#8196b1!important;
-}
-#root nav.bottom-icon-nav > button:disabled:not([aria-label="SOAP"]) > svg.lucide.bottom-nav-glyph{
-  color:#8196b1!important;
-  stroke:#8196b1!important;
-}
-
-/* SOAP stays visibly unavailable until a patient is selected on the whiteboard. */
-#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled,
-#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled > span,
-#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled > svg.lucide.bottom-nav-glyph{
+/* Patient-dependent destinations stay visibly muted until a patient is selected. */
+#root nav.bottom-icon-nav > button:disabled,
+#root nav.bottom-icon-nav > button:disabled > span,
+#root nav.bottom-icon-nav > button:disabled > svg.lucide.bottom-nav-glyph{
   color:#c7d0dc!important;
   stroke:#c7d0dc!important;
 }
-#root nav.bottom-icon-nav > button[aria-label="SOAP"]:disabled{
+#root nav.bottom-icon-nav > button:disabled{
   cursor:not-allowed!important;
 }
