@@ -5623,3 +5623,26 @@ body nav.bottom-icon-nav{height:calc(88px + env(safe-area-inset-bottom))!importa
 body nav.bottom-icon-nav>button:not(.always-back){height:76px!important;min-height:76px!important;gap:3px!important;justify-content:center!important}
 body nav.bottom-icon-nav>button:not(.always-back)>svg{display:block!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;flex:0 0 40px!important;stroke-width:1.7!important}
 body nav.bottom-icon-nav>button:not(.always-back)>span{font-size:12px!important;line-height:1.2!important}
+
+
+/* Bottom navigation glyphs are isolated from the app-wide SVG sizing rules. */
+body nav.bottom-icon-nav button:not(.always-back) svg.bottom-nav-glyph{
+  display:block!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  max-width:40px!important;
+  max-height:40px!important;
+  flex:0 0 40px!important;
+  stroke-width:1.7!important;
+}
+body nav.bottom-icon-nav button:not(.always-back){
+  height:78px!important;
+  min-height:78px!important;
+  gap:5px!important;
+}
+body nav.bottom-icon-nav{
+  height:calc(90px + env(safe-area-inset-bottom))!important;
+  padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
+}
