@@ -63,3 +63,23 @@ test("bottom navigation labels match the treatment sheet ORDER / FREQUENCY headi
   assert.match(navigationCss, /letter-spacing:\.09em!important/);
   assert.match(css, /\.treatment-matrix-head \.treatment-order-label\{[^}]*font:800 9px Arial,sans-serif;letter-spacing:\.09em/);
 });
+
+
+test("SOAP through Notes stay disabled until a Whiteboard patient is selected", () => {
+  const chrome = readFileSync(new URL("../src/components/AppChrome.tsx", import.meta.url), "utf8");
+  assert.match(chrome, /aria-label="SOAP"[^>]*disabled=\{!hasSelectedPatient\}/);
+  assert.match(chrome, /aria-label="dvm orders"[^>]*disabled=\{!hasSelectedPatient\}/);
+  assert.match(chrome, /aria-label="TREATMENTS"[^>]*disabled=\{!hasSelectedPatient\}/);
+  assert.match(chrome, /aria-label="visit summary"[^>]*disabled=\{!hasSelectedPatient\}/);
+  assert.match(chrome, /aria-label="notes"[^>]*disabled=\{!hasSelectedPatient\}/);
+  assert.match(app, /onNotes=\{\(\)=>openSelectedPatientPage\("notes"\)\}/);
+  assert.match(app, /setActivePatientId\(null\);setLogged\(false\);setPage\("whiteboard"\)/);
+  assert.match(css, /body \.bottom-icon-nav>button:disabled\{[^}]*color:#c6cbd2!important/);
+});
+
+test("page panels and form controls share consistent spacing tokens", () => {
+  assert.match(css, /html body \.page \.panel\.glass\{\s*padding:18px!important/);
+  assert.match(css, /html body \.page \.panel\.glass \.fields\{[\s\S]*?gap:12px!important/);
+  assert.match(css, /html body \.page \.panel\.glass :is\(input[^}]*padding:11px 12px!important/);
+  assert.match(css, /@media\(max-width:560px\)\{\s*html body \.page \.panel\.glass\{\s*padding:14px!important/);
+});
