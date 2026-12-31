@@ -5687,3 +5687,197 @@ html body nav.bottom-icon-nav > button:not(.always-back){
 html body nav.bottom-icon-nav{
   height:calc(96px + env(safe-area-inset-bottom))!important;
 }
+
+
+/* Shared visual baseline: every patient card uses the Whiteboard geometry. */
+html body .patient-row.sheet-patient-card.whiteboard-card-parity{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:13px!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:12px!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(157,174,190,.34)!important;
+  border-radius:15px!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  text-align:left!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity>.pet-info{
+  position:static!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.pet-name,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.pet-owner-last,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.patient-weight-name{
+  color:#111!important;
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.pet-name,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.pet-owner-last{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .pet-name-line>.patient-weight-name{
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  text-align:right!important;
+  align-self:baseline!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-signalment{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:19px!important;
+  margin:2px 0 0!important;
+  text-align:left!important;
+  line-height:18px!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-signalment .pet-age,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-signalment-details{
+  color:#637286!important;
+  font:12px/1.35 Arial,Helvetica,sans-serif!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-signalment-details{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-signalment>.patient-card-cpr{
+  position:static!important;
+  inset:auto!important;
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  align-self:center!important;
+  white-space:nowrap!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity>.pet-flags{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:7px!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  flex-wrap:nowrap!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .whiteboard-status{
+  display:block!important;
+  flex:0 1 150px!important;
+  width:150px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .whiteboard-status select{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:34px!important;
+}
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-edit-button,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .whiteboard-treatment-button,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .patient-archive-button,
+html body .patient-row.sheet-patient-card.whiteboard-card-parity .sheet-add-treatment-button{
+  display:grid!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+}
+@media(max-width:560px){
+  html body .patient-row.sheet-patient-card.whiteboard-card-parity{
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    padding:12px!important;
+  }
+  html body .patient-row.sheet-patient-card.whiteboard-card-parity>.pet-info{
+    flex:1 1 100%!important;
+    width:100%!important;
+  }
+  html body .patient-row.sheet-patient-card.whiteboard-card-parity>.pet-flags{
+    flex:1 1 100%!important;
+    width:100%!important;
+    justify-content:flex-start!important;
+  }
+  html body .patient-row.sheet-patient-card.whiteboard-card-parity .whiteboard-status{
+    flex:1 1 auto!important;
+    width:auto!important;
+  }
+}
+
+/* Calm, consistent page surfaces and dividers; remove stacked decorative borders. */
+html body .page .panel.glass{
+  border:1px solid rgba(133,153,174,.20)!important;
+  border-radius:18px!important;
+  box-shadow:0 4px 16px rgba(43,66,91,.045)!important;
+  outline:0!important;
+}
+html body .page .panel.glass::before,
+html body .page .panel.glass::after{
+  content:none!important;
+  display:none!important;
+}
+html body .create-section{
+  padding:14px 0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(133,153,174,.18)!important;
+  box-shadow:none!important;
+}
+html body .create-section:last-of-type{
+  border-bottom:0!important;
+}
+html body .create-section h3{
+  margin:0 0 10px!important;
+}
+html body .page .panel.glass>.page-close-row{
+  margin:0 0 12px!important;
+  padding:0!important;
+}
+html body .page .panel.glass .fields{
+  row-gap:10px!important;
+  column-gap:12px!important;
+}
