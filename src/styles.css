@@ -4989,3 +4989,157 @@ body svg.lucide-plus{width:14px!important;height:14px!important;min-width:14px!i
 /* Physical exam close control: keep it anchored and reachable from both patient-card entry points. */
 body .exam-popup-page>.patient-form-panel{position:relative!important;padding-top:42px!important}
 body .exam-popup-page>.patient-form-panel>.patient-form-close{position:absolute!important;top:10px!important;right:10px!important;z-index:20!important;display:grid!important;place-items:center!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important}
+
+
+/* Consistent close controls and calmer, even spacing across the app. */
+body .close-control,
+body .patient-form-close.close-control,
+body .patient-detail-close.close-control{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-width:36px!important;
+  padding:0!important;
+  border:1px solid rgba(105,139,181,.22)!important;
+  border-radius:11px!important;
+  background:rgba(255,255,255,.78)!important;
+  color:#54708f!important;
+  box-shadow:0 2px 8px rgba(60,94,145,.07)!important;
+  line-height:1!important;
+}
+body .close-control svg.lucide-x{
+  width:14px!important;
+  height:14px!important;
+  min-width:14px!important;
+  min-height:14px!important;
+  stroke-width:2!important;
+}
+body .close-control:active{transform:scale(.96)!important}
+body .has-page-close>.close-control{
+  position:absolute!important;
+  top:8px!important;
+  right:8px!important;
+  z-index:30!important;
+}
+body .sheet-page.has-page-close>.sheet-page-close{
+  top:8px!important;
+  right:12px!important;
+  z-index:60!important;
+}
+body .exam-popup-page>.patient-form-panel>.close-control{
+  position:absolute!important;
+  top:10px!important;
+  right:10px!important;
+  z-index:20!important;
+}
+body .treatment-entry-panel>.close-control{
+  position:absolute!important;
+  top:10px!important;
+  right:10px!important;
+  z-index:20!important;
+}
+body .patient-detail-modal .patient-detail-close.close-control{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  z-index:5!important;
+}
+
+/* Remove accumulated spacing drift: one consistent rhythm for cards and form fields. */
+body .login-screen{padding:24px 18px 34px!important}
+body .login-card{
+  width:min(100%,420px)!important;
+  padding:32px!important;
+  border-radius:24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+}
+body .login-card .brand{margin:0 0 26px!important}
+body .login-card>input,
+body .login-card>label,
+body .login-card>.signup-title,
+body .login-card>.signup-choice-group,
+body .login-card>.specialty-menu,
+body .login-card>.password-requirements,
+body .login-card>.hint,
+body .login-card>.error{margin-top:0!important;margin-bottom:14px!important}
+body .login-card>input{height:46px!important;padding:0 14px!important}
+body .login-card label{gap:7px!important;margin:0 0 14px!important}
+body .login-card label>input,
+body .login-card label>select{min-height:44px!important}
+body .login-card .login-actions-stack{display:flex!important;flex-direction:column!important;gap:10px!important;margin:2px 0 0!important}
+body .login-card .login-actions-stack>.wide{margin:0!important;min-height:46px!important}
+body .login-card .create-account-action{margin-top:14px!important;gap:10px!important}
+body .login-card .create-account-action>.create-account-button{min-height:44px!important}
+body .login-card .signup-title{margin:0 0 18px!important}
+body .login-card .signup-title h2{margin:0 0 6px!important}
+body .login-card .signup-title p{margin:0!important;line-height:1.5!important}
+body .login-card .signup-choice-group{margin:0 0 14px!important;padding:12px!important;border-radius:12px!important}
+body .login-card .specialty-menu{margin:0 0 14px!important}
+body .login-card .signup-password-help{margin:-5px 0 14px!important;line-height:1.45!important}
+body .login-card .create-account-link{margin:12px 0 0!important}
+body .login-card .create-account-link button{padding:6px!important}
+body .panel.glass{
+  border-radius:18px!important;
+  padding:22px!important;
+}
+body .page .panel.glass{margin:0!important}
+body .fields{
+  column-gap:14px!important;
+  row-gap:10px!important;
+  align-items:start!important;
+}
+body .fields label,
+body .panel>label,
+body .modal-fields label,
+body .settings-panel>label{
+  min-width:0!important;
+  gap:7px!important;
+  margin:0 0 8px!important;
+  line-height:1.35!important;
+}
+body .fields input,
+body .fields select,
+body .panel>label>input,
+body .panel>label>select,
+body .modal-fields input,
+body .modal-fields select,
+body .settings-panel input,
+body .settings-panel select{
+  min-height:42px!important;
+}
+body .fields textarea,
+body .panel textarea,
+body .modal-fields textarea{
+  line-height:1.5!important;
+}
+body .create-section{padding:16px 0!important}
+body .create-section h3{margin:0 0 8px!important}
+body .settings-panel{gap:14px!important}
+body .settings-panel h2{margin:8px 0 0!important;padding-top:14px!important}
+body .modal.glass{
+  padding:22px!important;
+  border-radius:20px!important;
+}
+body .modal-fields{display:grid!important;gap:8px!important;margin:14px 0!important}
+body .modal-fields label{margin:0 0 8px!important}
+body .page-head{margin-bottom:22px!important}
+body .patient-list{gap:10px!important}
+body .patient-row.glass{margin:0!important}
+@media(max-width:560px){
+  body .login-screen{padding:18px 14px 30px!important}
+  body .login-card{padding:26px 20px!important;border-radius:21px!important}
+  body .login-card .brand{margin-bottom:22px!important}
+  body .panel.glass{padding:16px!important}
+  body .fields{column-gap:9px!important;row-gap:8px!important}
+  body .modal.glass{padding:17px!important}
+  body .has-page-close{padding-top:42px!important}
+  body .has-page-close>.close-control{top:3px!important;right:2px!important}
+  body .sheet-page.has-page-close>.sheet-page-close{top:7px!important;right:9px!important}
+}
