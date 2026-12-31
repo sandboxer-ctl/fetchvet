@@ -21,8 +21,9 @@
   gap:4px!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > span{
-  font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
-  letter-spacing:.02em!important;
+  font:12px/1.35 Arial,Helvetica,sans-serif!important;
+  color:#637286!important;
+  letter-spacing:0!important;
   white-space:nowrap!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
