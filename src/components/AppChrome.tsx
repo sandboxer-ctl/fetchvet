@@ -27,8 +27,8 @@ type BottomNavigationProps = {
 export function BottomNavigation(props:BottomNavigationProps) {
   const {page,onWhiteboard,onNewPatient,onPhysicalExam,onSoap,onOrders,onTreatments,onVisitSummary,onArchive,onSettings,onSignOut}=props;
   return <nav className="bottom-icon-nav" aria-label="Main navigation">
-    <button className={page==="whiteboard"?"active":""} aria-label="whiteboard" title="whiteboard" onClick={onWhiteboard}><LayoutDashboard size={21}/><span>WHITEBOARD</span></button>
     <button className={page==="patient"?"active":""} aria-label="CREATE PATIENT" title="CREATE PATIENT" onClick={onNewPatient}><PawPrint size={21}/><span>NEW PATIENT</span></button>
+    <button className={page==="whiteboard"?"active":""} aria-label="whiteboard" title="whiteboard" onClick={onWhiteboard}><LayoutDashboard size={21}/><span>WHITEBOARD</span></button>
     <button className={page==="exam"?"active":""} aria-label="physical exam" title="physical exam" onClick={onPhysicalExam}><Stethoscope size={21}/><span>PHYSICAL EXAM</span></button>
     <button className={page==="soap"?"active":""} aria-label="SOAP" title="SOAP" onClick={onSoap}><ClipboardPenLine size={21}/><span>SOAP</span></button>
     <button className={page==="create"?"active":""} aria-label="dvm orders" title="dvm orders" onClick={onOrders}><ClipboardPlus size={21}/><span>DVM ORDERS</span></button>
