@@ -22,9 +22,9 @@
   color:#8196b1!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > span{
-  font:600 12px/1.35 Arial,Helvetica,sans-serif!important;
+  font:800 9px Arial,sans-serif!important;
   color:#8196b1!important;
-  letter-spacing:0!important;
+  letter-spacing:.09em!important;
   white-space:nowrap!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
