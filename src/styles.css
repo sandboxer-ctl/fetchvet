@@ -5588,6 +5588,12 @@ body .discharge>label{font-weight:700!important}
 
 /* Keep the fixed patient card below the app bar and reserve its space in the page flow. */
 body .page .panel.glass:has(.clinical-patient-slot){margin-top:118px!important;padding-top:initial!important}
+/* Patient cards are in normal page scroll flow, above the panel border. */
+body .page{position:relative!important}
+body .page .clinical-patient-sticky{position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:min(calc(100% - 28px),760px)!important;z-index:2!important;pointer-events:none!important}
+body .page .clinical-patient-sticky>.patient-row{pointer-events:auto!important}
+body .page .whiteboard-flow-rail{margin-bottom:14px!important}
+body .page .search-row{margin-top:14px!important}
 body .clinical-patient-sticky{top:calc(58px + env(safe-area-inset-top) + 4px)!important}
 body .sheet-mode .page .panel.glass:has(.clinical-patient-slot){margin-top:0!important;padding-top:initial!important}
 
@@ -5601,3 +5607,6 @@ body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 
 body .bottom-icon-nav>button:not(.always-back)>span{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important}
 body .bottom-icon-nav>button:not(.always-back)>svg{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;stroke-width:1.65!important}
 
+
+/* The treatment-sheet patient card also scrolls with the page. */
+body .sheet-mode .sheet-sticky{position:static!important;top:auto!important;z-index:auto!important}
