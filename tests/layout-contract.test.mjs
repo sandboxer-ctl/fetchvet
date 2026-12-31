@@ -12,7 +12,7 @@ test("page buttons keep component-owned visual variants", () => {
 });
 
 test("patient cards scroll with the page above the panel border", () => {
-  assert.match(app, /createPortal\(<div className="clinical-patient-sticky">\{card\}<\/div>,document\.querySelector\("\.page"\)\)/);
+  assert.match(app, /createPortal\(<div className="clinical-patient-sticky">\{card\}<\/div>,document\.querySelector\("\.page"\)\|\|document\.body\)/);
   assert.match(app, /className="clinical-patient-slot"/);
   assert.match(css, /body \.page \.clinical-patient-sticky\{position:absolute!important;top:0!important/);
   assert.match(css, /body \.sheet-mode \.sheet-sticky\{position:static!important/);
@@ -31,4 +31,5 @@ test("visit summary has no dictation control", () => {
 test("footer icon size has no later contradictory 17px override", () => {
   assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>svg\{width:28px!important;height:28px!important/);
   assert.doesNotMatch(css, /bottom-icon-nav button:not\(\.always-back\) svg\{width:17px/);
+  assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>span\{font:700 12px\/1\.35 Arial,Helvetica,sans-serif!important/);
 });
