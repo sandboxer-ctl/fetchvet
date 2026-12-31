@@ -5646,3 +5646,21 @@ body nav.bottom-icon-nav{
   height:calc(90px + env(safe-area-inset-bottom))!important;
   padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
 }
+
+
+/* Treatment-sheet timing states: due soon = app blue, overdue = red, upcoming/completed = green. */
+body .treatment-matrix-row .matrix-time-cell.scheduled,
+body .matrix-time-cell.scheduled{background:linear-gradient(135deg,#e2f7e9 0%,#bce9cf 52%,#a6dfc0 100%)!important;border-color:rgba(65,153,105,.22)!important}
+body .treatment-matrix-row .matrix-time-cell.due,
+body .matrix-time-cell.due{background:linear-gradient(135deg,#e4f1ff 0%,#b9d9ff 52%,#91c1ff 100%)!important;border-color:rgba(73,137,211,.28)!important}
+body .treatment-matrix-row .matrix-time-cell.overdue,
+body .matrix-time-cell.overdue{background:linear-gradient(135deg,#ffe6e6 0%,#ffbcbc 52%,#f49b9b 100%)!important;border-color:rgba(198,70,70,.28)!important}
+body .treatment-matrix-row .matrix-time-cell .matrix-scheduled,
+body .treatment-matrix-row .matrix-time-cell .matrix-due-count,
+body .treatment-matrix-row .matrix-time-cell .matrix-completed-button{background:transparent!important;border:0!important;box-shadow:none!important;color:#24445d!important;cursor:pointer!important;width:100%!important;min-height:28px!important}
+body .treatment-matrix-row .matrix-time-cell.due .matrix-due-count{color:#174f91!important;font-weight:800!important}
+body .treatment-matrix-row .matrix-time-cell.overdue .matrix-due-count{color:#922f36!important;font-weight:800!important}
+body .treatment-matrix-row .matrix-time-cell .matrix-completed-button{display:flex!important;align-items:center!important;justify-content:center!important;border-radius:5px!important}
+body .treatment-matrix-row .matrix-time-cell .matrix-scheduled:focus-visible,
+body .treatment-matrix-row .matrix-time-cell .matrix-due-count:focus-visible,
+body .treatment-matrix-row .matrix-time-cell .matrix-completed-button:focus-visible{outline:2px solid #477fb7!important;outline-offset:-2px!important}
