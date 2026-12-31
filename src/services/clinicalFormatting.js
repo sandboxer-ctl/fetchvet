@@ -1,5 +1,10 @@
 const MS_PER_DAY = 86_400_000;
 
+/** Accept only one-time or q followed by a positive whole number and hr/min. */
+export function isValidTreatmentFrequency(value) {
+  return /^(?:Once|q[1-9]\d*(?:hr|min))$/i.test(String(value ?? "").trim());
+}
+
 export function formatPhone(value) {
   const digits = String(value ?? "").replace(/\D/g, "").slice(0, 10);
   if (digits.length > 6) return digits.slice(0, 3) + "-" + digits.slice(3, 6) + "-" + digits.slice(6);
