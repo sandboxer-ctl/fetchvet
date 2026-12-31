@@ -4984,3 +4984,8 @@ body .login-card .actions>button:not(.icon-button){
 body svg.lucide-x,
 body svg.lucide-sparkles,
 body svg.lucide-plus{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;flex:0 0 14px!important;}
+
+
+/* Physical exam close control: keep it anchored and reachable from both patient-card entry points. */
+body .exam-popup-page>.patient-form-panel{position:relative!important;padding-top:42px!important}
+body .exam-popup-page>.patient-form-panel>.patient-form-close{position:absolute!important;top:10px!important;right:10px!important;z-index:20!important;display:grid!important;place-items:center!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important}
