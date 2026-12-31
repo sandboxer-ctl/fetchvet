@@ -11,10 +11,16 @@ test("page buttons keep component-owned visual variants", () => {
   assert.doesNotMatch(css, /body \.page button:not\(/);
 });
 
-test("non-treatment patient cards render outside backdrop-filter panels", () => {
-  assert.match(app, /createPortal\(<div className="clinical-patient-sticky">\{card\}<\/div>,document\.body\)/);
+test("patient cards scroll with the page above the panel border", () => {
+  assert.match(app, /createPortal\(<div className="clinical-patient-sticky">\{card\}<\/div>,document\.querySelector\("\.page"\)\)/);
   assert.match(app, /className="clinical-patient-slot"/);
-  assert.match(css, /\.page \.panel\.glass:has\(\.clinical-patient-slot\)\{margin-top:118px!important;padding-top:initial!important\}/);
+  assert.match(css, /body \.page \.clinical-patient-sticky\{position:absolute!important;top:0!important/);
+  assert.match(css, /body \.sheet-mode \.sheet-sticky\{position:static!important/);
+});
+
+test("visit summary has no dictation control", () => {
+  const summary = app.slice(app.indexOf('page==="discharge"'), app.indexOf('page==="notes"'));
+  assert.doesNotMatch(summary, /unified-dictate/);
 });
 
 test("footer icon size has no later contradictory 17px override", () => {
