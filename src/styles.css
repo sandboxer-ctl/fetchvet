@@ -40,10 +40,10 @@ select:focus-visible{outline:3px solid #2859dc40;outline-offset:2px}.glass{backg
 .privacy,
 .hint{display:none!important}.app-body,
 .main-content{display:block}.page{padding:0;max-width:none}.discharge{box-shadow:none;border:0}.discharge textarea{border:0;min-height:500px}}.record-note{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;margin:16px 0;border-radius:12px;background:#eef3ff;color:#687ba5;font-size:10px;line-height:1.5}.primary:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}.inline-vet{width:92px;min-width:0;border:0;border-bottom:1px solid #cbd7f1;background:transparent;color:#71809d;font:inherit;padding:1px 2px;outline:none}.inline-vet:focus{border-bottom-color:#3569f0;outline:none}.login-modal{width:min(100%,480px)}.access-copy{font-size:11px;line-height:1.6;color:#7d8aa4}.login-modal .actions{margin-top:16px}/* Clearer navigation and lighter blue treatment */
-.sidebar{display:none!important}.bottom-nav{position:fixed;z-index:40;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-around;gap:5px;width:min(420px,calc(100vw - 28px));padding:8px 10px;border:1px solid rgba(255,255,255,.38);border-radius:20px;background:rgba(255,255,255,.20);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(47,79,145,.10)}.bottom-nav button{display:grid;place-items:center;flex:1;min-width:0;height:42px;border:0;border-radius:13px;background:transparent;color:rgba(65,91,145,.68);transition:background .18s,color .18s}.bottom-nav button.active{color:#477fdc;background:rgba(255,255,255,.30)}.page{padding-bottom:100px}.sheet-page{padding-bottom:76px}.sheet-content{padding-bottom:100px}
-@media(min-width:801px){.bottom-nav{bottom:18px}.page{padding-bottom:105px}}
+.sidebar{display:none!important}.page{padding-bottom:100px}.sheet-page{padding-bottom:76px}.sheet-content{padding-bottom:100px}
+@media(min-width:801px){.page{padding-bottom:105px}}
 @media(max-width:800px){.app-body{padding-bottom:70px}.sidebar{display:none!important}.sheet-page{height:calc(100svh - 126px);padding-bottom:0}.sheet-content{padding-bottom:95px}}
-@media(max-width:560px){.bottom-nav{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}.bottom-nav button{height:40px}.sheet-page{height:calc(100svh - 126px)}}.bottom-nav button:focus-visible{outline:2px solid rgba(83,137,230,.85);outline-offset:2px}/* Pastel aqua-splash palette: pale blue gradient with cool gray balance */
+@media(max-width:560px){.sheet-page{height:calc(100svh - 126px)}}/* Pastel aqua-splash palette: pale blue gradient with cool gray balance */
 :root{color:#35465a;background:#edf5f7;--blue:#8dbfd0;--line:rgba(104,132,146,.18);--glass:rgba(255,255,255,.70);--shadow:0 14px 38px rgba(76,105,120,.09)}body{background:radial-gradient(ellipse at 12% 4%,rgba(171,218,229,.46),transparent 35%),radial-gradient(ellipse at 88% 88%,rgba(195,216,226,.44),transparent 34%),linear-gradient(135deg,#e8f5f7 0%,#edf3f6 48%,#e4f0f3 100%);color:#35465a}.brand{color:#405d70}.brand span,
 .page-head h1 span{color:#8dbfd0}.primary{background:linear-gradient(135deg,#a5d4df,#83b9ca);color:#fff;box-shadow:0 7px 16px rgba(91,145,160,.22)}.secondary{color:#506b7b;border-color:rgba(104,132,146,.2)}.login-card h1,
 .page-head h1,
@@ -54,7 +54,7 @@ select:focus-visible{outline:3px solid #2859dc40;outline-offset:2px}.glass{backg
 .login-card label,
 .panel label,
 .modal-fields label{color:#718593}.topbar{background:rgba(255,255,255,.58)}.top-center{color:#7c909b}.stats>button{display:grid;grid-template-columns:30px auto;grid-template-rows:1fr 1fr;align-items:center;column-gap:9px;padding:11px 15px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85);border-radius:14px;min-width:145px;text-align:left;color:inherit}.stats>button svg{grid-row:1/3;color:#82b8c8;width:19px}.stats>button b{font:800 17px Manrope;color:#486274}.stats>button small{font-size:9px;color:#83949d}.stats>button:focus-visible,
-.account-button:focus-visible{outline:3px solid rgba(104,169,188,.45);outline-offset:2px}.stats>button:hover{background:rgba(255,255,255,.82)}.account-button{border:0;background:transparent;padding:0;border-radius:50%}.top-actions .account-button span{background:#dcecf0;color:#547787;width:34px;height:34px}.account-options{display:grid;gap:7px;margin:17px 0 4px}.account-options button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.55);color:#617a88}.account-options button>svg:first-child{width:18px;height:18px;color:#83b5c4}.account-options button>svg:last-child{width:15px;height:15px;margin-left:auto}.account-options button span{display:grid;gap:3px}.account-options button b{font-size:11px;color:#4c6574}.account-options button small{font-size:9px;color:#8a9aa3}.account-options .signout-option{margin-top:5px}.account-options .signout-option>svg:first-child{color:#84939b}.overdue-count{color:#b07865!important;font-weight:800}.priority.critical{background:#f9e6e6;color:#b46b70}.priority.urgent{background:#f8efdf;color:#a98756}.priority.standard{background:#e6f1ed;color:#638e7c}.pet-mark{background:linear-gradient(145deg,#dceff2,#f5f8f8);color:#648d9b}.bottom-nav{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.52)}.bottom-nav button.active{color:#6eabba;background:rgba(255,255,255,.48)}
+.account-button:focus-visible{outline:3px solid rgba(104,169,188,.45);outline-offset:2px}.stats>button:hover{background:rgba(255,255,255,.82)}.account-button{border:0;background:transparent;padding:0;border-radius:50%}.top-actions .account-button span{background:#dcecf0;color:#547787;width:34px;height:34px}.account-options{display:grid;gap:7px;margin:17px 0 4px}.account-options button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.55);color:#617a88}.account-options button>svg:first-child{width:18px;height:18px;color:#83b5c4}.account-options button>svg:last-child{width:15px;height:15px;margin-left:auto}.account-options button span{display:grid;gap:3px}.account-options button b{font-size:11px;color:#4c6574}.account-options button small{font-size:9px;color:#8a9aa3}.account-options .signout-option{margin-top:5px}.account-options .signout-option>svg:first-child{color:#84939b}.overdue-count{color:#b07865!important;font-weight:800}.priority.critical{background:#f9e6e6;color:#b46b70}.priority.urgent{background:#f8efdf;color:#a98756}.priority.standard{background:#e6f1ed;color:#638e7c}.pet-mark{background:linear-gradient(145deg,#dceff2,#f5f8f8);color:#648d9b}
 @media(max-width:560px){.stats>button{min-width:0;flex:1;padding:9px;grid-template-columns:24px auto;column-gap:6px}.stats>button svg{width:16px}.stats>button b{font-size:14px}.stats>button small{font-size:8px}}/* cageside refresh: transparent pastel blue, grayscale, and consistent Arial typography */
 :root{color:#171b20;background:#eaf3fb;--blue:#bfd9ef;--line:rgba(65,78,91,.18);--glass:rgba(255,255,255,.46);--shadow:0 12px 32px rgba(35,54,73,.08)}body{background:linear-gradient(135deg,#eaf3fb 0%,#dceafa 48%,#f5f8fc 100%);color:#171b20;font-family:Arial,Helvetica,sans-serif;font-size:10px}*{font-family:Arial,Helvetica,sans-serif!important}.brand,
 .brand *{font-family:"Cooper Black",Arial,sans-serif!important}.brand{color:#171b20;font-size:30px}.brand span,
@@ -83,7 +83,7 @@ small,
 .entry-status.due,
 .entry-status.overdue,
 .entry-status.held,
-.entry-status.discontinued{background:rgba(190,211,229,.48);color:#303b46}.entry-actions button{background:rgba(190,216,239,.5);color:#283744}.overdue-count{color:#303b46!important}.bottom-nav{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.62);box-shadow:0 8px 26px rgba(40,58,76,.08)}.bottom-nav button{color:#596775}.bottom-nav button.active{color:#1d2b38;background:rgba(188,216,239,.5)}.login-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:center;margin:14px 0 0}.login-links button{min-width:0;padding:8px 3px;border:1px solid rgba(90,105,120,.16);border-radius:9px;background:rgba(255,255,255,.32);color:#414c57;font:10px Arial,Helvetica,sans-serif;white-space:nowrap}.login-links button:hover{background:rgba(188,216,239,.45)}.integration-link{display:none!important}.patient-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.patient-fields label{display:grid;gap:5px;margin:0;color:#333e49;font:10px Arial,Helvetica,sans-serif}.patient-fields input,
+.entry-status.discontinued{background:rgba(190,211,229,.48);color:#303b46}.entry-actions button{background:rgba(190,216,239,.5);color:#283744}.overdue-count{color:#303b46!important}.login-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:center;margin:14px 0 0}.login-links button{min-width:0;padding:8px 3px;border:1px solid rgba(90,105,120,.16);border-radius:9px;background:rgba(255,255,255,.32);color:#414c57;font:10px Arial,Helvetica,sans-serif;white-space:nowrap}.login-links button:hover{background:rgba(188,216,239,.45)}.integration-link{display:none!important}.patient-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.patient-fields label{display:grid;gap:5px;margin:0;color:#333e49;font:10px Arial,Helvetica,sans-serif}.patient-fields input,
 .patient-fields select{height:37px;padding:9px 10px;background:rgba(255,255,255,.62);border:1px solid rgba(75,90,105,.18);border-radius:9px;color:#171b20}.patient-fields input[readonly]{background:rgba(201,220,238,.35);color:#56616c}.patient-fields .belongings-field textarea{min-height:84px;resize:vertical;background:rgba(255,255,255,.62);border:1px solid rgba(75,90,105,.18);border-radius:9px;color:#171b20;padding:9px 10px}.patient-fields .full{grid-column:1/-1}.fields{gap:9px 12px}.fields label{font-size:10px}.fields input,
 .fields select,
 .modal-fields input,
@@ -275,28 +275,8 @@ select,
 .cpr-picker button.on{
   background:#e7ebf0!important;border-color:#cbd3dc!important;color:#303943!important;
   box-shadow:none!important;
-}/* Bottom navigation: clear background and an individual circular outline per icon */
-.bottom-nav{
-  background:rgba(255,255,255,.42)!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  backdrop-filter:blur(12px);
-  padding:7px 10px!important;
-  gap:10px!important;
-}.bottom-nav button{
-  flex:0 0 42px!important;
-  width:42px!important;
-  height:42px!important;
-  border:1px solid rgba(91,103,117,.24)!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  color:#697583!important;
-}.bottom-nav button.active{
-  background:transparent!important;
-  border-color:rgba(86,111,139,.62)!important;
-  color:#405a78!important;
 }
-@media(max-width:560px){.bottom-nav{gap:8px!important;padding:6px 9px!important}.bottom-nav button{flex-basis:39px!important;width:39px!important;height:39px!important}
+@media(max-width:560px){
 }/* Keep the hospital label precisely centered in the top header */
 .topbar{position:relative!important}.topbar .hospital-label{
   position:absolute!important;
@@ -592,24 +572,7 @@ select,
   color:#4388dc!important;
   box-shadow:none!important;
 }.sidebar>button:hover,
-.side-bottom>button:hover{background:transparent!important;color:#397bd0!important}.bottom-nav{
-  background:rgba(248,251,255,.82)!important;
-  border:0!important;
-  border-top:1px solid rgba(95,148,218,.12)!important;
-  box-shadow:none!important;
-  backdrop-filter:blur(18px)!important;
-}.bottom-nav button{
-  border:0!important;
-  outline:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:#7893b4!important;
-}.bottom-nav button.active{
-  color:#4388dc!important;
-  background:transparent!important;
-  box-shadow:inset 0 -2px #82b4ef!important;
-}.stats>button,
+.side-bottom>button:hover{background:transparent!important;color:#397bd0!important}.stats>button,
 .stats>div{
   border:0!important;
   border-radius:0!important;
@@ -624,7 +587,7 @@ select,
   box-shadow:0 9px 26px rgba(71,125,194,.07)!important;
 }.priority.standard,
 .priority.urgent{display:none!important}
-@media(max-width:560px){.page-head h1{font-size:16px!important;letter-spacing:.065em!important}.hospital-label{font-size:8px!important;letter-spacing:.14em!important}.bottom-nav button{border:0!important;border-radius:0!important;box-shadow:none!important}
+@media(max-width:560px){.page-head h1{font-size:16px!important;letter-spacing:.065em!important}.hospital-label{font-size:8px!important;letter-spacing:.14em!important}
 }/* cageside treatment-first refinement: fixed, calm checklist layout */
 .patient-row[role="button"]{cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left}.patient-row[role="button"]:focus-visible{outline:2px solid #75a9ec;outline-offset:2px}.patient-edit-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;border:1px solid rgba(92,145,211,.2);border-radius:9px;background:rgba(255,255,255,.82);color:#4779b2;padding:7px 9px;font:600 11px Arial,sans-serif}.patient-edit-button:hover{background:#eaf3ff}.patient-fields .dob-field{grid-column:span 2}.patient-fields .dob-field input{height:34px;min-height:34px;padding-top:5px;padding-bottom:5px}.patient-fields .dob-field small{display:block;margin-top:4px;color:#6285ad;font-size:10px;font-weight:600}.patient-fields .estimate-field,
 .patient-fields .cpr-field{grid-column:span 1}.create-account-link{margin:4px 0 0;text-align:center;color:#657f9d;font-size:12px}.create-account-link button{border:0;background:none;color:#3479cb;font-weight:700;text-decoration:underline;padding:3px 5px}.signup-title h2{margin:0 0 4px;color:#315b8d;font-size:20px}.signup-title p{margin:0 0 12px;color:#6f87a2;font-size:12px}.scribe-controls{display:flex;align-items:center;gap:10px;margin:8px 0 12px}.scribe-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border-radius:11px}.scribe-controls>span{font-size:11px;color:#7289a4}.scribe-controls .recording{background:linear-gradient(110deg,#e88f9b,#d86d80);color:white;border:0;box-shadow:0 5px 14px rgba(195,92,112,.16)}.treatment-list-page{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden;gap:0}.treatment-list-page .sheet-sticky{position:sticky;top:0;z-index:10;flex:none;background:rgba(247,251,255,.94);backdrop-filter:blur(16px);padding:8px 12px 6px;border-bottom:1px solid rgba(104,155,218,.12)}.treatment-list-page .sheet-patient{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(112,163,225,.14);border-radius:13px}.treatment-list-page .sheet-header-actions{display:flex;align-items:center;gap:5px}.treatment-list-page .sheet-header-actions .icon-button{width:34px;height:34px;min-width:34px;min-height:34px}.treatment-summary-line{padding:7px 3px 1px;color:#7189a7;font-size:11px;font-weight:600}.treatment-summary-line b{color:#2769b5;font-size:13px;font-variant-numeric:tabular-nums}.treatment-summary-line span{padding:0 5px;color:#b2c5da}.treatment-list-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px 12px calc(24px + env(safe-area-inset-bottom));scrollbar-width:thin}.treatment-list-page,
@@ -640,25 +603,9 @@ select,
 .sheet-overview h2{font-size:14px!important;font-weight:600!important;letter-spacing:.11em!important;line-height:1.25!important}
 @media(max-width:560px){.page-head h1,
 .page h1{font-size:13px!important;font-weight:600!important;letter-spacing:.1em!important}}.login-card{max-height:90svh;overflow-y:auto;overscroll-behavior:contain}.login-card>label{margin-bottom:9px}.login-card .primary.wide{min-height:42px}.signup-title{margin-bottom:7px}.patient-fields .dob-field{grid-column:span 2}.patient-fields .estimate-field,
-.patient-fields .cpr-field{min-width:0}.create-account-action{display:flex;flex-direction:column;align-items:center;gap:7px;margin:14px 0 2px;padding-top:13px;border-top:1px solid rgba(111,158,211,.16)}.create-account-action>span{color:#758ca5;font:500 11px Arial,sans-serif}.create-account-action>button{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid rgba(67,131,203,.28);border-radius:11px;background:linear-gradient(110deg,#e5f2ff,#d8eaff);color:#286bb4;font:700 13px Arial,sans-serif;box-shadow:0 4px 12px rgba(71,129,191,.08)}.create-account-action>button:active{background:#cfe4fc}/* cageside workflow navigation — thumb-reachable, horizontal DoorDash-style rail */
-.bottom-nav{
-  position:fixed!important;z-index:45!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;
-  width:100%!important;max-width:none!important;height:72px!important;min-height:72px!important;
-  display:flex!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
-  overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
-  -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
-  padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
-  border:0!important;border-top:1px solid rgba(99,151,217,.16)!important;border-radius:0!important;
-  background:rgba(249,252,255,.94)!important;backdrop-filter:blur(22px)!important;
-  box-shadow:0 -5px 24px rgba(66,112,174,.07)!important;
-}.bottom-nav::-webkit-scrollbar{display:none!important}.bottom-nav button{
-  flex:0 0 72px!important;width:72px!important;min-width:72px!important;height:56px!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:4px!important;padding:3px 2px!important;border:0!important;border-radius:11px!important;
-  background:transparent!important;color:#8196b1!important;box-shadow:none!important;
-}.bottom-nav button svg{width:20px!important;height:20px!important;stroke-width:1.8!important}.bottom-nav button span{display:block!important;margin:0!important;font:700 7px/1.1 Arial,sans-serif!important;letter-spacing:.045em!important;white-space:nowrap!important;color:inherit!important}.bottom-nav button.active{color:#397fce!important;background:rgba(221,237,255,.48)!important;box-shadow:none!important}.bottom-nav button:active{background:rgba(212,231,252,.72)!important}.app-body{padding-bottom:80px!important}.main-content{padding-bottom:18px!important}.page,
+.patient-fields .cpr-field{min-width:0}.create-account-action{display:flex;flex-direction:column;align-items:center;gap:7px;margin:14px 0 2px;padding-top:13px;border-top:1px solid rgba(111,158,211,.16)}.create-account-action>span{color:#758ca5;font:500 11px Arial,sans-serif}.create-account-action>button{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid rgba(67,131,203,.28);border-radius:11px;background:linear-gradient(110deg,#e5f2ff,#d8eaff);color:#286bb4;font:700 13px Arial,sans-serif;box-shadow:0 4px 12px rgba(71,129,191,.08)}.create-account-action>button:active{background:#cfe4fc}.app-body{padding-bottom:80px!important}.main-content{padding-bottom:18px!important}.page,
 .sheet-page{padding-bottom:100px!important}.sheet-page{height:calc(100svh - 136px)!important}
-@media(max-width:560px){.bottom-nav{height:70px!important;min-height:70px!important;padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}.bottom-nav button{flex-basis:70px!important;width:70px!important;min-width:70px!important;height:55px!important}.app-body{padding-bottom:76px!important}.page{padding:18px 10px 100px!important}.sheet-page{height:calc(100svh - 126px)!important;padding-bottom:0!important}
+@media(max-width:560px){.app-body{padding-bottom:76px!important}.page{padding:18px 10px 100px!important}.sheet-page{height:calc(100svh - 126px)!important;padding-bottom:0!important}
 }/* Brand and typography: Cooper Black wordmark, black text with blue period; Arial UI */
 .brand,
 .brand .brand-word{
@@ -680,8 +627,7 @@ select,
 textarea,
 label,
 .page p,
-.pet-info,
-.bottom-nav button span{font-family:Arial,Helvetica,sans-serif!important}.account-button{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border:0!important;border-radius:10px!important;background:rgba(225,239,255,.65)!important;color:#4b8bd0!important;padding:0!important}.account-button svg{width:19px!important;height:19px!important}.header-back{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:rgba(226,239,255,.7);color:#5685b9;padding:0}.top-actions{gap:8px!important}/* Patient flow and CPR at a glance */
+.pet-info{font-family:Arial,Helvetica,sans-serif!important}.account-button{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border:0!important;border-radius:10px!important;background:rgba(225,239,255,.65)!important;color:#4b8bd0!important;padding:0!important}.account-button svg{width:19px!important;height:19px!important}.header-back{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:rgba(226,239,255,.7);color:#5685b9;padding:0}.top-actions{gap:8px!important}/* Patient flow and CPR at a glance */
 .flow-filters{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 10px;margin:0 0 9px;-webkit-overflow-scrolling:touch}.flow-filters::-webkit-scrollbar{display:none}.flow-filters button{flex:none;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border:1px solid rgba(108,157,217,.16);border-radius:18px;background:rgba(255,255,255,.66);color:#6e88a8;font:700 10px Arial,sans-serif;white-space:nowrap}.flow-filters button.active{background:linear-gradient(110deg,#e1f0ff,#d4e7ff);border-color:rgba(86,145,215,.25);color:#286fbb}.flow-filters small{display:grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:rgba(255,255,255,.75);font-size:8px}.flow-status{font-style:normal;font-size:8px;font-weight:800;padding:5px 7px;border-radius:7px;background:#edf4fc;color:#5c83ad;white-space:nowrap}.flow-status.in-patient{background:#e6f2ff;color:#337dc1}.flow-status.outpatient{background:#edf7f2;color:#4e9479}.flow-status.ready-to-admit{background:#fff4e5;color:#aa7b39}.flow-status.waiting-for-discharge{background:#f0edfb;color:#7b69a8}.flow-status.medical-boarding{background:#e9f5f5;color:#4d8d8c}.flow-status.checked-out{background:#eef1f5;color:#78879a}.cpr{font-size:9px!important;font-weight:900!important;letter-spacing:.02em!important;padding:5px 8px!important}.whiteboard-status{display:flex;align-items:center;gap:4px;font-size:8px;color:#8a9bb0}.whiteboard-status select{max-width:125px;height:25px;padding:3px 5px;border:1px solid rgba(100,151,213,.17);border-radius:7px;background:#fff;color:#55799f;font:600 8px Arial,sans-serif}.patient-row{min-width:0;gap:9px}.patient-row .pet-flags{min-width:100px}.patient-row .cpr{font-size:10px!important}
 @media(max-width:560px){.patient-row{align-items:flex-start;flex-wrap:wrap;gap:7px;padding:10px}.patient-row .pet-mark{width:34px;height:34px}.patient-row .pet-info{flex:1 1 calc(100% - 55px)}.patient-row .pet-flags{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;min-width:0;gap:6px;padding-left:42px}.patient-row .whiteboard-status{flex:1 1 100%;padding-top:2px}.patient-row .whiteboard-status select{max-width:180px}.patient-row .patient-edit-button{margin-left:auto}
 }/* Order creation, confirmation, and clinical pages */
@@ -722,7 +668,7 @@ label,
 
 /* Keep clinical order-entry controls compact on narrow screens. */
 @media(max-width:560px){.modal-fields .compact-time-input{width:108px!important;max-width:108px!important}.exam-cadence{margin-left:0;margin-right:0}}/* cageside navigation: brand/account above, clinical destinations below */
-.app-shell{padding-top:calc(58px + env(safe-area-inset-top))!important;padding-bottom:calc(62px + env(safe-area-inset-bottom))!important}.top-appbar{position:fixed!important;z-index:80!important;top:0!important;left:0!important;right:0!important;height:calc(58px + env(safe-area-inset-top))!important;padding:calc(5px + env(safe-area-inset-top)) 13px 5px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;border:0!important;border-bottom:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 4px 18px rgba(66,112,174,.06)!important}.top-appbar .brand{justify-self:start!important;font-size:22px!important;line-height:1!important}.top-hospital{grid-column:2!important;grid-row:1!important;text-align:center!important;color:#6d87a6!important;font:700 10px Arial,sans-serif!important;letter-spacing:.12em!important;white-space:nowrap!important}.top-user{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important}.top-user>span{color:#8298b1!important;font:600 10px Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}.top-user .account-button{flex:none!important;width:34px!important;height:34px!important}.bottom-icon-nav{position:fixed!important;z-index:75!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:calc(62px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 -4px 18px rgba(66,112,174,.06)!important}.bottom-icon-nav::-webkit-scrollbar{display:none!important}.bottom-icon-nav button:not(.always-back){flex:0 0 68px!important;width:68px!important;min-width:68px!important;height:50px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:3px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#8196b1!important;box-shadow:none!important}.bottom-icon-nav button:not(.always-back) svg{width:19px!important;height:19px!important;stroke-width:1.8!important}.bottom-icon-nav button:not(.always-back) span{display:block!important;margin:0!important;font:700 7px/1.1 Arial,sans-serif!important;letter-spacing:.035em!important;white-space:nowrap!important;color:inherit!important}.bottom-icon-nav button.active{color:#347cc9!important;background:rgba(220,237,255,.62)!important}.bottom-icon-nav .always-back{width:40px!important;min-width:40px!important;height:45px!important;display:flex!important;flex-direction:column!important;gap:1px!important;font:700 7px Arial,sans-serif!important;letter-spacing:.04em!important}.bottom-icon-nav .always-back span{display:block!important}.main-content{padding-bottom:14px!important}.sheet-page{height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}.dob-line{display:grid!important;grid-template-columns:88px minmax(0,1fr) 42px minmax(58px,auto)!important;align-items:center!important;gap:7px!important}.dob-mode-toggle{display:flex!important;gap:3px!important;padding:3px!important;border-radius:9px!important;background:#edf4fb!important}.dob-mode-toggle button{border:0!important;border-radius:7px!important;padding:7px 8px!important;background:transparent!important;color:#7189a2!important;font:700 9px Arial,sans-serif!important}.dob-mode-toggle button.on{background:linear-gradient(110deg,#c6e0fa,#9ec5ef)!important;color:#fff!important}.dob-calendar{width:42px!important}.dob-age{justify-self:end!important;text-align:right!important;color:#4e7eae!important;font:700 11px Arial,sans-serif!important;white-space:nowrap!important}.dose-calculation{display:grid!important;gap:3px!important;padding:10px 12px!important;border-radius:10px!important;background:linear-gradient(110deg,#eef6ff,#f1f8f8)!important;border:1px solid rgba(93,147,214,.17)!important}.dose-calculation span{font:700 9px Arial,sans-serif!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:#6e8bad!important}.dose-calculation b{font:700 17px Arial,sans-serif!important;color:#347cc9!important}.dose-calculation small{font:10px/1.4 Arial,sans-serif!important;color:#738aa3!important}.task-frequency{display:inline-flex!important;align-items:center!important;gap:4px!important;color:#7890a8!important;font:600 9px Arial,sans-serif!important}.task-frequency select{min-width:62px!important;width:auto!important;height:24px!important;padding:2px 5px!important;border:1px solid rgba(99,150,204,.17)!important;border-radius:6px!important;background:#f7fbff!important;color:#4d739a!important;font:700 9px Arial,sans-serif!important}.patient-fields .dob-field{grid-column:1/-1!important}
+.app-shell{padding-top:calc(58px + env(safe-area-inset-top))!important;padding-bottom:calc(62px + env(safe-area-inset-bottom))!important}.top-appbar{position:fixed!important;z-index:80!important;top:0!important;left:0!important;right:0!important;height:calc(58px + env(safe-area-inset-top))!important;padding:calc(5px + env(safe-area-inset-top)) 13px 5px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;border:0!important;border-bottom:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 4px 18px rgba(66,112,174,.06)!important}.top-appbar .brand{justify-self:start!important;font-size:22px!important;line-height:1!important}.top-hospital{grid-column:2!important;grid-row:1!important;text-align:center!important;color:#6d87a6!important;font:700 10px Arial,sans-serif!important;letter-spacing:.12em!important;white-space:nowrap!important}.top-user{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important}.top-user>span{color:#8298b1!important;font:600 10px Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}.top-user .account-button{flex:none!important;width:34px!important;height:34px!important}.bottom-icon-nav{position:fixed!important;z-index:75!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:calc(62px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid rgba(96,151,218,.18)!important;background:rgba(249,252,255,.97)!important;backdrop-filter:blur(22px)!important;box-shadow:0 -4px 18px rgba(66,112,174,.06)!important}.bottom-icon-nav::-webkit-scrollbar{display:none!important}.bottom-icon-nav button:not(.always-back){flex:0 0 68px!important;width:68px!important;min-width:68px!important;height:50px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:3px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#8196b1!important;box-shadow:none!important}.bottom-icon-nav button:not(.always-back) span{display:block!important;margin:0!important;font:700 7px/1.1 Arial,sans-serif!important;letter-spacing:.035em!important;white-space:nowrap!important;color:inherit!important}.bottom-icon-nav button.active{color:#347cc9!important;background:rgba(220,237,255,.62)!important}.bottom-icon-nav .always-back{width:40px!important;min-width:40px!important;height:45px!important;display:flex!important;flex-direction:column!important;gap:1px!important;font:700 7px Arial,sans-serif!important;letter-spacing:.04em!important}.bottom-icon-nav .always-back span{display:block!important}.main-content{padding-bottom:14px!important}.sheet-page{height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}.dob-line{display:grid!important;grid-template-columns:88px minmax(0,1fr) 42px minmax(58px,auto)!important;align-items:center!important;gap:7px!important}.dob-mode-toggle{display:flex!important;gap:3px!important;padding:3px!important;border-radius:9px!important;background:#edf4fb!important}.dob-mode-toggle button{border:0!important;border-radius:7px!important;padding:7px 8px!important;background:transparent!important;color:#7189a2!important;font:700 9px Arial,sans-serif!important}.dob-mode-toggle button.on{background:linear-gradient(110deg,#c6e0fa,#9ec5ef)!important;color:#fff!important}.dob-calendar{width:42px!important}.dob-age{justify-self:end!important;text-align:right!important;color:#4e7eae!important;font:700 11px Arial,sans-serif!important;white-space:nowrap!important}.dose-calculation{display:grid!important;gap:3px!important;padding:10px 12px!important;border-radius:10px!important;background:linear-gradient(110deg,#eef6ff,#f1f8f8)!important;border:1px solid rgba(93,147,214,.17)!important}.dose-calculation span{font:700 9px Arial,sans-serif!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:#6e8bad!important}.dose-calculation b{font:700 17px Arial,sans-serif!important;color:#347cc9!important}.dose-calculation small{font:10px/1.4 Arial,sans-serif!important;color:#738aa3!important}.task-frequency{display:inline-flex!important;align-items:center!important;gap:4px!important;color:#7890a8!important;font:600 9px Arial,sans-serif!important}.task-frequency select{min-width:62px!important;width:auto!important;height:24px!important;padding:2px 5px!important;border:1px solid rgba(99,150,204,.17)!important;border-radius:6px!important;background:#f7fbff!important;color:#4d739a!important;font:700 9px Arial,sans-serif!important}.patient-fields .dob-field{grid-column:1/-1!important}
 @media(max-width:420px){.top-appbar{padding-left:9px!important;padding-right:9px!important}.top-appbar .brand{font-size:20px!important}.top-hospital{font-size:9px!important;letter-spacing:.09em!important}.top-user{gap:5px!important}.bottom-icon-nav button:not(.always-back){flex-basis:64px!important;width:64px!important;min-width:64px!important}}.dob-age-spacer{display:block!important;width:42px!important;height:1px!important}/* cageside clinical workflow refinement — fixed chrome and readable record headers */
 .brand-word{color:transparent!important;background:linear-gradient(105deg,#8bc4f7 0%,#5598e8 43%,#a7bff0 72%,#78afeF 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}.brand-period{color:#171b20!important;-webkit-text-fill-color:#171b20!important}.page-head h1,
 .page h1{font-family:"Cooper Black","Cooper Std",Georgia,serif!important;font-weight:900!important;letter-spacing:.025em!important;color:#172b43!important;text-transform:uppercase!important}.page-head h1::after{content:"."!important;color:#6f9fe4!important;padding-left:2px!important}.app-body{margin-top:calc(58px + env(safe-area-inset-top))!important;min-height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}.main-content{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}.top-appbar{position:fixed!important;top:0!important}.bottom-icon-nav{position:fixed!important;bottom:0!important}.sheet-mode .app-body{height:calc(100svh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;min-height:0!important;margin-top:calc(58px + env(safe-area-inset-top))!important}.sheet-mode .main-content{height:100%!important;padding-bottom:0!important}.sheet-mode .sheet-page{height:100%!important;min-height:0!important}.treatment-current-time{display:flex;align-items:center;justify-content:space-between;padding:6px 5px 1px;color:#7792ae;font:700 9px Arial,sans-serif;letter-spacing:.11em}.treatment-current-time b{color:#315f91;font-size:12px;letter-spacing:0;font-variant-numeric:tabular-nums}.treatment-matrix-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative;background:rgba(248,251,255,.48);scrollbar-width:thin}.treatment-matrix-head,
@@ -1168,7 +1114,6 @@ body .patient-fields .dob-field{
 @media(max-width:360px){.patient-fields .dob-field>.dob-line{grid-template-columns:minmax(0,1fr) max-content!important}
 }/* Consistent icon system across the app: one 20px glyph, one stroke and tint. */
 .top-appbar button svg,
-.bottom-icon-nav button svg,
 .page-head button svg,
 .icon-only-action svg,
 .scribe-controls button svg,
@@ -1183,7 +1128,7 @@ body .patient-fields .dob-field{
   width:40px!important;height:40px!important;min-width:40px!important;
   border:0!important;border-radius:10px!important;background:transparent!important;
   color:#8196b1!important;padding:0!important;box-shadow:none!important;
-}.top-appbar .top-user .account-button svg{width:20px!important;height:20px!important}.bottom-icon-nav button:not(.always-back) svg{width:20px!important;height:20px!important}.bottom-icon-nav .always-back svg{width:20px!important;height:20px!important}.page-head h1,
+}.top-appbar .top-user .account-button svg{width:20px!important;height:20px!important}.page-head h1,
 .page h1,
 .treatment-current-time h1{
   font-family:"Cooper Black","Cooper Std",Georgia,serif!important;
@@ -1210,7 +1155,6 @@ body .patient-fields .dob-field{
   background:transparent!important;color:#8196b1!important;box-shadow:none!important;
 }.pet-name-line .patient-info-icon svg{width:20px!important;height:20px!important}.pet-name-line .pet-weight{margin-left:7px!important}.pet-name-line .patient-card-cpr{margin-left:auto!important;flex:none!important}/* Final icon-size parity for the named primary controls. */
 .top-appbar .account-button svg,
-.bottom-icon-nav svg,
 .page-head .icon-button svg,
 .scribe-controls button svg,
 .pet-name-line .patient-info-icon svg,
@@ -1334,7 +1278,6 @@ body .patient-row .whiteboard-status input{
 .patient-row .pet-info>span,
 .patient-row .pet-info .pet-weight{font-size:12px!important}.patient-row .pet-name-line .pet-name{font-size:14px!important}.patient-row svg,
 .patient-row button svg,
-.bottom-icon-nav svg,
 .top-appbar svg,
 .page-head svg,
 .icon-only-action svg{
@@ -2654,8 +2597,6 @@ body .timeline-entry,
 body .sheet-patient,
 body .stats>div,
 body .search-row>div,
-body .bottom-nav,
-body .bottom-nav button,
 body .pet-mark,
 body .primary,
 body .secondary,
@@ -2678,8 +2619,6 @@ body .brand-button,
 body .top-actions span,
 body .top-hospital,
 body .toast,
-body .bottom-nav,
-body .bottom-nav button,
 body .soap-actions>button,
 body .summary-actions>button,
 body .sheet-actions>button,
@@ -4263,7 +4202,6 @@ body .page .patient-list>.whiteboard-patient-card .patient-archive-button{
   body .page .patient-list>.whiteboard-patient-card .pet-name-line{gap:4px!important}
 }
 body .top-appbar .top-user>.top-clock{font:700 20px/1.2 Arial,Helvetica,sans-serif!important;font-variant-numeric:tabular-nums!important}
-.bottom-icon-nav button:not(.always-back) svg{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
 
 
 /* Login credentials and recovery links. */
@@ -5605,7 +5543,6 @@ body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 
 
 /* Footer navigation: exact header date/time typography and slightly larger footer-only icons. */
 body .bottom-icon-nav>button:not(.always-back)>span{font:700 12px/1.35 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important}
-body .bottom-icon-nav>button:not(.always-back)>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;stroke-width:1.65!important}
 
 
 /* The treatment-sheet patient card also scrolls with the page. */
@@ -5615,28 +5552,12 @@ body .sheet-mode .sheet-sticky{position:static!important;top:auto!important;z-in
 /* Make the bottom navigation icons unmistakably larger. */
 body .bottom-icon-nav{height:calc(76px + env(safe-area-inset-bottom))!important;padding-top:5px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
 body .bottom-icon-nav>button:not(.always-back){height:64px!important;min-height:64px!important;gap:3px!important}
-body .bottom-icon-nav>button:not(.always-back)>svg{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;stroke-width:1.7!important}
 
 
 /* Final bottom navigation sizing: larger icons with room to breathe. */
 body nav.bottom-icon-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;align-items:center!important}
 body nav.bottom-icon-nav>button:not(.always-back){height:76px!important;min-height:76px!important;gap:3px!important;justify-content:center!important}
-body nav.bottom-icon-nav>button:not(.always-back)>svg{display:block!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;flex:0 0 40px!important;stroke-width:1.7!important}
 body nav.bottom-icon-nav>button:not(.always-back)>span{font-size:12px!important;line-height:1.2!important}
-
-
-/* Bottom navigation glyphs are isolated from the app-wide SVG sizing rules. */
-body nav.bottom-icon-nav button:not(.always-back) svg.bottom-nav-glyph{
-  display:block!important;
-  width:40px!important;
-  height:40px!important;
-  min-width:40px!important;
-  min-height:40px!important;
-  max-width:40px!important;
-  max-height:40px!important;
-  flex:0 0 40px!important;
-  stroke-width:1.7!important;
-}
 body nav.bottom-icon-nav button:not(.always-back){
   height:78px!important;
   min-height:78px!important;
@@ -5664,21 +5585,6 @@ body .treatment-matrix-row .matrix-time-cell .matrix-completed-button{display:fl
 body .treatment-matrix-row .matrix-time-cell .matrix-scheduled:focus-visible,
 body .treatment-matrix-row .matrix-time-cell .matrix-due-count:focus-visible,
 body .treatment-matrix-row .matrix-time-cell .matrix-completed-button:focus-visible{outline:2px solid #477fb7!important;outline-offset:-2px!important}
-
-
-/* Bottom navigation icon hard override: outrank legacy global SVG rules. */
-html body nav.bottom-icon-nav > button > svg.bottom-nav-glyph{
-  display:block!important;
-  box-sizing:content-box!important;
-  width:48px!important;
-  height:48px!important;
-  min-width:48px!important;
-  min-height:48px!important;
-  max-width:48px!important;
-  max-height:48px!important;
-  flex:0 0 48px!important;
-  stroke-width:1.9!important;
-}
 html body nav.bottom-icon-nav > button:not(.always-back){
   height:84px!important;
   min-height:84px!important;
