@@ -5537,10 +5537,6 @@ body .sheet-mode .page .panel.glass:has(.clinical-patient-slot){margin-top:0!imp
 /* Weight stays on the patient-name line with its existing typography; only its position changes. */
 body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 0 auto!important;margin:0 0 0 6px!important;padding:0!important;text-align:left!important;align-self:baseline!important}
 
-/* The treatment-sheet patient card also scrolls with the page. */
-body .sheet-mode .sheet-sticky{position:static!important;top:auto!important;z-index:auto!important}
-
-
 /* Treatment-sheet timing states: due soon = app blue, overdue = red, upcoming/completed = green. */
 body .treatment-matrix-row .matrix-time-cell.scheduled,
 body .matrix-time-cell.scheduled{background:linear-gradient(135deg,#e2f7e9 0%,#bce9cf 52%,#a6dfc0 100%)!important;border-color:rgba(65,153,105,.22)!important}
