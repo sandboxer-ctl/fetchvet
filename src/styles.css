@@ -5203,3 +5203,55 @@ body .patient-detail-modal>.page-close-row .close-control,
 body .exam-popup-page .patient-form-panel>.page-close-row .close-control{
   position:static!important;
 }
+
+
+/* Compact patient identity card pinned above patient-specific clinical pages. */
+body .patient-record-header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 16px!important;
+  padding:12px 14px!important;
+  border:1px solid rgba(111,151,196,.2)!important;
+  border-radius:14px!important;
+  background:linear-gradient(115deg,rgba(224,239,255,.82),rgba(255,255,255,.94))!important;
+  color:#172536!important;
+  text-align:left!important;
+  box-sizing:border-box!important;
+  box-shadow:0 3px 12px rgba(75,112,157,.06)!important;
+}
+body .patient-record-header-main,
+body .patient-record-header-details{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body .patient-record-header-main{flex-wrap:nowrap!important}
+body .patient-record-header-name,
+body .patient-record-header-owner,
+body .patient-record-header-weight{
+  font:700 14px/18px Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;
+}
+body .patient-record-header-name,
+body .patient-record-header-owner{
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body .patient-record-header-weight{margin-left:auto!important;flex:0 0 auto!important}
+body .patient-record-header-details{
+  font:12px/16px Arial,Helvetica,sans-serif!important;
+  color:#637286!important;
+  flex-wrap:wrap!important;
+}
+body .patient-record-header-cpr{margin-left:auto!important;font-weight:700!important;white-space:nowrap!important}
+body .patient-record-header:active{transform:scale(.995)!important}
+@media(max-width:560px){
+  body .patient-record-header{padding:11px 12px!important;margin-bottom:13px!important}
+  body .patient-record-header-details{gap:5px!important}
+}
