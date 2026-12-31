@@ -4796,7 +4796,7 @@ body .discharge .summary-actions.visit-summary-actions>button:nth-child(4){order
 
 /* Whiteboard cards now use the treatment-sheet card structure directly.
    The old whiteboard-patient-card selector carried conflicting legacy layouts. */
-body .page .patient-list > .patient-row.whiteboard-card-parity{
+body .patient-row.whiteboard-card-parity{
   display:flex!important;
   flex-direction:row!important;
   flex-wrap:nowrap!important;
@@ -4814,7 +4814,7 @@ body .page .patient-list > .patient-row.whiteboard-card-parity{
   text-align:left!important;
   box-sizing:border-box!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-info{
+body .patient-row.whiteboard-card-parity > .pet-info{
   display:flex!important;
   flex:1 1 auto!important;
   flex-direction:column!important;
@@ -4826,7 +4826,7 @@ body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-info{
   margin:0!important;
   padding:0!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line{
+body .patient-row.whiteboard-card-parity .pet-name-line{
   display:flex!important;
   flex-flow:row nowrap!important;
   align-items:baseline!important;
@@ -4837,28 +4837,28 @@ body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line{
   margin:0!important;
   padding:0!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .pet-name,
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .pet-owner-last,
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .patient-weight-name{
+body .patient-row.whiteboard-card-parity .pet-name-line > .pet-name,
+body .patient-row.whiteboard-card-parity .pet-name-line > .pet-owner-last,
+body .patient-row.whiteboard-card-parity .pet-name-line > .patient-weight-name{
   color:#111!important;
   font:700 14px/18px Arial,Helvetica,sans-serif!important;
   letter-spacing:0!important;
   white-space:nowrap!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .pet-name,
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .pet-owner-last{
+body .patient-row.whiteboard-card-parity .pet-name-line > .pet-name,
+body .patient-row.whiteboard-card-parity .pet-name-line > .pet-owner-last{
   flex:0 1 auto!important;
   min-width:0!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .pet-name-line > .patient-weight-name{
+body .patient-row.whiteboard-card-parity .pet-name-line > .patient-weight-name{
   flex:0 0 auto!important;
   margin:0 0 0 auto!important;
   padding:0!important;
   text-align:right!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalment{
+body .patient-row.whiteboard-card-parity .patient-signalment{
   display:flex!important;
   flex-flow:row nowrap!important;
   align-items:center!important;
@@ -4868,26 +4868,26 @@ body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalme
   margin:0!important;
   text-align:left!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalment .pet-age,
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalment-details{
+body .patient-row.whiteboard-card-parity .patient-signalment .pet-age,
+body .patient-row.whiteboard-card-parity .patient-signalment-details{
   color:#637286!important;
   font:12px/1.35 Arial,Helvetica,sans-serif!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalment-details{
+body .patient-row.whiteboard-card-parity .patient-signalment-details{
   flex:0 1 auto!important;
   min-width:0!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-signalment > .patient-card-cpr{
+body .patient-row.whiteboard-card-parity .patient-signalment > .patient-card-cpr{
   position:static!important;
   flex:0 0 auto!important;
   margin:0 0 0 auto!important;
   align-self:center!important;
   white-space:nowrap!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-flags{
+body .patient-row.whiteboard-card-parity > .pet-flags{
   display:flex!important;
   flex:0 0 auto!important;
   flex-direction:row!important;
@@ -4899,23 +4899,23 @@ body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-flags{
   margin:0!important;
   padding:0!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .whiteboard-status{
+body .patient-row.whiteboard-card-parity .whiteboard-status{
   display:block!important;
   flex:0 1 150px!important;
   width:150px!important;
   min-width:0!important;
   margin:0!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .whiteboard-status select{
+body .patient-row.whiteboard-card-parity .whiteboard-status select{
   display:block!important;
   width:100%!important;
   min-width:0!important;
   min-height:34px!important;
   height:34px!important;
 }
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-edit-button,
-body .page .patient-list > .patient-row.whiteboard-card-parity .whiteboard-treatment-button,
-body .page .patient-list > .patient-row.whiteboard-card-parity .patient-archive-button{
+body .patient-row.whiteboard-card-parity .patient-edit-button,
+body .patient-row.whiteboard-card-parity .whiteboard-treatment-button,
+body .patient-row.whiteboard-card-parity .patient-archive-button{
   display:grid!important;
   flex:0 0 34px!important;
   width:34px!important;
@@ -4926,21 +4926,21 @@ body .page .patient-list > .patient-row.whiteboard-card-parity .patient-archive-
   padding:0!important;
 }
 @media(max-width:560px){
-  body .page .patient-list > .patient-row.whiteboard-card-parity{
+  body .patient-row.whiteboard-card-parity{
     flex-wrap:wrap!important;
     gap:8px!important;
     padding:12px!important;
   }
-  body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-info{
+  body .patient-row.whiteboard-card-parity > .pet-info{
     flex:1 1 100%!important;
     width:100%!important;
   }
-  body .page .patient-list > .patient-row.whiteboard-card-parity > .pet-flags{
+  body .patient-row.whiteboard-card-parity > .pet-flags{
     flex:1 1 100%!important;
     width:100%!important;
     justify-content:flex-start!important;
   }
-  body .page .patient-list > .patient-row.whiteboard-card-parity .whiteboard-status{
+  body .patient-row.whiteboard-card-parity .whiteboard-status{
     flex:1 1 auto!important;
     width:auto!important;
   }
@@ -5257,4 +5257,22 @@ body .patient-record-header:active{transform:scale(.995)!important}
 @media(max-width:560px){
   body .patient-record-header{padding:11px 12px!important;margin-bottom:13px!important}
   body .patient-record-header-details{gap:5px!important}
+}
+
+
+/* Identical whiteboard patient card, pinned above each clinical record. */
+body .clinical-patient-sticky{
+  position:sticky!important;
+  top:0!important;
+  z-index:30!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+  padding:0 0 7px!important;
+  background:rgba(239,246,251,.94)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  backdrop-filter:blur(16px)!important;
+}
+body .sheet-sticky>.patient-row.whiteboard-card-parity{
+  width:100%!important;
+  margin:0!important;
 }
