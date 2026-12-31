@@ -24,6 +24,6 @@ test("visit summary has no dictation control", () => {
 });
 
 test("footer icon size has no later contradictory 17px override", () => {
-  assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>svg\{width:24px!important;height:24px!important/);
+  assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>svg\{width:28px!important;height:28px!important/);
   assert.doesNotMatch(css, /bottom-icon-nav button:not\(\.always-back\) svg\{width:17px/);
 });
