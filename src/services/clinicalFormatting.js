@@ -101,6 +101,13 @@ export function roundClockTimes(value) {
   });
 }
 
+/** Treatment/recheck scheduling is hour-only. Invalid input is never guessed. */
+export function scheduledTime(hour, period) {
+  if (typeof hour !== "string" || !/^(0?[1-9]|1[0-2])$/.test(hour)) return "";
+  if (period !== "AM" && period !== "PM") return "";
+  return Number(hour) + ":00 " + period;
+}
+
 /** Returns the visible 24-hour timeline offsets for a one-time or recurring order. */
 export function scheduledOccurrences(time, frequency = "Once", timelineStartHour = 0) {
   const startHour = hourFromTime(time);
