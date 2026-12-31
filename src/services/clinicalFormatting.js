@@ -2,7 +2,7 @@ const MS_PER_DAY = 86_400_000;
 
 /** Accept only one-time or q followed by a positive whole number and hr/min. */
 export function isValidTreatmentFrequency(value) {
-  return /^(?:Once|q[1-9]\d*(?:hr|min))$/i.test(String(value ?? "").trim());
+  return /^(?:Once|q[1-9]\d*(?:h|hr|hrs|hours?))$/i.test(String(value ?? "").trim());
 }
 
 export function formatPhone(value) {
@@ -88,6 +88,15 @@ export function roundClockTime(value) {
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return value;
   const rounded = (hour + (minute >= 30 ? 1 : 0)) % 24;
   return String(rounded).padStart(2, "0") + ":00" + match[3];
+}
+
+/** Resolve one hourly cell without allowing stale administrations or terminal order states to leak across the day. */
+export function resolveOccurrenceStatus({ hasAdministration = false, entryStatus = "Scheduled", isFirstOccurrence = false, minutesUntilDue = Infinity } = {}) {
+  if (hasAdministration) return "Completed";
+  if (isFirstOccurrence && ["Completed", "Held", "Skipped", "Not completed", "Discontinued"].includes(entryStatus)) return entryStatus;
+  if (minutesUntilDue < 0) return "Overdue";
+  if (minutesUntilDue <= 60) return "Due";
+  return "Scheduled";
 }
 
 /** Normalizes embedded clinical clock times to hour-only documentation. */
