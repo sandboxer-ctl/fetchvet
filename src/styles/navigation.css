@@ -18,23 +18,26 @@
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:4px!important;
+  gap:5px!important;
+  color:#8196b1!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > span{
   font:600 12px/1.35 Arial,Helvetica,sans-serif!important;
-  color:#637286!important;
+  color:#8196b1!important;
   letter-spacing:0!important;
   white-space:nowrap!important;
 }
 #root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
   display:block!important;
   box-sizing:border-box!important;
-  width:18px!important;
-  height:18px!important;
-  min-width:18px!important;
-  min-height:18px!important;
-  max-width:18px!important;
-  max-height:18px!important;
-  flex:0 0 18px!important;
-  stroke-width:1.8!important;
+  width:28px!important;
+  height:28px!important;
+  min-width:28px!important;
+  min-height:28px!important;
+  max-width:28px!important;
+  max-height:28px!important;
+  flex:0 0 28px!important;
+  color:#8196b1!important;
+  stroke:#8196b1!important;
+  stroke-width:1.9!important;
 }
