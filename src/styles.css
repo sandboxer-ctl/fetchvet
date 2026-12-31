@@ -5610,3 +5610,9 @@ body .bottom-icon-nav>button:not(.always-back)>svg{width:28px!important;height:2
 
 /* The treatment-sheet patient card also scrolls with the page. */
 body .sheet-mode .sheet-sticky{position:static!important;top:auto!important;z-index:auto!important}
+
+
+/* Make the bottom navigation icons unmistakably larger. */
+body .bottom-icon-nav{height:calc(76px + env(safe-area-inset-bottom))!important;padding-top:5px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
+body .bottom-icon-nav>button:not(.always-back){height:64px!important;min-height:64px!important;gap:3px!important}
+body .bottom-icon-nav>button:not(.always-back)>svg{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;stroke-width:1.7!important}
