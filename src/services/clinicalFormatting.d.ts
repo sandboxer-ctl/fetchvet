@@ -1,4 +1,4 @@
-/** Validates Once or q followed by a positive whole number and hr/min. */
+/** Validates Once or q followed by a positive whole number of hours only. */
 export function isValidTreatmentFrequency(value: string): boolean;
 export function formatPhone(value: string): string;
 export function convertWeightValue(value: string, from: "kg" | "lb", to: "kg" | "lb"): string;
@@ -15,3 +15,6 @@ export function scheduledOccurrences(time: string, frequency?: string, timelineS
 export function roundClockTime(value: string): string;
 /** Rounds embedded 12-hour and 24-hour clock labels to the nearest hour. */
 export function roundClockTimes(value: string): string;
+
+/** Resolves a single hourly treatment cell using its administration and occurrence status. */
+export function resolveOccurrenceStatus(options?: { hasAdministration?: boolean; statusOverride?: string; entryStatus?: string; isFirstOccurrence?: boolean; minutesUntilDue?: number }): string;
