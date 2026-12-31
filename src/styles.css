@@ -3492,20 +3492,7 @@ body .brand-word,
 body .brand-period,
 body .top-appbar .brand{
   font-weight:900!important;
-}/* Enforce the same button gradient in navigation, forms, dialogs, and patient records. */
-body button,
-body .app-shell button,
-body .overlay button{
-  background:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
-  background-image:linear-gradient(105deg,#dcecff 0%,#c9e1f8 55%,#b8d8f4 100%)!important;
-  color:#345f89!important;
-  border-color:rgba(75,90,105,.18)!important;
-  box-shadow:0 2px 7px rgba(93,137,183,.12)!important;
-}body button:disabled,
-body .app-shell button:disabled,
-body .overlay button:disabled{
-  opacity:.55!important;
-}/* Whiteboard search and add action share one aligned row. */
+}/* Button colors remain owned by each control's original component styles. *//* Whiteboard search and add action share one aligned row. */
 body .page .search-row{
   display:flex!important;
   align-items:center!important;
@@ -5605,13 +5592,7 @@ body .clinical-patient-sticky{top:calc(58px + env(safe-area-inset-top) + 4px)!im
 body .sheet-mode .page .panel.glass:has(>.clinical-patient-sticky){padding-top:initial!important}
 
 
-/* Refined, lighter typography and icon scale. Preserve all existing gradients and surfaces. */
-body .app-shell{ -webkit-font-smoothing:antialiased!important; }
-body .app-shell button{font-size:11px!important;font-weight:500!important;}
-body .app-shell :is(h1,h2,h3,h4,label,.eyebrow,.hint,.saved-document summary){font-weight:500!important;}
-body .app-shell :is(p,span,small,li,td,th){font-weight:400!important;}
-body .app-shell svg{width:13px;height:13px;stroke-width:1.55!important;}
-body .app-shell button svg{width:13px!important;height:13px!important;stroke-width:1.55!important;}
+/* Preserve each component's authored typography and icon sizing. */
 
 /* Weight stays on the patient-name line with its existing typography; only its position changes. */
 body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 0 auto!important;margin:0 0 0 6px!important;padding:0!important;text-align:left!important;align-self:baseline!important}
