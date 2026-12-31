@@ -5601,7 +5601,7 @@ body .discharge>label{font-weight:700!important}
 
 /* Keep the fixed patient card below the app bar and reserve its space in the page flow. */
 body .page .panel.glass:has(>.clinical-patient-sticky){padding-top:118px!important}
-body .clinical-patient-sticky{top:calc(58px + env(safe-area-inset-top) + 34px)!important}
+body .clinical-patient-sticky{top:calc(58px + env(safe-area-inset-top) + 4px)!important}
 body .sheet-mode .page .panel.glass:has(>.clinical-patient-sticky){padding-top:initial!important}
 
 
