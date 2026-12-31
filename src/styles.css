@@ -5581,3 +5581,21 @@ body .treatment-matrix-row .matrix-time-cell.overdue{background:#f7d8d8!importan
 /* Bottom navigation captions stay legible without being clipped: the rail scrolls horizontally. */
 body .bottom-icon-nav button:not(.always-back){flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding:3px 9px!important}
 body .bottom-icon-nav button:not(.always-back) span{font-size:13.5px!important;line-height:1.15!important;white-space:nowrap!important}
+
+
+/* Patient record card: fixed at the top on patient-specific pages; treatment sheet owns its own sticky wrapper. */
+body .clinical-patient-sticky{position:fixed!important;top:calc(58px + env(safe-area-inset-top) + 4px)!important;left:50%!important;transform:translateX(-50%)!important;width:min(calc(100% - 28px),760px)!important;z-index:65!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important}
+body .clinical-patient-sticky>.patient-row{pointer-events:auto!important}
+body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
+body .sheet-mode .clinical-patient-sticky{position:static!important;transform:none!important;width:100%!important;pointer-events:auto!important}
+body .sheet-mode .clinical-patient-sticky>.patient-row{pointer-events:auto!important}
+body .patient-row.sheet-patient-card{background:rgba(255,255,255,.97)!important}
+body .patient-row.sheet-patient-card .patient-signalment{display:flex!important;align-items:center!important;min-width:0!important}
+body .patient-row.sheet-patient-card .patient-signalment-details{flex:0 1 auto!important;min-width:0!important}
+body .patient-row.sheet-patient-card .patient-weight-name{flex:0 0 auto!important;margin-left:6px!important;white-space:nowrap!important;text-align:left!important}
+body .soap-section-heading{margin:8px 0 10px!important;font:700 15px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.04em!important;color:#36536f!important}
+body .client-communication>.scribe-controls{margin:8px 0 10px!important}
+body .discharge>.scribe-controls{margin:0 0 10px!important}
+body .discharge>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0 0 12px!important}
+body .discharge>label>select{width:100%!important;order:2!important}
+body .discharge>label{font-weight:700!important}
