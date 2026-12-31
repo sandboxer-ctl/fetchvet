@@ -16,7 +16,7 @@ test("page buttons keep component-owned visual variants", () => {
 test("patient cards scroll with the page above the panel border", () => {
   assert.match(app, /createPortal\(<div className="clinical-patient-sticky">\{card\}<\/div>,document\.querySelector\("\.page"\)\|\|document\.body\)/);
   assert.match(app, /className="clinical-patient-slot"/);
-  assert.match(css, /body \.page \.clinical-patient-sticky\{position:absolute!important;top:0!important/);
+  assert.match(css, /body \.page \.clinical-patient-sticky\{position:absolute!important;top:0!important/);\n  assert.match(css, /width:calc\(100vw - 260px\)!important;max-width:none!important/);\n  assert.match(css, /body \.page \.clinical-patient-sticky\{width:calc\(100vw - 18px\)!important;max-width:none!important\}/);\n  assert.doesNotMatch(css, /clinical-patient-sticky[^{}]*760px/);
   assert.match(css, /\.sheet-mode \.treatment-list-page>\.sheet-sticky\{position:sticky!important/);
   assert.doesNotMatch(css, /body \.sheet-mode \.sheet-sticky\{position:static!important/);
 });
@@ -35,8 +35,8 @@ test("footer glyphs override the global 14px Lucide rule without changing labels
   assert.match(css, /#root svg\.lucide\{width:14px!important/);
   assert.match(main, /import "\.\/styles\/navigation\.css";/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > svg\.lucide\.bottom-nav-glyph/);
-  assert.match(navigationCss, /width:44px!important/);
-  assert.match(navigationCss, /height:44px!important/);
+  assert.match(navigationCss, /width:28px!important/);
+  assert.match(navigationCss, /height:28px!important/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
   assert.match(navigationCss, /font:700 12px\/1\.2 Arial,Helvetica,sans-serif!important/);
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
