@@ -5481,7 +5481,7 @@ body .notes-page>.unified-dictate{width:100%!important;margin:0!important}body .
 
 /* Final chrome, card, button and compact unit-toggle alignment. */
 body .top-appbar .top-user>.top-date,body .top-appbar .top-user>.top-clock{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;color:#8196b1!important;font-variant-numeric:tabular-nums!important;letter-spacing:.02em!important}
-body .bottom-icon-nav button:not(.always-back) span{font:700 13.5px/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:.015em!important}
+
 body .clinical-patient-sticky{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;margin:0 0 10px!important;border:0!important;outline:0!important;box-shadow:none!important}
 body .clinical-patient-sticky::before,body .clinical-patient-sticky::after{content:none!important;display:none!important}
 body .patient-row.sheet-patient-card,body .page .patient-list>.patient-row{border:1px solid rgba(157,174,190,.34)!important;outline:0!important;box-shadow:none!important;filter:none!important}
@@ -5502,10 +5502,6 @@ body .treatment-matrix-row.hourly-order .matrix-time-cell.overdue{background:#f7
 body .treatment-matrix-row .matrix-time-cell.scheduled{background:#e5f3e9!important}
 body .treatment-matrix-row .matrix-time-cell.due{background:#fff4c9!important}
 body .treatment-matrix-row .matrix-time-cell.overdue{background:#f7d8d8!important}
-
-/* Bottom navigation captions stay legible without being clipped: the rail scrolls horizontally. */
-body .bottom-icon-nav button:not(.always-back){flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding:3px 9px!important}
-body .bottom-icon-nav button:not(.always-back) span{font-size:13.5px!important;line-height:1.15!important;white-space:nowrap!important}
 
 
 /* Patient record card: fixed at the top on patient-specific pages; treatment sheet owns its own sticky wrapper. */
@@ -5541,32 +5537,8 @@ body .sheet-mode .page .panel.glass:has(.clinical-patient-slot){margin-top:0!imp
 /* Weight stays on the patient-name line with its existing typography; only its position changes. */
 body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 0 auto!important;margin:0 0 0 6px!important;padding:0!important;text-align:left!important;align-self:baseline!important}
 
-/* Footer navigation: exact header date/time typography and slightly larger footer-only icons. */
-body .bottom-icon-nav>button:not(.always-back)>span{font:700 12px/1.35 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important}
-
-
 /* The treatment-sheet patient card also scrolls with the page. */
 body .sheet-mode .sheet-sticky{position:static!important;top:auto!important;z-index:auto!important}
-
-
-/* Make the bottom navigation icons unmistakably larger. */
-body .bottom-icon-nav{height:calc(76px + env(safe-area-inset-bottom))!important;padding-top:5px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
-body .bottom-icon-nav>button:not(.always-back){height:64px!important;min-height:64px!important;gap:3px!important}
-
-
-/* Final bottom navigation sizing: larger icons with room to breathe. */
-body nav.bottom-icon-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;align-items:center!important}
-body nav.bottom-icon-nav>button:not(.always-back){height:76px!important;min-height:76px!important;gap:3px!important;justify-content:center!important}
-body nav.bottom-icon-nav>button:not(.always-back)>span{font-size:12px!important;line-height:1.2!important}
-body nav.bottom-icon-nav button:not(.always-back){
-  height:78px!important;
-  min-height:78px!important;
-  gap:5px!important;
-}
-body nav.bottom-icon-nav{
-  height:calc(90px + env(safe-area-inset-bottom))!important;
-  padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
-}
 
 
 /* Treatment-sheet timing states: due soon = app blue, overdue = red, upcoming/completed = green. */
