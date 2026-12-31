@@ -32,7 +32,7 @@ export function BottomNavigation(props:BottomNavigationProps) {
     <button className={page==="exam"?"active":""} aria-label="physical exam" title="physical exam" onClick={onPhysicalExam}><Stethoscope size={21}/><span>PHYSICAL EXAM</span></button>
     <button className={page==="soap"?"active":""} aria-label="SOAP" title="SOAP" onClick={onSoap}><ClipboardPenLine size={21}/><span>SOAP</span></button>
     <button className={page==="create"?"active":""} aria-label="dvm orders" title="dvm orders" onClick={onOrders}><ClipboardPlus size={21}/><span>DVM ORDERS</span></button>
-    <button className={page==="sheet"?"active":""} aria-label="TREATMENTS" title="TREATMENTS" onClick={onTreatments}><ClipboardList size={21}/><span>TREATMENTS</span></button>
+    <button className={page==="sheet"?"active":""} aria-label="TREATMENTS" title="TREATMENTS" onClick={onTreatments}><Stethoscope size={21}/><span>TREATMENTS</span></button>
     <button className={page==="discharge"?"active":""} aria-label="visit summary" title="visit summary" onClick={onVisitSummary}><FileText size={21}/><span>VISIT SUMMARY</span></button>
     <button className={page==="archive"?"active":""} aria-label="archive" title="archive" onClick={onArchive}><Archive size={21}/><span>ARCHIVE</span></button>
     <button type="button" className={page==="settings"?"active":""} aria-label="SETTINGS" title="SETTINGS" onClick={onSettings}><UserRound size={21}/><span>SETTINGS</span></button>
