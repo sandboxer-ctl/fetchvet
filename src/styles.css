@@ -5183,3 +5183,23 @@ body .sheet-page-close-row .sheet-page-close{top:auto!important;right:auto!impor
   body .page-close-row{margin-bottom:12px!important}
   body .sheet-page-close-row{padding:0 12px!important}
 }
+
+/* Modal close controls use the same inset header row as page panels. */
+body .treatment-entry-panel>.page-close-row,
+body .patient-detail-modal>.page-close-row,
+body .exam-popup-page .patient-form-panel>.page-close-row{
+  padding:0!important;
+  margin:0 0 14px!important;
+}
+body .patient-detail-modal>.page-close-row{margin-bottom:12px!important}
+body .patient-detail-modal>header{padding-right:0!important}
+body .patient-detail-modal .patient-detail-close.close-control{
+  position:static!important;
+  top:auto!important;
+  right:auto!important;
+}
+body .treatment-entry-panel>.page-close-row .close-control,
+body .patient-detail-modal>.page-close-row .close-control,
+body .exam-popup-page .patient-form-panel>.page-close-row .close-control{
+  position:static!important;
+}
