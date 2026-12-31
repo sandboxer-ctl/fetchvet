@@ -91,8 +91,9 @@ export function roundClockTime(value) {
 }
 
 /** Resolve one hourly cell without allowing stale administrations or terminal order states to leak across the day. */
-export function resolveOccurrenceStatus({ hasAdministration = false, entryStatus = "Scheduled", isFirstOccurrence = false, minutesUntilDue = Infinity } = {}) {
+export function resolveOccurrenceStatus({ hasAdministration = false, statusOverride = "", entryStatus = "Scheduled", isFirstOccurrence = false, minutesUntilDue = Infinity } = {}) {
   if (hasAdministration) return "Completed";
+  if (statusOverride) return statusOverride;
   if (isFirstOccurrence && ["Completed", "Held", "Skipped", "Not completed", "Discontinued"].includes(entryStatus)) return entryStatus;
   if (minutesUntilDue < 0) return "Overdue";
   if (minutesUntilDue <= 60) return "Due";
