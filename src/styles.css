@@ -5757,6 +5757,7 @@ html body .page .panel.glass label:last-child{margin-bottom:0!important}
 html body .page .panel.glass .fields{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
   row-gap:12px!important;
   column-gap:12px!important;
   margin:0!important;
