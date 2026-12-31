@@ -5604,7 +5604,7 @@ body .sheet-mode .page .panel.glass:has(.clinical-patient-slot){margin-top:0!imp
 body .patient-row.sheet-patient-card .pet-name-line>.patient-weight-name{flex:0 0 auto!important;margin:0 0 0 6px!important;padding:0!important;text-align:left!important;align-self:baseline!important}
 
 /* Footer navigation: exact header date/time typography and slightly larger footer-only icons. */
-body .bottom-icon-nav>button:not(.always-back)>span{font:700 13.5px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important}
+body .bottom-icon-nav>button:not(.always-back)>span{font:700 12px/1.35 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important}
 body .bottom-icon-nav>button:not(.always-back)>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;stroke-width:1.65!important}
 
 
