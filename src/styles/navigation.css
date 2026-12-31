@@ -30,13 +30,13 @@
 #root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
   display:block!important;
   box-sizing:border-box!important;
-  width:28px!important;
-  height:28px!important;
-  min-width:28px!important;
-  min-height:28px!important;
-  max-width:28px!important;
-  max-height:28px!important;
-  flex:0 0 28px!important;
+  width:26px!important;
+  height:26px!important;
+  min-width:26px!important;
+  min-height:26px!important;
+  max-width:26px!important;
+  max-height:26px!important;
+  flex:0 0 26px!important;
   color:#8196b1!important;
   stroke:#8196b1!important;
   stroke-width:1.9!important;
