@@ -1,5 +1,5 @@
 import React from "react";
-import {Archive,Plus,Sparkles,UserCog} from "lucide-react";
+import {Archive,Plus,Stethoscope,UserCog} from "lucide-react";
 import type {FlowStatus,Patient} from "../domain/cageside";
 
 type PatientCardProps = {
@@ -28,7 +28,7 @@ export function PatientCard({patient,variant,ageLabel,onOpen,onStatusChange,onOt
     <span className="pet-flags">
       <label className="whiteboard-status" onClick={event=>event.stopPropagation()}><select aria-label={"Change "+patient.name+" patient status"} value={patient.flowStatus} onChange={event=>onStatusChange(event.target.value as FlowStatus)}><option value="">Select status</option>{(["Ready for triage","Outpatient","ICU","Ready to admit","Ready for discharge","Discharged","Medical boarding","Other"] as FlowStatus[]).map(value=><option key={value}>{value}</option>)}</select>{patient.flowStatus==="Other"&&<input className="whiteboard-other-status" aria-label={"Custom status for "+patient.name} value={patient.otherStatus||""} onChange={event=>onOtherStatusChange(event.target.value)} placeholder="Enter status"/>}</label>
       <button className="patient-edit-button icon-button primary" aria-label="Edit patient" title="Edit patient" onClick={event=>{event.stopPropagation();onEdit()}}><UserCog size={14}/></button>
-      <button className="whiteboard-treatment-button icon-button primary" aria-label="AI scribe" title="AI scribe" onClick={event=>{event.stopPropagation();onScribe()}}><Sparkles size={14} className="dictate-star-icon"/></button>
+      <button className="whiteboard-treatment-button icon-button primary" aria-label="Physical exam" title="Physical exam" onClick={event=>{event.stopPropagation();onScribe()}}><Stethoscope size={14}/></button>
       {whiteboard?<button className="patient-archive-button icon-button primary" aria-label={"Archive "+patient.name} title="Archive patient" onClick={event=>{event.stopPropagation();onArchive?.()}}><Archive size={14}/></button>:<button className="sheet-add-treatment-button icon-button primary" aria-label="Add treatment" title="Add treatment" onClick={event=>{event.stopPropagation();onAddTreatment?.()}}><Plus size={14}/></button>}
     </span>
   </div>;
