@@ -1,3 +1,5 @@
+/** Validates Once or q followed by a positive whole number and hr/min. */
+export function isValidTreatmentFrequency(value: string): boolean;
 export function formatPhone(value: string): string;
 export function convertWeightValue(value: string, from: "kg" | "lb", to: "kg" | "lb"): string;
 export function ageFromDob(dob: string, referenceDate?: Date): string;
