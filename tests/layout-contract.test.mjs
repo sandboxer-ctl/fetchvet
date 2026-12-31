@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+const navigationCss = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
+const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
 const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 
 test("page buttons keep component-owned visual variants", () => {
@@ -28,8 +30,11 @@ test("visit summary has no dictation control", () => {
   assert.doesNotMatch(summary, /unified-dictate/);
 });
 
-test("footer icon size has no later contradictory 17px override", () => {
-  assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>svg\{width:28px!important;height:28px!important/);
-  assert.doesNotMatch(css, /bottom-icon-nav button:not\(\.always-back\) svg\{width:17px/);
+test("footer glyphs override the global 14px Lucide rule without changing labels", () => {
+  assert.match(css, /#root svg\.lucide\{width:14px!important/);
+  assert.match(main, /import "\.\/styles\/navigation\.css";/);
+  assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > svg\.lucide\.bottom-nav-glyph/);
+  assert.match(navigationCss, /width:44px!important/);
+  assert.match(navigationCss, /height:44px!important/);
   assert.match(css, /body \.bottom-icon-nav>button:not\(\.always-back\)>span\{font:700 12px\/1\.35 Arial,Helvetica,sans-serif!important/);
 });
