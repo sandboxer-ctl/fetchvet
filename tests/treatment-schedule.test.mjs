@@ -30,3 +30,9 @@ test("hourly occurrence status honors completed, held, skipped, and discontinued
   assert.equal(resolveOccurrenceStatus({ entryStatus: "Discontinued", isFirstOccurrence: true }), "Discontinued");
   assert.equal(resolveOccurrenceStatus({ entryStatus: "Completed", isFirstOccurrence: true }), "Completed");
 });
+
+
+test("an occurrence-specific status overrides only its matching hourly cell", () => {
+  assert.equal(resolveOccurrenceStatus({ statusOverride: "Skipped", entryStatus: "Scheduled", isFirstOccurrence: false, minutesUntilDue: -30 }), "Skipped");
+  assert.equal(resolveOccurrenceStatus({ entryStatus: "Scheduled", isFirstOccurrence: false, minutesUntilDue: -30 }), "Overdue");
+});
