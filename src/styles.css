@@ -5923,3 +5923,88 @@ html body .page .panel.glass .saved-document{
     right:4px!important;
   }
 }
+
+
+/* Unified action alignment and spacing rhythm across clinical pages. */
+:root{
+  --clinical-space-1:4px;
+  --clinical-space-2:8px;
+  --clinical-space-3:12px;
+  --clinical-space-4:16px;
+  --clinical-control-height:42px;
+}
+html body .page .panel.glass .panel-section-heading{
+  margin-bottom:var(--clinical-space-3)!important;
+}
+html body .page .panel.glass :is(.draft-order-tools,.scribe-controls,.summary-actions,.template-actions,.patient-form-actions,.actions){
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:stretch!important;
+  gap:var(--clinical-space-2)!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+html body .page .panel.glass :is(.draft-order-tools,.scribe-controls,.summary-actions,.template-actions,.patient-form-actions,.actions)>button{
+  display:inline-flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:var(--clinical-control-height)!important;
+  height:var(--clinical-control-height)!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+}
+html body .page .panel.glass .actions>.hint{
+  display:flex!important;
+  flex:1 1 100%!important;
+  align-items:center!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html body .page .panel.glass .actions>.icon-only-action{
+  flex:0 0 var(--clinical-control-height)!important;
+  width:var(--clinical-control-height)!important;
+  min-width:var(--clinical-control-height)!important;
+  padding:0!important;
+}
+html body .page .panel.glass :is(.fields,.modal-fields){
+  column-gap:var(--clinical-space-3)!important;
+  row-gap:var(--clinical-space-3)!important;
+}
+html body .page .panel.glass :is(.fields,.modal-fields)>label{
+  gap:var(--clinical-space-2)!important;
+  margin:0!important;
+}
+html body .page .panel.glass .create-section{
+  padding:var(--clinical-space-4) 0!important;
+  margin:0!important;
+}
+html body .page .panel.glass .create-section>h3{
+  margin:0 0 var(--clinical-space-3)!important;
+}
+html body .page .panel.glass :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea){
+  margin:0!important;
+}
+html body .page .panel.glass :is(.scribe-controls,.summary-actions,.draft-order-tools,.template-actions,.patient-form-actions,.actions)+*{
+  margin-top:0!important;
+}
+@media(max-width:560px){
+  html body .page .panel.glass :is(.draft-order-tools,.scribe-controls,.summary-actions,.template-actions,.patient-form-actions,.actions){
+    gap:var(--clinical-space-2)!important;
+  }
+  html body .page .panel.glass :is(.draft-order-tools,.scribe-controls,.summary-actions,.template-actions,.patient-form-actions,.actions)>button{
+    flex:1 1 calc(50% - var(--clinical-space-2))!important;
+  }
+  html body .page .panel.glass .actions>.icon-only-action{
+    flex:0 0 var(--clinical-control-height)!important;
+  }
+  html body .page .panel.glass :is(.fields,.modal-fields){
+    column-gap:10px!important;
+    row-gap:12px!important;
+  }
+}
