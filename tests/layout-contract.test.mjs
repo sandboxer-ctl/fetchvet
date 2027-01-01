@@ -42,7 +42,7 @@ test("footer glyphs override the global 14px Lucide rule and footer labels match
   assert.match(navigationCss, /width:26px!important/);
   assert.match(navigationCss, /height:26px!important/);
   assert.match(navigationCss, /#root nav\.bottom-icon-nav > button:not\(\.always-back\) > span/);
-  assert.match(navigationCss, /font:800 9px Arial,sans-serif!important/);
+  assert.match(navigationCss, /font:800 9px(?:\/1\.1)? Arial,sans-serif!important/);
   assert.match(navigationCss, /color:#8196b1!important/);
   assert.match(navigationCss, /letter-spacing:\.09em!important/);
   assert.doesNotMatch(css, /body (?:nav\.)?\.bottom-icon-nav[^{}]*\{[^}]*?(?:height:|font:|font-size:)/s);
@@ -59,7 +59,7 @@ test("selected-patient cards share Whiteboard width and treatment-sheet inset", 
 });
 
 test("bottom navigation labels match the treatment sheet ORDER / FREQUENCY heading", () => {
-  assert.match(navigationCss, /font:800 9px Arial,sans-serif!important/);
+  assert.match(navigationCss, /font:800 9px(?:\/1\.1)? Arial,sans-serif!important/);
   assert.match(navigationCss, /letter-spacing:\.09em!important/);
   assert.match(css, /\.treatment-matrix-head \.treatment-order-label\{[^}]*font:800 9px Arial,sans-serif;letter-spacing:\.09em/);
 });
