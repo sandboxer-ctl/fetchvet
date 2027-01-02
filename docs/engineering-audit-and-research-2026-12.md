@@ -303,3 +303,56 @@ The old account-settings popup is now removed from the application. User profile
 ### Latest verification
 
 The latest main-branch preview workflow run for commit 8a15d0998e8e98f72cfd8a09d0b6259ad56aeb15 completed successfully: TypeScript/Vite build passed, all 21 automated tests passed, and the isolated Cloudflare preview deployment succeeded. This verifies build, unit/schema tests, and deployment only; it does not constitute browser visual QA, iPhone Safari testing, security certification, or production readiness.
+
+
+## Main-branch structural audit — 2026-12-31
+
+### Confirmed repository findings
+
+Measured directly from the repository at the audit baseline:
+
+- `src/styles.css`: 366,320 bytes, 5,604 lines, approximately 6,688 `!important` declarations.
+- `src/App.tsx`: 105,579 bytes in 110 source lines, with a large concentration of state and workflow logic in one component.
+- `package.json`: all direct dependencies use floating `latest` versions; no lockfile is committed.
+- The preview application persists demo patient records and user preferences in browser localStorage.
+- The D1 schema migrations exist, but the README confirms that the Worker does not yet bind D1 or expose clinical CRUD endpoints.
+- The preview authentication and AI endpoints are explicitly demo-only. The application is not approved for real patient/client data or clinical use.
+
+### Confirmed visual regression causes
+
+1. A broad selector, `body .page button:not(...)`, applied the same gradient, border, shadow, font, minimum height, and padding to nearly every page button. This overrode the component-level distinction between primary and secondary actions.
+2. The footer had a 24px direct-child SVG rule followed by a later descendant SVG rule setting the same icons to 17px. The later rule won.
+3. Non-treatment patient cards were rendered inside `.panel.glass` while using `position: fixed`. The panel uses `backdrop-filter`. WebKit documents that `backdrop-filter` establishes a containing block for fixed-position descendants, so the card was not reliably viewport-fixed.
+4. The stylesheet compensated for the card's out-of-flow positioning with a fixed 118px panel padding. This remains a legacy layout reservation and should be replaced with measured sizing as part of the broader layout refactor.
+
+### Changes made on `repair/cageside-layout-foundation`
+
+- Non-treatment patient cards now render through a React portal attached to `document.body`, outside the blurred panel containing block.
+- The patient page panel still recognizes a small placeholder marker so existing content spacing is retained during this first safe positioning correction.
+- The card stacking level is below modal overlays and below the fixed header/navigation layers.
+- The broad page-wide button styling rule was removed. Existing explicit `.primary`, `.secondary`, selected-control, and icon-control styles now own their appearance.
+- The contradictory 17px footer icon override was removed; the intended 24px direct SVG sizing remains.
+- Added `tests/layout-contract.test.mjs` to prevent reintroducing these three regressions.
+
+### Research basis
+
+- [WebKit bug 215256 — backdrop-filter establishes a containing block for fixed descendants](https://bugs.webkit.org/show_bug.cgi?id=215256). The issue was resolved as expected behavior, not a browser defect.
+- [MDN — CSS specificity and !important](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity). Prefer component-owned declarations and avoid using !important to wage specificity conflicts.
+- [MDN — CSS cascade layers](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers). Use explicit ownership/layers rather than accumulating overrides.
+- [React — Scaling up with reducer and context](https://react.dev/learn/scaling-up-with-reducer-and-context). Consolidate related state transitions and separate provider logic from presentation as the app grows.
+- [IDEXX SmartFlow](https://software.idexx.com/products/SmartFlow). Its product workflow highlights treatment sheets, patient status, and visibility across care teams.
+- [Instinct Treatment Plan](https://instinct.vet/products/instinct-treatment-plan/). Its product workflow highlights real-time patient boards, care status, overdue tasks, and upcoming treatments.
+
+### Remaining work and release gates
+
+This branch is an initial structural repair, not a completed application-wide refactor. Still required:
+
+1. Run CI build and all tests on the branch.
+2. Verify the portal positioning and all button variants with screenshot-based visual regression at phone and tablet sizes.
+3. Test actual iOS Safari/iPadOS Safari, including scrolling, safe areas, keyboard, modal overlays, and viewport resizing.
+4. Replace the fixed 118px reservation with a measured patient-card slot after visual QA confirms the final card dimensions.
+5. Break the monolithic app component into page and state modules in small, behavior-preserving steps.
+6. Pin dependencies and commit a reproducible lockfile.
+7. Complete server authentication, tenant isolation, durable clinical persistence, concurrency, audit history, AI-source traceability, and security review before any real clinical data is used.
+
+No production deployment was performed. Passing build/tests alone is not visual or clinical validation.

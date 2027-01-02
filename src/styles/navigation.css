@@ -1,0 +1,151 @@
+/* Authoritative footer navigation styles. Imported after the legacy app stylesheet. */
+#root nav.bottom-icon-nav{
+  height:calc(96px + env(safe-area-inset-bottom))!important;
+  padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:2px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;
+}
+#root nav.bottom-icon-nav::-webkit-scrollbar{display:none!important}
+#root nav.bottom-icon-nav > button:not(.always-back){
+  flex:0 0 76px!important;
+  width:76px!important;
+  min-width:76px!important;
+  max-width:76px!important;
+  padding:3px 2px!important;
+  height:84px!important;
+  min-height:84px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  color:#8196b1!important;
+}
+#root nav.bottom-icon-nav > button:not(.always-back) > span{
+  display:block!important;
+  width:100%!important;
+  font:800 9px Arial,sans-serif!important;
+  line-height:1.1!important;
+  color:#8196b1!important;
+  letter-spacing:.09em!important;
+  white-space:normal!important;
+  text-align:center!important;
+}
+#root nav.bottom-icon-nav > button:not(.always-back) > svg.lucide.bottom-nav-glyph{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:26px!important;
+  height:26px!important;
+  min-width:26px!important;
+  min-height:26px!important;
+  max-width:26px!important;
+  max-height:26px!important;
+  flex:0 0 26px!important;
+  color:#8196b1!important;
+  stroke:#8196b1!important;
+  stroke-width:1.8!important;
+}
+
+/* Patient-dependent destinations stay visibly muted until a patient is selected. */
+#root nav.bottom-icon-nav > button:disabled,
+#root nav.bottom-icon-nav > button:disabled > span,
+#root nav.bottom-icon-nav > button:disabled > svg.lucide.bottom-nav-glyph{
+  color:#c7d0dc!important;
+  stroke:#c7d0dc!important;
+}
+#root nav.bottom-icon-nav > button:disabled{
+  cursor:not-allowed!important;
+}
+
+
+/* Close controls: overlay the panel corner instead of reserving a full layout row. */
+body .page .panel.glass,
+body .modal.glass,
+body .archive-page{
+  position:relative!important;
+}
+body .page-close-row,
+body .sheet-page-close-row,
+body .archive-page-close-row{
+  position:absolute!important;
+  top:6px!important;
+  right:6px!important;
+  inset-inline-end:6px!important;
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  z-index:35!important;
+  pointer-events:none!important;
+}
+body .page-close-row>.close-control,
+body .sheet-page-close-row>.close-control,
+body .archive-page-close-row>.close-control{
+  position:static!important;
+  inset:auto!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#87939d!important;
+  pointer-events:auto!important;
+  -webkit-tap-highlight-color:transparent;
+}
+body .page-close-row>.close-control:active,
+body .sheet-page-close-row>.close-control:active,
+body .archive-page-close-row>.close-control:active{
+  background:rgba(112,139,158,.10)!important;
+  transform:none!important;
+}
+body .page-close-row>.close-control svg,
+body .sheet-page-close-row>.close-control svg,
+body .archive-page-close-row>.close-control svg{
+  width:17px!important;
+  height:17px!important;
+  stroke-width:1.8!important;
+}
+body .patient-detail-modal>header,
+body .treatment-entry-panel>header{
+  padding-right:48px!important;
+}
+body .patient-detail-modal>.page-close-row,
+body .treatment-entry-panel>.page-close-row{
+  top:8px!important;
+  right:8px!important;
+}
+body .archive-page>.search-row{
+  padding-right:48px!important;
+}
+@media(max-width:560px){
+  body .page-close-row,
+  body .sheet-page-close-row,
+  body .archive-page-close-row{
+    top:4px!important;
+    right:4px!important;
+  }
+  body .patient-detail-modal>header,
+  body .treatment-entry-panel>header{
+    padding-right:46px!important;
+  }
+}
