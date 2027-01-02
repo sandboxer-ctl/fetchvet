@@ -6098,3 +6098,49 @@ html body .page .panel.glass:is(.soap,.client-communication,.discharge,.notes-pa
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* DVM Orders title is a clean label, not a bordered field or divider. */
+html body .page .panel.glass.create-panel>.panel-section-heading{
+  border:0!important;
+  padding-bottom:0!important;
+  margin-bottom:14px!important;
+}
+
+/* Keep the treatment-sheet surface aligned with the Whiteboard content column.
+   The 24-hour timeline may scroll inside this inset frame; the page itself must not expand. */
+html body .sheet-mode .treatment-list-page{
+  width:100%!important;
+  max-width:1050px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:18px!important;
+  padding-right:18px!important;
+  box-sizing:border-box!important;
+}
+html body .sheet-mode .treatment-list-page>.sheet-sticky{
+  width:100%!important;
+  max-width:none!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+html body .sheet-mode .treatment-list-page>.treatment-workspace-frame{
+  width:auto!important;
+  min-width:0!important;
+  margin:8px 0 0!important;
+  border-radius:15px!important;
+}
+@media(max-width:560px){
+  html body .sheet-mode .treatment-list-page{
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+  html body .sheet-mode .treatment-list-page>.sheet-sticky{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body .sheet-mode .treatment-list-page>.treatment-workspace-frame{
+    margin:8px 0 0!important;
+  }
+}
