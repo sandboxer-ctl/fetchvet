@@ -6090,3 +6090,11 @@ html body .page>.summary-actions>button{
   html body .page .panel.glass.client-communication>textarea{min-height:104px!important}
   html body .page>.summary-actions{gap:8px!important}
 }
+
+
+/* Documentation workflow pages: remove the enclosing card outline from SOAP through Notes. */
+html body .page .panel.glass:is(.soap,.client-communication,.discharge,.notes-page){
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
